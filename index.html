@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>普货选品雷达 · 每日商机</title>
+<style>
+:root{
+  --bg:#0f1218; --panel:#171c25; --panel2:#1e2530; --line:#2a3342;
+  --txt:#e8edf5; --sub:#9aa7ba; --dim:#6f7d92;
+  --accent:#4da3ff; --accent2:#25d0a0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:20;background:rgba(15,18,24,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:1120px;margin:0 auto;padding:11px 16px 9px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2)}
+.hd .meta{font-size:11.5px;color:var(--dim);margin-left:auto}
+nav{max-width:1120px;margin:0 auto;padding:0 10px 9px;display:flex;gap:4px;overflow-x:auto}
+nav button{white-space:nowrap;background:transparent;border:none;color:var(--sub);
+  padding:6px 11px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit}
+nav button:hover{color:var(--txt);background:var(--panel)}
+nav button.on{background:var(--panel2);color:#fff;font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:18px 16px 64px}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:24px 0 10px;color:#fff}
+p.lead{color:var(--sub);font-size:13px;line-height:1.7;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.card h3{margin:0 0 3px;font-size:14.5px;color:#fff;line-height:1.4}
+.kv{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:11px;padding:2px 7px;border-radius:6px;background:#25303f;color:#b9c6d8}
+.chip.g{background:rgba(37,208,160,.12);color:#5fe0b6}
+.chip.b{background:rgba(77,163,255,.12);color:#82bfff}
+.chip.y{background:rgba(255,180,84,.12);color:#ffc778}
+.why{font-size:13px;line-height:1.65;color:#d7e0ec;margin:6px 0 0}
+.links{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;font-size:12px;padding:5px 10px;border-radius:7px;
+  border:1px solid #31405a;background:#202a38;color:#cfe0f5}
+.btn:hover{background:#27344a;text-decoration:none}
+details{margin-top:8px;border-top:1px solid #232c39;padding-top:7px}
+summary{cursor:pointer;font-size:12px;color:var(--dim);outline:none}
+summary:hover{color:var(--sub)}
+.dl{font-size:12.5px;line-height:1.75;color:#b3c0d2;margin-top:6px}
+.dl b{color:#8fa0b6;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--panel)}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#1b2230;color:#9fb0c6;font-size:11.5px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td span{line-height:1.55}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.hero{background:linear-gradient(135deg,#16202e,#141a24);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.hero .row{display:flex;gap:24px;flex-wrap:wrap;margin-top:10px}
+.stat b{display:block;font-size:21px;color:#fff}
+.stat span{font-size:11.5px;color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:block;color:inherit}
+.tile:hover{border-color:#3a4d6b;text-decoration:none}
+.tile b{display:block;font-size:13px;color:#fff;margin-bottom:2px}
+.tile span{font-size:11.5px;color:var(--dim);line-height:1.5}
+.note{font-size:11.5px;color:var(--dim);line-height:1.7;margin-top:8px}
+.bar{height:5px;border-radius:3px;background:#222c3a;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.outline{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.oi{display:flex;gap:10px;align-items:baseline;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:inherit}
+.oi:hover{border-color:#3a4d6b;text-decoration:none}
+.oi .d{font-size:12px;color:var(--dim);min-width:74px}
+.oi .t{font-size:13px;color:#eef4fb;flex:1;line-height:1.5}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 36px;color:#4e5b6d;font-size:11.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="logo"><span class="dot"></span><span>普货选品雷达</span></div>
+    <div class="meta"><span id="hdMeta"></span></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<footer>
+  <div>来源：TikTok Shop 美区公开日榜、Amazon 新品公开报道、内部销售样本。榜单为平台显示口径，GMV 为估算。</div>
+  <div>约束：不做食品、膳食补充剂及入口类（唇部/口腔）；美妆个护可做。尺寸为参考值，以工厂实测为准。</div>
+</footer>
+<script>
+/* ==================== 数据 ==================== */
+const UPDATED = "2026-12-09";
+
+const days = [
+{
+  date:"2026-12-08",
+  title:"12-08 新品榜 · 十款",
+  brief:"日榜前 20 美妆占 8 席、补充剂占 5 席，空档在居家、运动、玩具、汽车四条线。Green Monday 12-14 剩 6 天，USPS Ground 12-17 截单剩 9 天。",
+  products:[
+    {n:"音乐拳击机", e:"music boxing machine wall mounted", c:"运动/解压",
+     sig:"Amazon 12-05 $32.97（原 $65），折扣在冲量；跟节奏出拳的演示适合短视频",
+     price:"$29.99-39.99", size:"约 40×40×5CM/15.7×15.7×2in",
+     why:"壁挂健身＋解压双属性，客单站得住，不依赖真人出镜",
+     diff:"免钉可拆挂板＋三档灵敏度＋课程卡，切“租房不敢打孔”",
+     comp:"含灯带与音效需 FCC；适配器建议 UL/ETL", g:"第二组", s:76},
+    {n:"儿童电动陶艺机套装", e:"kids pottery wheel kit", c:"玩具/手工",
+     sig:"Amazon 12-05 $16（原 $31），儿童手工价格战刚起，评论普遍偏低",
+     price:"$19.99-26.99", size:"约 25×20×15CM/9.8×7.9×5.9in",
+     why:"与你 3D 手工家族人群重合、品类不同，能共享流量；开箱即玩的套装更好卖",
+     diff:"加 2 色陶土＋围裙＋晾干架，解决“买了不会玩”",
+     comp:"CPSIA/CPC；艺术材料 ASTM D-4236", g:"第一组", s:82},
+    {n:"磁力片积木补充装", e:"magnetic tiles refill pack", c:"玩具/益智",
+     sig:"Amazon 12-05 起 $7.99，常年高复购的补充装形态，不是整套新购",
+     price:"$12.99-19.99", size:"单片约 6.5×6.5CM/2.6×2.6in，40 片",
+     why:"只做补充装可避开整套红海，打“家里已有、缺片”人群",
+     diff:"40 片＋收纳袋＋拼搭图册，做“补齐缺口”心智",
+     comp:"CPSIA＋磁通量测试，3 岁以下警示", g:"第二组", s:74},
+    {n:"LED 可擦写发光记事板", e:"led writing board", c:"文具/桌面",
+     sig:"Amazon 12-05 $6.49，低价礼品段位，写字发光素材极强",
+     price:"$9.99-14.99", size:"约 30×20×2CM/11.8×7.9×0.8in",
+     why:"宿舍与办公桌双场景，礼品属性强、体积小、海运便宜",
+     diff:"立式＋壁挂双用＋三色笔，一套两用",
+     comp:"纽扣电池符合 Reese's Law 固定与警示", g:"第一组", s:80},
+    {n:"真空压缩收纳袋套装", e:"vacuum storage bags with pump", c:"家居收纳",
+     sig:"Amazon 12-05 $9.99（原 $18），换季刚需，1 月整理季前正好铺",
+     price:"$15.99-22.99", size:"含 60×40CM/23.6×15.7in 等三规格",
+     why:"换季＋搬家双旺季，转化高，无认证门槛",
+     diff:"防漏气双拉链＋排气教学二维码，直打“第二天鼓包”差评点",
+     comp:"无强制；塑料件建议过邻苯", g:"第一组", s:81},
+    {n:"免钉橱柜下感应灯条", e:"under cabinet motion sensor light", c:"家居照明",
+     sig:"BuzzFeed 12-08 家居榜开篇款，租房厨房照明是持续需求",
+     price:"$14.99-21.99", size:"灯条约 30CM/11.8in，可拼至 90CM/35.4in",
+     why:"租房不敢打孔，磁吸＋免钉胶是刚需解法",
+     diff:"磁吸＋免钉胶双固定、感应＋常亮双模式，主打“退租不留痕”",
+     comp:"锂电池 UN38.3＋FCC", g:"第二组", s:75},
+    {n:"房间织物香氛喷雾", e:"room and linen spray", c:"家居香氛",
+     sig:"美区日榜第 13，单日 280 单、累计 76.7 万单，高复购",
+     price:"$12.99-18.99", size:"500ml，瓶约 20×6CM/7.9×2.4in",
+     why:"复购强、好拍，但液体运输与香精合规是成本项",
+     diff:"无酒精基底＋宠物家庭可用，避开品牌正面对撞",
+     comp:"香精需 IFRA；空运需 MSDS；加州 65 警示", g:"第三组", s:70},
+    {n:"高尔夫激光测距仪", e:"golf laser rangefinder", c:"运动户外",
+     sig:"日榜第 20，单日 161 单、客单约 $80、单日 GMV 1.29 万美元",
+     price:"$59.99-89.99", size:"约 11×8×4CM/4.3×3.1×1.6in",
+     why:"榜上少见的高客单非美妆品，毛利空间大，礼品属性强",
+     diff:"不做整机红海，做“测距仪＋磁吸车载支架＋便携包”套装",
+     comp:"FDA 21 CFR 1040 激光等级标识＋FCC", g:"第三组", s:66},
+    {n:"头皮按摩膏（护理型）", e:"scalp massage balm", c:"美妆个护",
+     sig:"日榜第 5，单日 459 单、单日 GMV 1.44 万美元、累计 18.84 万单",
+     price:"$14.99-19.99", size:"177ml，罐约 8×7CM/3.1×2.8in",
+     why:"靠“按摩”体验起量而非功效宣称，合规压力小于功效品",
+     diff:"按摩膏＋硅胶按摩刷套装，工具当主卖点，膏体只讲滋润",
+     comp:"MoCRA＋FDA 注册；成分表、净含量、责任人；不得宣称生发", g:"第二组", s:73},
+    {n:"指甲护理油（3 支礼盒）", e:"nail cuticle oil pen", c:"美妆个护",
+     sig:"日榜第 10，单日 286 单、累计 40.27 万单，标题已打 stocking stuffer",
+     price:"$9.99-13.99", size:"3ml 笔状，约 13×1.5CM/5.1×0.6in",
+     why:"甲部护理不属入口类，合规比唇部低一档；礼品化空间大",
+     diff:"三支礼盒＋指缘刷，主推礼物、旅行装、抽屉常备",
+     comp:"化妆品：成分表＋责任人信息；不做促生长医疗宣称", g:"第一组", s:79}
+  ]
+},
+{
+  date:"2026-12-07",
+  title:"12-07 新品榜 · 十款（归档）",
+  brief:"口径为 12-05 美区日榜。当日榜首电解质冲饮因食品约束剔除，替换为便携手持挂烫机。",
+  products:[
+    {n:"加权遮光睡眠眼罩", e:"weighted blackout sleep mask", c:"家居健康", sig:"日榜第 3，单日 850 单、累计 13.53 万单", price:"$19.99-24.99", size:"约 25×10CM/9.8×3.9in", why:"品牌把 $42 打通，白牌 $15-25 空缺", diff:"双面绑带＋可冷藏冷敷袋", comp:"无强制；建议 CA Prop 65", g:"第一组", s:87},
+    {n:"多功能俯卧撑训练板", e:"push up board", c:"运动健身", sig:"日榜第 4，单日 721 单、累计 13.8 万单", price:"$25.99-32.99", size:"约 60×20×4CM/23.6×7.9×1.6in", why:"1 月新年健身潮确定性窗口", diff:"加厚防滑＋可折叠＋阻力带", comp:"无强制", g:"第一组", s:83},
+    {n:"尼龙搓澡网", e:"african exfoliating net sponge", c:"个护工具", sig:"日榜第 6，单日 455 单、累计 90 万单", price:"$7.99-12.99", size:"约 90×35CM/35.4×13.8in", why:"纯普货、成本极低、演示强", diff:"双面粗细＋挂绳快干＋三色装", comp:"接触皮肤注意染料偶氮", g:"第一组", s:82},
+    {n:"衣摆固定带", e:"crop tuck band", c:"服饰配件", sig:"日榜第 19，单日 166 单、累计 22 万单", price:"$6.99-9.99", size:"约 30×3CM/11.8×1.2in", why:"极轻小、毛利高、3 秒讲清", diff:"5 色套装＋外侧防滑硅胶", comp:"无强制", g:"第一组", s:80},
+    {n:"磁吸软飞镖套装", e:"magnetic dart board set", c:"玩具游戏", sig:"日榜第 12，单日 280 单、总 GMV 1187 万美元", price:"$29.99-39.99", size:"靶盘约 40CM/15.7in", why:"高客单＋礼物属性，吃到新年聚会", diff:"双面靶盘＋6 镖＋夜光版", comp:"CPSIA/CPC＋ASTM F963 磁通量", g:"第二组", s:77},
+    {n:"硅胶波浪沥水垫", e:"silicone dish drying mat", c:"厨房家居", sig:"Amazon 新品榜，$8.99/2 件，评论少", price:"$11.99-15.99", size:"约 43×38CM/16.9×15in", why:"低评论＋低卖家密度", diff:"可卷起＋挂孔＋加高凸筋", comp:"食品接触需 FDA/LFGB", g:"第二组", s:77},
+    {n:"车载长效香薰扩香器", e:"car air freshener diffuser", c:"汽车用品", sig:"日榜第 9，单日 315 单、累计 158.95 万单", price:"$9.99-14.99", size:"约 8×4CM/3.1×1.6in", why:"长期刚需，品牌分散无绝对头部", diff:"可换芯＋3 香型＋双安装", comp:"香精需 IFRA；空运需 MSDS", g:"第二组", s:75},
+    {n:"桌面磁性小鹅收纳摆件", e:"desk goose magnetic holder", c:"桌面摆件", sig:"TikTok 礼物热款 $13.97", price:"$12.99-16.99", size:"约 17.8CM/7in", why:"情绪价值＋收纳，人群重合但 SKU 不重复", diff:"可换装＋磁吸承重升级", comp:"小件警示（3 岁以下）", g:"第二组", s:74},
+    {n:"复古 LED 彩色灯泡", e:"vintage led color bulb", c:"家居照明", sig:"Amazon 新品榜 $19.99/4 只", price:"$15.99-21.99", size:"E26，约 10.5×6CM/4.1×2.4in", why:"氛围灯全年需求，一次买 4 只", diff:"可调光＋遥控＋三色温", comp:"需 UL/ETL；遥控需 FCC ID", g:"第二组", s:65},
+    {n:"便携手持挂烫机", e:"handheld garment steamer", c:"小家电", sig:"Amazon 新品榜 $19.99，11 个配色", price:"$24.99-29.99", size:"约 17×8×10CM/6.7×3.1×3.9in", why:"功能明确＋价格带成熟，自用送礼两用", diff:"折叠手柄＋可拆水箱＋30 秒速热", comp:"需 ETL/UL（110V）", g:"第三组", s:64}
+  ]
+}
+];
+
+const derive = [
+ {n:"车载投影氛围灯", base:"投影家族 9 SKU / 27,988 件 / 42.8%", move:"把房间星空投影平移到车内", diff:"USB 供电＋遮阳板夹＋防抖", g:"强", s:86},
+ {n:"儿童房睡前投影＋白噪音二合一", base:"儿童投影 12-04→12-07：4,614→10,055 单", move:"视觉安抚＋听觉安抚合成一台", diff:"8 种白噪音＋定时关机＋可拆灯罩", g:"强", s:85},
+ {n:"投影片耗材（6/12/24 片装）", base:"家族占 42.8%，耗材几乎无人做", move:"卖机器不如卖耗材，复购在手", diff:"24 片节日＋生肖，做月度补充包", g:"强", s:84},
+ {n:"3D 热熔打印笔（儿童入门）", base:"3D 手工 5 SKU / 25,119 件 / 38.4%", move:"从立体贴纸升级到自己造立体", diff:"低温笔头＋模板＋3 色耗材", g:"强", s:83},
+ {n:"膨胀笔礼盒升级", base:"膨胀画笔 12-04→12-07：827→1,845 单", move:"单品做成礼物盒，抢礼品货架", diff:"模板册＋迷你吹风机＋挂绳", g:"强", s:82},
+ {n:"自动逗宠机器人", base:"宠物投影 12-04→12-07：5,043→9,334 单", move:"宠物从“看”升级到“追”", diff:"随机轨迹＋定时启动＋可换头", g:"中", s:78},
+ {n:"金属滚珠迷宫（难度分级）", base:"成人解压桌搭 3 SKU / 1,240 件", move:"解压从“捏”升级到“专注”", diff:"三级难度＋计时＋木质底座", g:"中", s:76},
+ {n:"热显变色马克杯（可定制）", base:"家居厨房 5 SKU / 1,823 件", move:"温度变化做成可见惊喜", diff:"星座/姓名定制＋礼盒，POD 模式", g:"中", s:75},
+ {n:"家用应急储水＋净水套装", base:"家庭应急 2 SKU / 465 件", move:"单件应急做成家庭套装提客单", diff:"折叠水桶＋滤水吸管＋收纳包", g:"中", s:73},
+ {n:"节日毛绒纸巾盒（换季皮肤）", base:"节日小件 5 SKU / 1,733 件，12-25 后归零", move:"同模具换节日皮肤摊薄开模", diff:"情人节红心＋复活节兔子两版", g:"中", s:72}
+];
+
+const predict = [
+ {d:"2026-12-07", o:"3D 立体手工/膨胀笔家族", t:"内部放量", f:"12-14 家族累计件数 ≥ 29,000（+15%）", base:"25,119 件；订单 3,640→8,180", conf:"高", back:"2026-12-14"},
+ {d:"2026-12-07", o:"投影家族（9 SKU）", t:"内部放量", f:"12-14 累计件数 ≥ 33,000（+18%）", base:"27,988 件、42.8%；小猫投影 +859%", conf:"高", back:"2026-12-14"},
+ {d:"2026-12-07", o:"加权遮光睡眠眼罩", t:"外部新品", f:"7 天内 ≥2 个白牌链接单日 ≥500 单", base:"日榜第 3，Nodpod 850 单、$42", conf:"中", back:"2026-12-14"},
+ {d:"2026-12-07", o:"磁吸软飞镖套装", t:"节庆礼物", f:"12-14 单日冲到 ≥250 单", base:"日榜第 12，280 单、GMV 1187 万美元", conf:"中", back:"2026-12-14"},
+ {d:"2026-12-14", o:"Green Monday 礼品类目", t:"节庆节点", f:"当日礼品 GMV 环比 12-07 增 15% 以上", base:"USPS Ground 12-17 截单", conf:"中高", back:"2026-12-15"},
+ {d:"2026-12-17", o:"直邮 vs 海外仓现货", t:"物流截单", f:"12-20 起直邮可卖单量 -30%~-45%", base:"USPS 12-17/18/19；UPS 12-21/22/23", conf:"高", back:"2026-12-21"},
+ {d:"2026-12-07", o:"硅胶波浪沥水垫", t:"长线观察", f:"1-04 前进厨房 New Releases 前 20、卖家 <8", base:"$8.99/2 件，评论 <200", conf:"中", back:"2027-01-04"},
+ {d:"2026-12-26", o:"圣诞后品类切换", t:"节庆节点", f:"节庆装饰 -50%，健身与收纳搜索 +30%", base:"历年规律＋内部上架节奏", conf:"中高", back:"2027-01-05"},
+ {d:"2026-12-07", o:"便携手持挂烫机", t:"外部观察", f:"7 天内评论 50→200+，进类目前 15", base:"Amazon 新品榜 $19.99、11 配色", conf:"中", back:"2026-12-14"},
+ {d:"2026-12-07", o:"衣摆固定带", t:"红海预警", f:"7 天内同款卖家 5→10+", base:"日榜第 19，累计 22 万单，工艺极低", conf:"中", back:"2026-12-14"}
+];
+
+const hot = [
+ {d:"2026-12-05", c:"消费", t:"美区日榜换血：电解质、眼罩、俯卧撑板同登顶", f:"前 20 里健康冲饮、睡眠辅助、居家健身三线同时抬头；美妆占 8 席但被品牌补贴挤压", need:"非美妆的功能型普货抢前排，且都是无电、可空运的轻小件", act:"找样：配重眼罩、俯卧撑板、搓澡网"},
+ {d:"2026-12-06", c:"履约", t:"三大承运商圣诞截单确认，12-17 是主分水岭", f:"USPS Ground 12-17、Priority 12-18、Express 12-19；UPS 3 日 12-21；FedEx 陆运 12-17", need:"12-17 后直邮无法保圣诞达，海外仓现货溢价", act:"12-17 前把现货链接权重拉满"},
+ {d:"距 12-14 仅 5 天", c:"节庆", t:"Green Monday 是最后标准配送窗口", f:"12 月第二个周一，历来为圣诞前三大网销日之一", need:"礼品类 12-08~12-14 集中放量，之后切加急", act:"本周内完成上架与素材"},
+ {d:"2026-12-07", c:"消费", t:"NeeDoh 类捏捏乐持续缺货", f:"正品大面积售罄、二手溢价；同类白牌差评集中在表面粘灰", need:"品牌缺货打开白牌窗口，粘灰是差评核心", act:"试款：哑光表处捏捏乐（注意 CPSIA）"},
+ {d:"2026-12-06", c:"气候", t:"韩国异常暖冬：暖宝宝 -23.3%，冰咖啡 +29.7%", f:"首尔 12/1-3 白天最高 14.1℃；冰咖啡 +29.7%、冰淇淋 +20.5%", need:"暖冬削弱传统保暖品，轻薄透气款走强", act:"下调保暖备货，预算挪给非季节品"},
+ {d:"2026-12-03~25", c:"平台", t:"TikTok Holiday Haul 大促最高 60% off", f:"Laneige、CK、e.l.f.、Loop 等品牌入场，主推美妆礼盒与小家电", need:"品牌补贴把美妆礼盒打到白牌成本线以下", act:"避开美妆正面竞争，做工具/家居/玩具"},
+ {d:"2026-12-03 生效", c:"规则", t:"拍卖与 Surprise Set 新规叠加美妆合规", f:"拍卖主图须真实商品；Surprise Set 仅限 Collectibles，6 大类目停用；美妆需 FDA 注册与 MoCRA", need:"盲盒玩法失效，明盒组合装更稳", act:"现有盲盒链接 12 月内改造"},
+ {d:"2026-12-05~08", c:"消费", t:"Amazon 新品集中在 $5-35 低价礼品带", f:"雪刷 $4.99、记事板 $6.49、磁力片 $7.99、收纳袋 $9.99、陶艺机 $16、拳击机 $32.97", need:"低评论＋低卖家密度是目前 Amazon 新品窗口", act:"找样：陶艺机、记事板、收纳袋"},
+ {d:"2026-12-05", c:"文化", t:"河马 Fiona 纪念会，紫色元素走强", f:"辛辛那提动物园 12-05 为去世河马举行纪念会并全球直播", need:"事件已过峰值，只剩长尾", act:"不追开模，用现有紫色毛绒清库存"},
+ {d:"2026-12-09", c:"决策", t:"本周选品主线判定", f:"外部三线抬头；内部投影 42.8%＋3D 手工 38.4%＝81.2%", need:"头部集中度过高，单品类波动会打穿整体", act:"外部挑 4 款进第一组打样对冲"}
+];
+
+const calendar = [
+ {d:"2026-12-14", n:"Green Monday", type:"电商节点", sample:"2026-10-15", live:"2026-11-01", note:"圣诞前最后标准配送窗口"},
+ {d:"2026-12-17", n:"USPS Ground / First-Class 截单", type:"物流", sample:"2026-10-20", live:"2026-11-05", note:"直邮最后一天，之后转海外仓"},
+ {d:"2026-12-18", n:"USPS Priority 截单", type:"物流", sample:"2026-10-20", live:"2026-11-05", note:"加急段位，客单可上浮"},
+ {d:"2026-12-19", n:"Super Saturday", type:"电商节点", sample:"2026-10-20", live:"2026-11-05", note:"线下最后一波，现货受益"},
+ {d:"2026-12-25", n:"圣诞节", type:"节日", sample:"2026-10-25", live:"2026-11-10", note:"节庆品需求归零，12-20 前清完"},
+ {d:"2026-12-26", n:"节礼日 / 冬季清仓", type:"电商节点", sample:"2026-10-26", live:"2026-11-12", note:"清仓与“新年自律”切换点"},
+ {d:"2027-01-01", n:"元旦", type:"节日", sample:"2026-11-01", live:"2026-11-15", note:"健身、收纳、计划本进旺季"},
+ {d:"2027-01-18", n:"马丁·路德·金日", type:"节日", sample:"2026-11-18", live:"2026-12-01", note:"美国长周末，家居与户外小件"},
+ {d:"2027-02-06", n:"春节（除夕 02-05）", type:"节日", sample:"2026-12-06", live:"2026-12-20", note:"国内工厂 2 月上旬停工，1 月中前下单"},
+ {d:"2027-02-14", n:"情人节", type:"节日", sample:"2026-12-14", live:"2027-01-02", note:"礼物小件、香氛、情侣款"},
+ {d:"2027-02-15", n:"总统日", type:"电商节点", sample:"2026-12-15", live:"2027-01-03", note:"长周末促销，家居与工具"},
+ {d:"2027-02-18", n:"斋月（约）", type:"节日", sample:"2026-12-18", live:"2027-01-05", note:"东南亚与中东站，家居与礼品"},
+ {d:"2027-03-28", n:"复活节（受难日 03-26）", type:"节日", sample:"2027-01-27", live:"2027-02-14", note:"兔子/彩蛋元素，手作与毛绒"},
+ {d:"2027-04-22", n:"地球日", type:"节点", sample:"2027-02-22", live:"2027-03-10", note:"可降解与可重复使用有内容红利"},
+ {d:"2027-05-09", n:"母亲节", type:"节日", sample:"2027-03-09", live:"2027-03-25", note:"礼品高峰，个护与家居礼盒"},
+ {d:"2027-06-01", n:"飓风季开始", type:"气候", sample:"2027-04-01", live:"2027-04-20", note:"应急储水、照明、防水收纳"},
+ {d:"2027-06-20", n:"父亲节", type:"节日", sample:"2027-04-20", live:"2027-05-05", note:"工具、车载、户外、桌搭"},
+ {d:"2027-07-04", n:"独立日", type:"节日", sample:"2027-05-04", live:"2027-05-20", note:"户外派对与烧烤周边"},
+ {d:"2027-07 中旬", n:"Prime Day（预计）", type:"电商节点", sample:"2027-05-15", live:"2027-06-01", note:"6 月中前必须入仓"},
+ {d:"2027-07~08", n:"返校季", type:"节点", sample:"2027-05-20", live:"2027-06-10", note:"文具、桌面收纳、宿舍用品"},
+ {d:"2027-09-06", n:"劳工节", type:"电商节点", sample:"2027-06-06", live:"2027-06-25", note:"夏末清仓与秋季品切换"},
+ {d:"2027-10-31", n:"万圣节", type:"节日", sample:"2027-08-01", live:"2027-08-20", note:"装饰、服装配件、发光小件"},
+ {d:"2027-11-25", n:"感恩节 / 次日黑五", type:"电商节点", sample:"2027-09-10", live:"2027-09-25", note:"全年最大节点，8 月前定款"}
+];
+
+const salesOverview = [
+ {k:"统计口径", v:"2026-12-07 累计快照", n:"与 12-04 同款同日期对比，非新增样本"},
+ {k:"在售 SKU", v:"46", n:"全部有成交记录"},
+ {k:"累计订单", v:"57,031", n:"订单数合计"},
+ {k:"累计销量", v:"65,420 件", n:"销量合计"},
+ {k:"整体件单比", v:"1.15", n:">1.5 说明套装或多件装"},
+ {k:"前 3 名占比", v:"65%", n:"3D 画笔、儿童投影、宠物投影"},
+ {k:"三日增速中位数", v:"+125%", n:"12 个可比 SKU"},
+ {k:"阶段判断", v:"年末加速段", n:"窗口约 1-2 周，之后进 1 月淡季"}
+];
+const families = [
+ {n:"投影家族", sku:9, qty:27988, pct:42.8},
+ {n:"3D 立体手工", sku:5, qty:25119, pct:38.4},
+ {n:"手工编织周边", sku:4, qty:3288, pct:5.0},
+ {n:"家居厨房", sku:5, qty:1823, pct:2.8},
+ {n:"节日圣诞小件", sku:5, qty:1733, pct:2.6},
+ {n:"成人解压桌搭", sku:3, qty:1240, pct:1.9},
+ {n:"健康补充剂", sku:4, qty:931, pct:1.4},
+ {n:"家庭应急", sku:2, qty:465, pct:0.7}
+];
+const growth = [
+ {n:"小猫投影", a:167, b:1602}, {n:"儿童投影", a:4614, b:10055}, {n:"3D 膨胀画笔", a:827, b:1845},
+ {n:"绵羊毛线架", a:399, b:1442}, {n:"宠物投影", a:5043, b:9334}, {n:"孕妇靠枕", a:146, b:698},
+ {n:"对战投影", a:168, b:403}, {n:"葡萄酒冷却桶", a:229, b:510}, {n:"松鼠狗玩具", a:95, b:322},
+ {n:"翻滚乌龟", a:90, b:195}, {n:"鸭蛋减压玩具", a:88, b:178}, {n:"清洁片", a:75, b:169}
+].map(x=>({...x, rate:Math.round((x.b/x.a-1)*100)})).sort((a,b)=>b.rate-a.rate);
+const actions = [
+ {t:"清库存", d:"节日圣诞小件 1,733 件，12-20 前清完，之后需求归零"},
+ {t:"抓窗口", d:"12-17 截单前把现货链接权重拉满，12-18~24 现货有溢价"},
+ {t:"调结构", d:"投影＋3D 手工占 81.2%，本周从外部新品挑 4 款打样对冲"},
+ {t:"防暖冬", d:"下调保暖备货，预算挪给 1 月健身与收纳"}
+];
+
+/* ==================== 工具 ==================== */
+const $ = id => document.getElementById(id);
+const az = q => "https://www.amazon.com/s?k=" + encodeURIComponent(q);
+const tk = q => "https://www.tiktok.com/search?q=" + encodeURIComponent(q);
+const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const chipCls = g => g.indexOf("第一组")===0 ? "chip g" : g.indexOf("第二组")===0 ? "chip b" : "chip y";
+
+/* ==================== 视图 ==================== */
+function productCard(p){
+  return `<div class="card">
+    <h3><span>${esc(p.n)}</span></h3>
+    <div class="kv">
+      <span class="chip">${esc(p.c)}</span>
+      <span class="${chipCls(p.g)}">${esc(p.g)}</span>
+      ${p.s?`<span class="chip">${p.s} 分</span>`:""}
+      <span class="chip">${esc(p.price)}</span>
+    </div>
+    <p class="why"><span>${esc(p.why)}</span></p>
+    <div class="links">
+      <a class="btn" href="${az(p.e)}" target="_blank" rel="noopener"><span>Amazon 查同款</span></a>
+      <a class="btn" href="${tk(p.e)}" target="_blank" rel="noopener"><span>TikTok 看趋势</span></a>
+    </div>
+    <details>
+      <summary>信号 · 尺寸 · 差异化 · 合规</summary>
+      <div class="dl">
+        <div><b>信号：</b><span>${esc(p.sig)}</span></div>
+        <div><b>尺寸：</b><span>${esc(p.size)}</span></div>
+        <div><b>差异化：</b><span>${esc(p.diff)}</span></div>
+        <div><b>合规：</b><span>${esc(p.comp)}</span></div>
+      </div>
+    </details>
+  </div>`;
+}
+
+function viewToday(){
+  const d = days[0];
+  return `<h1>今日选品雷达</h1>
+  <p class="lead">${esc(d.brief)}</p>
+  <div class="hero">
+    <div style="font-size:12px;color:#9aa7ba"><span>最新快照 ${esc(UPDATED)} · ${esc(d.title)}</span></div>
+    <div class="row">
+      <div class="stat"><b>${d.products.length}</b><span>今日新品</span></div>
+      <div class="stat"><b>${predict.length}</b><span>预测在跟</span></div>
+      <div class="stat"><b>81.2%</b><span>内部两家族占比</span></div>
+      <div class="stat"><b>9 天</b><span>距 USPS 主截单</span></div>
+    </div>
+  </div>
+  <h2>今日重点开发</h2>
+  <div class="grid">${d.products.filter(p=>p.g.indexOf("第一组")===0).slice(0,4).map(productCard).join("")}</div>
+  <h2>全套板块</h2>
+  <div class="tiles">
+    <a class="tile" href="#/new"><b>新品榜</b><span>纯外部新品，与内部 SKU 零重叠，双链接</span></a>
+    <a class="tile" href="#/derive"><b>共性衍生款</b><span>从内部数据找机制，推导下一个形态</span></a>
+    <a class="tile" href="#/predict"><b>预测榜</b><span>可证伪的数值判断＋回填日</span></a>
+    <a class="tile" href="#/hot"><b>近三天热点</b><span>只看有需求信号的事件</span></a>
+    <a class="tile" href="#/calendar"><b>节庆日历</b><span>打样截止与上架窗口</span></a>
+    <a class="tile" href="#/sales"><b>今日总表</b><span>内部 46 SKU 概览与聚类</span></a>
+    <a class="tile" href="#/archive"><b>历史归档</b><span>按日期回看</span></a>
+  </div>`;
+}
+
+function viewNew(date){
+  const d = days.find(x=>x.date===date) || days[0];
+  return `<h1>${esc(d.title)}</h1>
+  <p class="lead">${esc(d.brief)}</p>
+  <p class="note">规则：不与内部销售 SKU 重复；不做食品、补充剂与入口类；美妆个护可做。</p>
+  <div class="grid">${d.products.map(productCard).join("")}</div>`;
+}
+
+function viewDerive(){
+  return `<h1>共性衍生款</h1>
+  <p class="lead">先聚类找共性机制，再把机制迁到未覆盖的场景、材质、人群上，不是把销售表抄一遍。</p>
+  <div class="grid">${derive.map(p=>`<div class="card">
+    <h3><span>${esc(p.n)}</span></h3>
+    <div class="kv"><span class="${p.g==="强"?"chip g":"chip b"}">推导 ${esc(p.g)}</span><span class="chip">${p.s} 分</span></div>
+    <p class="why"><span>${esc(p.move)}</span></p>
+    <details>
+      <summary>数据依据 · 差异化</summary>
+      <div class="dl">
+        <div><b>依据：</b><span>${esc(p.base)}</span></div>
+        <div><b>差异化：</b><span>${esc(p.diff)}</span></div>
+      </div>
+    </details>
+    <div class="links">
+      <a class="btn" href="${az(p.n)}" target="_blank" rel="noopener"><span>Amazon 查同类</span></a>
+      <a class="btn" href="${tk(p.n)}" target="_blank" rel="noopener"><span>TikTok 看趋势</span></a>
+    </div>
+  </div>`).join("")}</div>`;
+}
+
+function viewPredict(){
+  const rows = predict.map((p,i)=>`<tr>
+    <td><span>${i+1}</span></td><td><span>${esc(p.d)}</span></td><td><span>${esc(p.o)}</span></td>
+    <td><span>${esc(p.t)}</span></td><td><span>${esc(p.f)}</span></td><td><span>${esc(p.base)}</span></td>
+    <td><span>${esc(p.conf)}</span></td><td><span>${esc(p.back)}</span></td><td><span>待回填</span></td>
+  </tr>`).join("");
+  return `<h1>预测榜</h1>
+  <p class="lead">每条都是可证伪的数值判断，到回填日填实际结果；首次回填 12-14，命中率用来校准后面的预测。</p>
+  <div class="scroll"><table>
+    <thead><tr><th><span>#</span></th><th><span>日期</span></th><th><span>对象</span></th><th><span>类型</span></th><th><span>核心预测</span></th><th><span>依据</span></th><th><span>置信</span></th><th><span>回填日</span></th><th><span>状态</span></th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+function viewHot(){
+  return `<h1>近三天热点</h1>
+  <p class="lead">每条只留事实、需求信号、动作三样。</p>
+  <div class="outline">${hot.map(h=>`<div class="card">
+    <div class="kv"><span class="chip">${esc(h.d)}</span><span class="chip b">${esc(h.c)}</span></div>
+    <h3><span>${esc(h.t)}</span></h3>
+    <p class="why"><span>${esc(h.need)}</span></p>
+    <details><summary>事实与动作</summary><div class="dl">
+      <div><b>事实：</b><span>${esc(h.f)}</span></div>
+      <div><b>动作：</b><span>${esc(h.act)}</span></div>
+    </div></details>
+  </div>`).join("")}</div>`;
+}
+
+function viewCalendar(){
+  const rows = calendar.map(c=>`<tr>
+    <td><span>${esc(c.d)}</span></td><td><span>${esc(c.n)}</span></td><td><span>${esc(c.type)}</span></td>
+    <td><span>${esc(c.sample)}</span></td><td><span>${esc(c.live)}</span></td><td><span>${esc(c.note)}</span></td>
+  </tr>`).join("");
+  return `<h1>节庆与气候日历</h1>
+  <p class="lead">打样截止＝节点前 60 天，上架窗口＝节点前 45 天。</p>
+  <div class="scroll"><table>
+    <thead><tr><th><span>日期</span></th><th><span>节点</span></th><th><span>类型</span></th><th><span>打样截止</span></th><th><span>上架窗口</span></th><th><span>备注</span></th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+function viewSales(){
+  const ov = salesOverview.map(o=>`<tr><td><span>${esc(o.k)}</span></td><td><span>${esc(o.v)}</span></td><td><span>${esc(o.n)}</span></td></tr>`).join("");
+  const fam = families.map(f=>`<tr>
+    <td><span>${esc(f.n)}</span></td><td><span>${f.sku}</span></td><td><span>${f.qty.toLocaleString()}</span></td>
+    <td><span>${f.pct}%</span><div class="bar"><i style="width:${Math.min(100,f.pct*2)}%"></i></div></td></tr>`).join("");
+  const top = growth.slice(0,8).map((g,i)=>`<tr><td><span>${i+1}</span></td><td><span>${esc(g.n)}</span></td><td><span>${g.a}</span></td><td><span>${g.b}</span></td><td><span>+${g.rate}%</span></td></tr>`).join("");
+  const ac = actions.map(a=>`<div class="card"><h3><span>${esc(a.t)}</span></h3><p class="why"><span>${esc(a.d)}</span></p></div>`).join("");
+  return `<h1>今日总表 · 内部数据</h1>
+  <p class="lead">2026-12-07 累计快照，与 12-04 同款同日期对比。</p>
+  <div class="scroll"><table><thead><tr><th><span>指标</span></th><th><span>数值</span></th><th><span>说明</span></th></tr></thead><tbody>${ov}</tbody></table></div>
+  <h2>家族聚类</h2>
+  <div class="scroll"><table><thead><tr><th><span>家族</span></th><th><span>SKU</span></th><th><span>件数</span></th><th><span>占比</span></th></tr></thead><tbody>${fam}</tbody></table></div>
+  <h2>三日变化榜 TOP 8</h2>
+  <div class="scroll"><table><thead><tr><th><span>#</span></th><th><span>单品</span></th><th><span>12-04</span></th><th><span>12-07</span></th><th><span>增速</span></th></tr></thead><tbody>${top}</tbody></table></div>
+  <h2>今日动作</h2>
+  <div class="grid">${ac}</div>`;
+}
+
+function viewArchive(){
+  return `<h1>历史归档</h1>
+  <p class="lead">每天一份快照，点开回看当天十款。</p>
+  <div class="outline">${days.map(d=>`<a class="oi" style="display:block" href="#/day/${d.date}">
+    <div class="kv"><span class="chip">${esc(d.date)}</span><span class="chip b">${d.products.length} 款</span></div>
+    <div class="t"><span>${esc(d.title)} · ${esc(d.products.map(p=>p.n).join("、"))}</span></div>
+  </a>`).join("")}</div>`;
+}
+
+/* ==================== 路由 ==================== */
+const NAV = [
+ ["#/today","今日"],["#/new","新品榜"],["#/derive","衍生款"],["#/predict","预测"],
+ ["#/hot","热点"],["#/calendar","日历"],["#/sales","总表"],["#/archive","归档"]
+];
+function renderNav(cur){
+  $("nav").innerHTML = NAV.map(([h,t])=>{
+    const on = (cur===h || (h==="#/new" && cur.indexOf("#/day/")===0)) ? " class=\"on\"" : "";
+    return `<button data-h="${h}"${on}><span>${t}</span></button>`;
+  }).join("");
+  Array.from(document.querySelectorAll("#nav button")).forEach(b=>{ b.onclick = ()=>{ location.hash = b.dataset.h; }; });
+}
+function render(){
+  const h = location.hash || "#/today";
+  renderNav(h);
+  $("hdMeta").innerHTML = `<span>更新 ${esc(UPDATED)}</span>`;
+  let html;
+  if(h==="#/new") html = viewNew(days[0].date);
+  else if(h.indexOf("#/day/")===0) html = viewNew(h.replace("#/day/",""));
+  else if(h==="#/derive") html = viewDerive();
+  else if(h==="#/predict") html = viewPredict();
+  else if(h==="#/hot") html = viewHot();
+  else if(h==="#/calendar") html = viewCalendar();
+  else if(h==="#/sales") html = viewSales();
+  else if(h==="#/archive") html = viewArchive();
+  else html = viewToday();
+  $("app").innerHTML = html;
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
