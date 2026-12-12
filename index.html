@@ -541,31 +541,46 @@ const $ = id => document.getElementById(id);
 const siteRadar = {
   date:"2026-12-12",
   stores:[
-    {d:"dermalucilab.com", visits:"6,734", mom:"+81%（30 天）", ads:"14", peak:"无数据", aov:"无数据", top:"功能型精华（玻尿酸 / 视黄醇）", born:"无数据", flag:true},
+    {d:"dermalucilab.com", visits:"6,734", mom:"+81%（30 天）", ads:"14", peak:"无数据", aov:"无数据", top:"5x HA + Niacinamide Serum（€19.97 起）", born:"无数据", flag:true},
     {d:"kleemorganics.com", visits:"无数据", mom:"无数据", ads:"4", peak:"无数据", aov:"无数据", top:"玻尿酸精华", born:"无数据", flag:false}
   ],
   a:[
-    {n:"居家功能精华（玻尿酸 / 视黄醇单方）", mkt:"美国 · TikTok＋Meta 双投", c:3,
-     hook:"一支单活性成分精华，素材是「一滴管上脸＋前后同框对比」，卖点只讲一个成分和一个结果。",
-     sig:["店铺在投 14 条广告（广告密度成立）","30 天流量 +81%，月访问 6,734","12-09 TikTok 美区日榜个护占 9 席，epais 睫毛精华 5,688 单、medicube NAD+ 3,979 单"],
-     growth:"+81% / 30 天", price:"$24–38（对标 kleemorganics 定价带）",
-     intent:"无数据（评论区未抓取，需抽样 30 条以上才算）",
+    {n:"5x HA + Niacinamide 精华 30ml", brand:"dermalucilab 自营款", c:3,
+     l:"https://dermalucilab.com/products/5x-ha-niacinamide-serum",
+     price:"€19.97 起（折前 €39.94）", rvw:"站点未显示评价数", size:"30ml / 1.01fl oz",
+     hook:"五种分子量玻尿酸叠烟酰胺，主图只讲「一支管饱水＋提亮」，素材是泵头挤出一滴的对比演示。",
+     ev:"该店 30 天流量 +81%、在投 14 条 Meta 广告；TikTok 12-09 美区个护日榜占 9 席，epais 睫毛精华 5,688 单、medicube NAD+ 3,979 单",
+     sig:["店铺在投 14 条广告（广告密度成立）","30 天流量 +81%，月访问 6,734","TikTok 12-09 个护日榜占 9 席，同品类在跑"],
+     growth:"+81% / 30 天", intent:"无数据（评论区未抓，需抽样 30 条以上）",
      comp:"dermalucilab.com、kleemorganics.com",
-     next:"先核 30ml 泵瓶精华的供应链落地价，再确认 MoCRA＋FDA 注册路径；文案只讲成分与肤感，不做医疗级表述",
-     q:"hyaluronic acid face serum"}
+     next:"核 30ml 泵瓶落地价（目标 ≤$3.5）；MoCRA + FDA 注册；文案只讲成分与肤感",
+     q:"5x hyaluronic acid niacinamide serum"}
   ],
   b:[
-    {n:"圣诞树底毛绒地毯跑垫", c:2, rev:"$113,925", price:"$59.95", cost:"$1.99", q:"christmas tree skirt mat"},
-    {n:"折叠式电热暖脚器", c:2, rev:"$334,860", price:"$198.00", cost:"$26.42", q:"electric foot warmer"},
-    {n:"全身塑形仪", c:2, rev:"$180,429", price:"$149.99", cost:"$44.85", q:"body sculpting massager"},
-    {n:"挡风玻璃防霜罩", c:2, rev:"$66,645", price:"$39.95", cost:"$3.75", q:"windshield frost cover"},
-    {n:"便携理容修剪器", c:2, rev:"$63,489", price:"$47.99", cost:"$12.43", q:"cordless trimmer"},
-    {n:"圣诞倒数积木日历（马主题）", c:2, rev:"$62,625", price:"$39.95", cost:"$5.09", q:"horse advent calendar"},
-    {n:"烘鞋除味器", c:2, rev:"$43,635", price:"$29.95", cost:"$4.42", q:"shoe dryer"},
-    {n:"圣诞门贴布景", c:2, rev:"$39,945", price:"$29.95", cost:"$5.65", q:"christmas door cover"}
+    {n:"Kitsch Kittens 缎面枕套（小猫印花）", l:"https://mykitsch.com/products/standard-satin-pillowcase-kittens",
+     price:"约 $37（¥266）", rvw:"15,456 条评价 · 4.9 分", c:2,
+     ev:"11-30 TikTok Shop 直播当天该 SKU 为店铺销量第一、整系列第 4；12-01 同步上 Amazon", q:"kitsch kittens satin pillowcase"},
+    {n:"Snowtwirl 冰晶发光鞋（童鞋）", l:"https://snowtwirl.com/products/snowtwirl-ice-crystal-shoes",
+     price:"$86（促销 $59.99，原价 $132）", rvw:"1,783 条评价", c:2,
+     ev:"页面显示预售仅剩 13 双；透明厚底发蓝光＋地面投雪花，是天然可拍演示", q:"ice crystal light up shoes girls"},
+    {n:"Snowtwirl Mommy & Me 成人同款", l:"https://snowtwirl.com/products/snowtwirl-matching-adult-pair",
+     price:"$74.99（原价 $119.99）", rvw:"无数据", c:2,
+     ev:"同店第二个 SKU，用亲子同款拉高客单，吃 1,783 条评价的信任溢出", q:"mommy and me light up shoes"},
+    {n:"medicube PDRN Pink Glow 七件套", l:"https://medicube.us/products/pdrn-exosome-set",
+     price:"$90（原价 $95.98）", rvw:"49 条评价", c:2,
+     ev:"12-09 TikTok 美区日榜 medicube 身体护理 7,417 单 / $107.51 万；Sell The Trend 12 月 TikTok Shop 营收榜第 2", q:"medicube pdrn pink glow set"},
+    {n:"medicube PDRN 粉胶原果冻精华 30ml", l:"https://medicube.us/products/pdrn-pink-collagen-glow-jelly-serum",
+     price:"$24（原价 $26）", rvw:"10 条评价", c:2,
+     ev:"PDRN 线在日榜连挂多日，这支是同系列的低价引流款，适合做首单钩子", q:"medicube pdrn jelly serum"},
+    {n:"Kitsch Kittens XL 干发巾", l:"https://mykitsch.com/products/kittens-xl-hair-towel-wrap",
+     price:"无数据", rvw:"无数据", c:2,
+     ev:"Kittens 系列 11-30 直播首发四件套之一，与枕套同批上架，价格未抓取", q:"kitsch kittens hair towel wrap"},
+    {n:"Pure Retinol 精华 30ml", l:"https://dermalucilab.com/products/retinol-serum",
+     price:"€24.99 起（折前 €49.98）", rvw:"站点未显示评价数", c:2,
+     ev:"同店 14 条在投广告 + 81% 流量同源，抗老线是该店第二主力", q:"pure retinol serum 30ml"}
   ],
-  insight:"12 月中旬独立站的钱分两拨走：节日装饰靠视觉反差收尾单，保暖和个护靠「自用囤货」接棒。今天只有个护精华同时踩到三类信号，其余都是「第三方营收估算＋季节窗口」两类，够不上 A 档，先别加预算。",
-  gap:"店铺面能抓到流量增速和在投广告数的只有 2 家，其余样本缺字段未列入；SimilarWeb 月环比不公开、Apify 的 CTR 与 budgetLevel 拿不到、评论区全量抓取不可行，对应格子统一标「无数据」，不做估算填充。"
+  insight:"今天能落到具体 SKU 且有直达链接的一共 8 个：真正三类信号同时踩中的只有 dermalucilab 的 5x HA 精华（广告密度＋流量异动＋个护日榜三线共振），其余 7 个是「TikTok 侧有量＋站内评价或供给稀缺」两类。Snowtwirl 这种是把机制做成一眼能拍的演示（发光＋地面投影），不是靠类目红利。",
+  gap:"店铺级的 7 日广告峰值、AOV、SimilarWeb 月环比都不公开，按「无数据」留空；Kitsch XL 干发巾价格未抓到也不填。评价数只作需求验证，不等同评论区购买意向，意向列单独标无数据。"
 };
 
 const az = q => "https://www.amazon.com/s?k=" + encodeURIComponent(q);
@@ -735,45 +750,49 @@ function viewSiteRadar(){
     <td><span>${esc(x.aov)}</span></td><td><span>${esc(x.top)}</span></td><td><span>${esc(x.born)}</span></td>
   </tr>`).join("");
   const a = r.a.map(x=>`<div class="card">
-    <div class="kv"><span class="chip y">A 档 · ${x.c} 类信号</span><span class="chip b">${esc(x.mkt)}</span></div>
+    <div class="kv"><span class="chip y">A 档 · ${x.c} 类信号</span><span class="chip b">${esc(x.brand)}</span></div>
     <h3><span>${esc(x.n)}</span></h3>
     <p class="why"><span>${esc(x.hook)}</span></p>
     <div class="dl">
+      <div><b>售价：</b><span>${esc(x.price)}</span></div>
+      <div><b>规格：</b><span>${esc(x.size)}</span></div>
+      <div><b>评价：</b><span>${esc(x.rvw)}</span></div>
+      <div><b>TikTok 侧：</b><span>${esc(x.ev)}</span></div>
       <div><b>触发信号：</b><span>${x.sig.map(esc).join("；")}</span></div>
-      <div><b>流量增速：</b><span>${esc(x.growth)}</span></div>
-      <div><b>预估客单价：</b><span>${esc(x.price)}</span></div>
       <div><b>评论意向：</b><span>${esc(x.intent)}</span></div>
       <div><b>竞品独立站：</b><span>${esc(x.comp)}</span></div>
       <div><b>下一步：</b><span>${esc(x.next)}</span></div>
     </div>
-    <div class="links"><a class="btn" href="${tk(x.q)}" target="_blank" rel="noopener">TikTok 视频</a><a class="btn outline" href="${az(x.q)}" target="_blank" rel="noopener">Amazon 同款</a></div>
+    <div class="links"><a class="btn" href="${esc(x.l)}" target="_blank" rel="noopener">直达商品页</a><a class="btn outline" href="${tk(x.q)}" target="_blank" rel="noopener">TikTok 视频</a><a class="btn outline" href="${az(x.q)}" target="_blank" rel="noopener">Amazon 同款</a></div>
   </div>`).join("");
   const b = r.b.map(x=>`<tr>
-    <td><span>${esc(x.n)}</span></td><td><span>${x.c} 类</span></td>
-    <td><span>${esc(x.rev)}</span></td><td><span>${esc(x.price)}</span></td><td><span>${esc(x.cost)}</span></td>
+    <td><span><a href="${esc(x.l)}" target="_blank" rel="noopener">${esc(x.n)}</a></span></td>
+    <td><span>${esc(x.price)}</span></td><td><span>${esc(x.rvw)}</span></td>
+    <td><span>${x.c} 类</span></td>
+    <td><span>${esc(x.ev)}</span></td>
     <td><span><a href="${tk(x.q)}" target="_blank" rel="noopener">TK</a></span> · <span><a href="${az(x.q)}" target="_blank" rel="noopener">AMZ</a></span></td>
   </tr>`).join("");
-  return `<h1>独立站雷达</h1>
-  <p class="lead">四类信号交叉验证：≥3 类进 A 档，2 类进 B 档，1 类直接丢。口径日 ${esc(r.date)}。</p>
+  return `<h1>独立站雷达 · 单品级</h1>
+  <p class="lead">只收能落到具体 SKU 且有直达商品页的单品：≥3 类信号进 A 档，2 类进 B 档。口径日 ${esc(r.date)}。</p>
   <div class="hero"><div class="row">
-    <div class="stat"><b>${r.a.length}</b><span>A 档高潜</span></div>
-    <div class="stat"><b>${r.b.length}</b><span>B 档观察</span></div>
+    <div class="stat"><b>${r.a.length}</b><span>A 档单品</span></div>
+    <div class="stat"><b>${r.b.length}</b><span>B 档单品</span></div>
     <div class="stat"><b>${r.stores.length}</b><span>字段齐全店铺</span></div>
     <div class="stat"><b>3 / 4</b><span>可抓信号类</span></div>
   </div></div>
   <h2>A 档 · 交叉验证 ≥3 类</h2>
   <div class="outline">${a}</div>
-  <h2>B 档 · 2 类，观察池</h2>
-  <p class="lead">月营收为第三方按广告与销量反推的估算值，不是结算数据；采购价为工具给出的落地成本参考。</p>
-  <div class="scroll"><table><thead><tr><th><span>产品</span></th><th><span>信号</span></th><th><span>月营收估算</span></th><th><span>售价</span></th><th><span>采购价</span></th><th><span>链接</span></th></tr></thead><tbody>${b}</tbody></table></div>
+  <h2>B 档 · 2 类，带直达链接</h2>
+  <p class="lead">点产品名直接进商品页；价格与评价数按抓取时的页面值写，抓不到写无数据。</p>
+  <div class="scroll"><table><thead><tr><th><span>产品</span></th><th><span>售价</span></th><th><span>评价</span></th><th><span>信号</span></th><th><span>TikTok 侧证据</span></th><th><span>查同款</span></th></tr></thead><tbody>${b}</tbody></table></div>
   <h2>店铺扫描</h2>
   <p class="lead">按流量增速降序，只列字段能对上的样本；缺字段保留「无数据」，不插值。</p>
-  <div class="scroll"><table><thead><tr><th><span>域名</span></th><th><span>月访问</span></th><th><span>月环比</span></th><th><span>在投广告</span></th><th><span>7 日峰值</span></th><th><span>AOV</span></th><th><span>Top 产品</span></th><th><span>创建年</span></th></tr></thead><tbody>${stores}</tbody></table></div>
+  <div class="scroll"><table><thead><tr><th><span>域名</span></th><th><span>月访问</span></th><th><span>月环比</span></th><th><span>在投广告</span></th><th><span>7 日峰值</span></th><th><span>AOV</span></th><th><span>Top 单品</span></th><th><span>创建年</span></th></tr></thead><tbody>${stores}</tbody></table></div>
   <h2>市场洞察</h2>
   <p class="note"><span>${esc(r.insight)}</span></p>
   <h2>口径与缺口</h2>
   <p class="note"><span>${esc(r.gap)}</span></p>
-  <p class="note"><span>来源：Trendtrack（店铺流量与在投广告）；Sell The Trend 2026-12 榜单（产品月营收估算与采销价）；TikTok 美区日榜 12-09 快照。每日 08:00 随站点刷新。</span></p>`;
+  <p class="note"><span>来源：各站商品页实时抓取；Trendtrack（店铺流量与在投广告）；Business Wire 11-30 Kitsch 直播稿；USA TODAY 12-04 TikTok Shop 报道；TikTok 美区日榜 12-09 快照。每天 08:00 随站点刷新。</span></p>`;
 }
 
 const NAV = [
