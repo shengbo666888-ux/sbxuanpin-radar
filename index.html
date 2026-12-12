@@ -538,6 +538,36 @@ const actions = [
 
 /* ==================== 工具 ==================== */
 const $ = id => document.getElementById(id);
+const siteRadar = {
+  date:"2026-12-12",
+  stores:[
+    {d:"dermalucilab.com", visits:"6,734", mom:"+81%（30 天）", ads:"14", peak:"无数据", aov:"无数据", top:"功能型精华（玻尿酸 / 视黄醇）", born:"无数据", flag:true},
+    {d:"kleemorganics.com", visits:"无数据", mom:"无数据", ads:"4", peak:"无数据", aov:"无数据", top:"玻尿酸精华", born:"无数据", flag:false}
+  ],
+  a:[
+    {n:"居家功能精华（玻尿酸 / 视黄醇单方）", mkt:"美国 · TikTok＋Meta 双投", c:3,
+     hook:"一支单活性成分精华，素材是「一滴管上脸＋前后同框对比」，卖点只讲一个成分和一个结果。",
+     sig:["店铺在投 14 条广告（广告密度成立）","30 天流量 +81%，月访问 6,734","12-09 TikTok 美区日榜个护占 9 席，epais 睫毛精华 5,688 单、medicube NAD+ 3,979 单"],
+     growth:"+81% / 30 天", price:"$24–38（对标 kleemorganics 定价带）",
+     intent:"无数据（评论区未抓取，需抽样 30 条以上才算）",
+     comp:"dermalucilab.com、kleemorganics.com",
+     next:"先核 30ml 泵瓶精华的供应链落地价，再确认 MoCRA＋FDA 注册路径；文案只讲成分与肤感，不做医疗级表述",
+     q:"hyaluronic acid face serum"}
+  ],
+  b:[
+    {n:"圣诞树底毛绒地毯跑垫", c:2, rev:"$113,925", price:"$59.95", cost:"$1.99", q:"christmas tree skirt mat"},
+    {n:"折叠式电热暖脚器", c:2, rev:"$334,860", price:"$198.00", cost:"$26.42", q:"electric foot warmer"},
+    {n:"全身塑形仪", c:2, rev:"$180,429", price:"$149.99", cost:"$44.85", q:"body sculpting massager"},
+    {n:"挡风玻璃防霜罩", c:2, rev:"$66,645", price:"$39.95", cost:"$3.75", q:"windshield frost cover"},
+    {n:"便携理容修剪器", c:2, rev:"$63,489", price:"$47.99", cost:"$12.43", q:"cordless trimmer"},
+    {n:"圣诞倒数积木日历（马主题）", c:2, rev:"$62,625", price:"$39.95", cost:"$5.09", q:"horse advent calendar"},
+    {n:"烘鞋除味器", c:2, rev:"$43,635", price:"$29.95", cost:"$4.42", q:"shoe dryer"},
+    {n:"圣诞门贴布景", c:2, rev:"$39,945", price:"$29.95", cost:"$5.65", q:"christmas door cover"}
+  ],
+  insight:"12 月中旬独立站的钱分两拨走：节日装饰靠视觉反差收尾单，保暖和个护靠「自用囤货」接棒。今天只有个护精华同时踩到三类信号，其余都是「第三方营收估算＋季节窗口」两类，够不上 A 档，先别加预算。",
+  gap:"店铺面能抓到流量增速和在投广告数的只有 2 家，其余样本缺字段未列入；SimilarWeb 月环比不公开、Apify 的 CTR 与 budgetLevel 拿不到、评论区全量抓取不可行，对应格子统一标「无数据」，不做估算填充。"
+};
+
 const az = q => "https://www.amazon.com/s?k=" + encodeURIComponent(q);
 const tk = q => "https://www.tiktok.com/search?q=" + encodeURIComponent(q);
 const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -590,6 +620,7 @@ function viewToday(){
     <a class="tile" href="#/new"><b>新品榜</b><span>纯外部新品，与内部 SKU 零重叠，双链接</span></a>
     <a class="tile" href="#/derive"><b>共性衍生款</b><span>从内部数据找机制，推导下一个形态</span></a>
     <a class="tile" href="#/predict"><b>预测榜</b><span>可证伪的数值判断＋回填日</span></a>
+    <a class="tile" href="#/site"><b>独立站雷达</b><span>店铺流量异动＋广告密度四信号交叉</span></a>
     <a class="tile" href="#/hot"><b>近三天热点</b><span>只看有需求信号的事件</span></a>
     <a class="tile" href="#/calendar"><b>节庆日历</b><span>打样截止与上架窗口</span></a>
     <a class="tile" href="#/sales"><b>今日总表</b><span>内部 83 SKU 概览与聚类</span></a>
@@ -695,9 +726,59 @@ function viewArchive(){
 }
 
 /* ==================== 路由 ==================== */
+function viewSiteRadar(){
+  const r = siteRadar;
+  const stores = r.stores.map(x=>`<tr>
+    <td><span>${esc(x.d)}</span>${x.flag?'<div class="chip y">优先复核</div>':''}</td>
+    <td><span>${esc(x.visits)}</span></td><td><span>${esc(x.mom)}</span></td>
+    <td><span>${esc(x.ads)}</span></td><td><span>${esc(x.peak)}</span></td>
+    <td><span>${esc(x.aov)}</span></td><td><span>${esc(x.top)}</span></td><td><span>${esc(x.born)}</span></td>
+  </tr>`).join("");
+  const a = r.a.map(x=>`<div class="card">
+    <div class="kv"><span class="chip y">A 档 · ${x.c} 类信号</span><span class="chip b">${esc(x.mkt)}</span></div>
+    <h3><span>${esc(x.n)}</span></h3>
+    <p class="why"><span>${esc(x.hook)}</span></p>
+    <div class="dl">
+      <div><b>触发信号：</b><span>${x.sig.map(esc).join("；")}</span></div>
+      <div><b>流量增速：</b><span>${esc(x.growth)}</span></div>
+      <div><b>预估客单价：</b><span>${esc(x.price)}</span></div>
+      <div><b>评论意向：</b><span>${esc(x.intent)}</span></div>
+      <div><b>竞品独立站：</b><span>${esc(x.comp)}</span></div>
+      <div><b>下一步：</b><span>${esc(x.next)}</span></div>
+    </div>
+    <div class="links"><a class="btn" href="${tk(x.q)}" target="_blank" rel="noopener">TikTok 视频</a><a class="btn outline" href="${az(x.q)}" target="_blank" rel="noopener">Amazon 同款</a></div>
+  </div>`).join("");
+  const b = r.b.map(x=>`<tr>
+    <td><span>${esc(x.n)}</span></td><td><span>${x.c} 类</span></td>
+    <td><span>${esc(x.rev)}</span></td><td><span>${esc(x.price)}</span></td><td><span>${esc(x.cost)}</span></td>
+    <td><span><a href="${tk(x.q)}" target="_blank" rel="noopener">TK</a></span> · <span><a href="${az(x.q)}" target="_blank" rel="noopener">AMZ</a></span></td>
+  </tr>`).join("");
+  return `<h1>独立站雷达</h1>
+  <p class="lead">四类信号交叉验证：≥3 类进 A 档，2 类进 B 档，1 类直接丢。口径日 ${esc(r.date)}。</p>
+  <div class="hero"><div class="row">
+    <div class="stat"><b>${r.a.length}</b><span>A 档高潜</span></div>
+    <div class="stat"><b>${r.b.length}</b><span>B 档观察</span></div>
+    <div class="stat"><b>${r.stores.length}</b><span>字段齐全店铺</span></div>
+    <div class="stat"><b>3 / 4</b><span>可抓信号类</span></div>
+  </div></div>
+  <h2>A 档 · 交叉验证 ≥3 类</h2>
+  <div class="outline">${a}</div>
+  <h2>B 档 · 2 类，观察池</h2>
+  <p class="lead">月营收为第三方按广告与销量反推的估算值，不是结算数据；采购价为工具给出的落地成本参考。</p>
+  <div class="scroll"><table><thead><tr><th><span>产品</span></th><th><span>信号</span></th><th><span>月营收估算</span></th><th><span>售价</span></th><th><span>采购价</span></th><th><span>链接</span></th></tr></thead><tbody>${b}</tbody></table></div>
+  <h2>店铺扫描</h2>
+  <p class="lead">按流量增速降序，只列字段能对上的样本；缺字段保留「无数据」，不插值。</p>
+  <div class="scroll"><table><thead><tr><th><span>域名</span></th><th><span>月访问</span></th><th><span>月环比</span></th><th><span>在投广告</span></th><th><span>7 日峰值</span></th><th><span>AOV</span></th><th><span>Top 产品</span></th><th><span>创建年</span></th></tr></thead><tbody>${stores}</tbody></table></div>
+  <h2>市场洞察</h2>
+  <p class="note"><span>${esc(r.insight)}</span></p>
+  <h2>口径与缺口</h2>
+  <p class="note"><span>${esc(r.gap)}</span></p>
+  <p class="note"><span>来源：Trendtrack（店铺流量与在投广告）；Sell The Trend 2026-12 榜单（产品月营收估算与采销价）；TikTok 美区日榜 12-09 快照。每日 08:00 随站点刷新。</span></p>`;
+}
+
 const NAV = [
  ["#/today","今日"],["#/new","新品榜"],["#/derive","衍生款"],["#/predict","预测"],
- ["#/hot","热点"],["#/calendar","日历"],["#/sales","总表"],["#/archive","归档"]
+ ["#/hot","热点"],["#/calendar","日历"],["#/sales","总表"],["#/site","独立站"],["#/archive","归档"]
 ];
 function renderNav(cur){
   $("nav").innerHTML = NAV.map(([h,t])=>{
@@ -718,6 +799,7 @@ function render(){
   else if(h==="#/hot") html = viewHot();
   else if(h==="#/calendar") html = viewCalendar();
   else if(h==="#/sales") html = viewSales();
+  else if(h==="#/site") html = viewSiteRadar();
   else if(h==="#/archive") html = viewArchive();
   else html = viewToday();
   $("app").innerHTML = html;
