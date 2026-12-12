@@ -583,8 +583,57 @@ const siteRadar = {
   gap:"店铺级的 7 日广告峰值、AOV、SimilarWeb 月环比都不公开，按「无数据」留空；Kitsch XL 干发巾价格未抓到也不填。评价数只作需求验证，不等同评论区购买意向，意向列单独标无数据。"
 };
 
+const etsy = {
+  date:"2026-12-12",
+  title:"12-12 Etsy 新品榜 · 十款",
+  brief:"只挑能落地成我们的普货、且 Etsy 侧销量已经跑起来的单品；IP 周边单独放第三组，只借玩法不抄形象。",
+  products:[
+    {n:" Personalized Wooden Recipe Book Binder 木刻菜谱活页夹", shop:"HoneyTheWood", sold:"23,118 件", price:"$25.2（折算）", g:"第一组", s:86, c:"厨房收纳 / 定制木器",
+     l:"https://www.etsy.com/search?q=personalized+wooden+recipe+book+binder", e:"personalized wooden recipe book binder",
+     why:"Etsy 全站销量前二的老爆款，木刻封面＋活页结构让「定制」变成可批量切图生产，送礼与自用两头吃。", diff:"做「菜谱＋家庭相册」双内页，加一页手写卡位，客单拉到 $32 以上", comp:"木器无强制认证；刻字内容需规避他人菜谱版权",
+     sig:"EtsyHunt 12-01：总销 23,118、营收 $582.6k；eRank 11 月 US「personalized gift」第 8 位", size:"A5 约 21×15×4CM/8.3×5.9×1.6in"},
+    {n:"Rose Gold Dainty Beaded Necklace 玫瑰金串珠项链", shop:"Kurafuchi", sold:"11,880 件", price:"$40.3（折算）", g:"第一组", s:84, c:"饰品 / 叠戴项链",
+     l:"https://www.etsy.com/search?q=dainty+beaded+layering+necklace+rose+gold", e:"dainty beaded layering necklace rose gold",
+     why:"客单 $40 还能卖 1.1 万件，说明「细链叠戴＋礼盒」的溢价被接受，供应链是义乌现成珠链，改款速度快。", diff:"加可换吊坠（生日石/字母）做系列，一次上 12 个 SKU 铺搜索词", comp:"含镍释放需符合欧盟 REACH；美国加州 Prop 65 标注",
+     sig:"EtsyHunt 12-01：总销 11,880、营收 $478.5k；eRank 11 月 US「necklace」第 19 位", size:"链长约 40CM＋5CM 延长链/15.7＋2.0in"},
+    {n:"Personalized Liberty Bracelet 不锈钢刻字手链", shop:"LesPetitsMotsShop", sold:"8,153 件", price:"$16.2（折算）", g:"第一组", s:83, c:"饰品 / 刻字手链",
+     l:"https://www.etsy.com/search?q=personalized+liberty+bracelet+engraved+name", e:"personalized liberty bracelet engraved name",
+     why:"布艺＋钢牌的组合比纯钢链更像「有故事的礼物」，$16 价位正落在 Etsy 冲动带，母亲节/圣诞双峰。", diff:"做「名字＋出生花」双面刻，正面花背面名，避开纯文字同质化", comp:"钢牌刻字无认证；布艺需标成分与护理",
+     sig:"EtsyHunt 12-01：总销 8,153、营收 $132.3k；eRank「gift」从第 30 升到第 3", size:"手链 16–19CM 可调/6.3–7.5in"},
+    {n:"Personalized Pacifier Clip 棉木奶嘴链", shop:"AtelierDamakaFR", sold:"7,259 件", price:"$12.3（折算）", g:"第一组", s:80, c:"母婴小件 / 定制",
+     l:"https://www.etsy.com/search?q=personalized+pacifier+clip+cotton+wood", e:"personalized pacifier clip cotton wood",
+     why:"新生儿礼盒里的高频配件，刺绣名字＋木珠是「看得见的定制」，单件轻、运费低、复购靠多胎与送礼。", diff:"做「奶嘴链＋安抚巾」两件套，直接抬到 $22 礼盒价", comp:"婴儿用品需 CPSIA 小部件测试；棉质需 OEKO-TEX",
+     sig:"EtsyHunt 12-01：总销 7,259、营收 $89.0k", size:"链长约 22CM/8.7in"},
+        {n:"Personalized Children's Tote / Drawstring Bag 儿童定制布袋", shop:"Banasah", sold:"14,850 件", price:"$6.8（折算）", g:"第二组", s:78, c:"儿童布艺 / 定制",
+     l:"https://www.etsy.com/search?q=personalized+kids+tote+bag+drawstring", e:"personalized kids tote bag drawstring",
+     why:"55 款图案＋绣名字，单价低但量极大，适合做「开学季＋圣诞」双档期铺量款。", diff:"把图案做成可替换贴布，孩子自己换，做复购", comp:"儿童纺织需 CPSIA；染料需无毒声明",
+     sig:"EtsyHunt 12-01：总销 14,850、营收 $101.1k", size:"小号约 30×25CM/11.8×9.8in"},
+    {n:"Personalized Corkscrew / Bottle Opener Knife 刻字开瓶刀", shop:"atelierpetitscitrons", sold:"11,189 件", price:"$9.9（折算）", g:"第二组", s:77, c:"厨房小工具 / 刻字",
+     l:"https://www.etsy.com/search?q=personalized+corkscrew+bottle+opener+knife", e:"personalized corkscrew bottle opener knife",
+     why:"「开瓶器＋小刀」二合一，刻字后变成教师/婚礼伴手礼，Etsy 上量稳，金属件供应链在阳江。", diff:"做礼盒＋绒袋，把 $10 单品卖成 $19 伴手礼", comp:"刀具类跨境平台限售，需查目的国管制；刀刃长度合规",
+     sig:"EtsyHunt 12-01：总销 11,189、营收 $110.4k", size:"约 12×2.5CM/4.7×1.0in"},
+    {n:"Customizable Scratch-Off Airline Ticket 刮刮乐机票", shop:"Chagap 类", sold:"6,845 件", price:"$6.4（折算）", g:"第二组", s:76, c:"纸品 / 惊喜礼物",
+     l:"https://www.etsy.com/search?q=scratch+off+airline+ticket+boarding+pass+gift", e:"scratch off airline ticket boarding pass gift",
+     why:"刮开才出现目的地，天然是「拍摄型礼物」，TikTok 上一条视频就能带一波，成本只有印刷＋刮层。", diff:"做「旅行＋演唱会＋求婚」三套模板，一套模板吃三个场景", comp:"印刷品无认证；不得使用真实航司标识",
+     sig:"EtsyHunt 12-01：总销 6,845、营收 $44.0k；eRank「gift」升至第 3", size:"约 20×9CM/7.9×3.5in"},
+    {n:"Recycled Cutlery Robin Ornament 餐具知更鸟挂饰", shop:"BensCountryForge", sold:"1,098 件", price:"$27.4（折算）", g:"第二组", s:76, c:"圣诞挂饰 / 回收金属",
+     l:"https://www.etsy.com/search?q=recycled+cutlery+bird+ornament", e:"recycled cutlery bird ornament",
+     why:"叉勺焊成的鸟，环保叙事＋一眼辨识，$27 的挂饰在 Etsy 圣诞档能卖，且是「手工感」最强的品类。", diff:"做「一家四口」尺寸套组，挂树＋挂门两款", comp:"焊点与边缘需打磨，防割伤；回收金属声明不可夸大",
+     sig:"EtsyHunt 12-01：总销 1,098、营收 $30.1k；eRank「ornament」从第 41 升到第 6", size:"约 12×7CM/4.7×2.8in"},
+    {n:"Personalized Interlocking Wooden Hearts 交扣木心", shop:"OrythalenCo", sold:"249 件", price:"$28.2（折算）", g:"第三组", s:72, c:"木器 / 情侣纪念",
+     l:"https://www.etsy.com/search?q=interlocking+wooden+hearts+couple+gift", e:"interlocking wooden hearts couple gift",
+     why:"刚起量的新品（总销 249），周销已 111，属于早期信号；但同款在 Etsy 已有大量近似，价格战风险高。", diff:"加「日期＋坐标」双刻，把纪念属性做重", comp:"木器无认证；刻字排版需原创",
+     sig:"EtsyHunt 12-01：总销 249、周销 111、营收 $7.0k，早期爬坡", size:"约 15×10CM/5.9×3.9in"},
+    {n:"Legend of Zelda Breakable Pot with Rupees 塞尔达陶罐", shop:"OakMesaGifts", sold:"1,485 件", price:"$60（折算）", g:"第三组", s:70, c:"IP 周边 / 树脂摆件",
+     l:"https://www.etsy.com/search?q=breakable+pot+rupees", e:"breakable pot rupees",
+     why:"营收 $89.1k 很猛，但整条线建立在任天堂 IP 上，做同款等于直接踩侵权。", diff:"不做同款，只借「可敲碎＋掉出小物」的玩法，换成原创罐型与自有 IP", comp:"任天堂商标与形象侵权高风险，Etsy 已大量下架同类；不建议照抄",
+     sig:"EtsyHunt 12-01：总销 1,485、营收 $89.1k，单品营收榜前列", size:"约 10×8CM/3.9×3.1in"},
+  ]
+};
+
 const az = q => "https://www.amazon.com/s?k=" + encodeURIComponent(q);
 const tk = q => "https://www.tiktok.com/search?q=" + encodeURIComponent(q);
+const et = q => "https://www.etsy.com/search?q=" + encodeURIComponent(q);
 const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const chipCls = g => g.indexOf("第一组")===0 ? "chip g" : g.indexOf("第二组")===0 ? "chip b" : "chip y";
 
@@ -597,9 +646,12 @@ function productCard(p){
       <span class="${chipCls(p.g)}">${esc(p.g)}</span>
       ${p.s?`<span class="chip">${p.s} 分</span>`:""}
       <span class="chip">${esc(p.price)}</span>
+      ${p.shop?`<span class="chip b">${esc(p.shop)}</span>`:""}
+      ${p.sold?`<span class="chip">${esc(p.sold)}</span>`:""}
     </div>
     <p class="why"><span>${esc(p.why)}</span></p>
     <div class="links">
+      ${p.ld?`<a class="btn" href="${esc(p.ld)}" target="_blank" rel="noopener"><span>直达商品页</span></a>`:""}
       <a class="btn" href="${az(p.e)}" target="_blank" rel="noopener"><span>Amazon 查同款</span></a>
       <a class="btn" href="${tk(p.e)}" target="_blank" rel="noopener"><span>TikTok 看趋势</span></a>
     </div>
@@ -633,6 +685,7 @@ function viewToday(){
   <h2>全套板块</h2>
   <div class="tiles">
     <a class="tile" href="#/new"><b>新品榜</b><span>纯外部新品，与内部 SKU 零重叠，双链接</span></a>
+    <a class="tile" href="#/etsy"><b>Etsy 新品</b><span>手工定制十款，按站内销量与搜索词选</span></a>
     <a class="tile" href="#/derive"><b>共性衍生款</b><span>从内部数据找机制，推导下一个形态</span></a>
     <a class="tile" href="#/predict"><b>预测榜</b><span>可证伪的数值判断＋回填日</span></a>
     <a class="tile" href="#/site"><b>独立站雷达</b><span>店铺流量异动＋广告密度四信号交叉</span></a>
@@ -795,8 +848,17 @@ function viewSiteRadar(){
   <p class="note"><span>来源：各站商品页实时抓取；Trendtrack（店铺流量与在投广告）；Business Wire 11-30 Kitsch 直播稿；USA TODAY 12-04 TikTok Shop 报道；TikTok 美区日榜 12-09 快照。每天 08:00 随站点刷新。</span></p>`;
 }
 
+function viewEtsy(){
+  const e = etsy;
+  return `<h1>Etsy 新品榜</h1>
+  <p class="lead">${esc(e.brief)}</p>
+  <div class="note"><span>口径：EtsyHunt 2026-12-01 销量榜（总销量 / 周销量 / 营收）＋ eRank 2026-11 美国站搜索词排名。Etsy 商品页有反爬，链接给的是站内精确标题搜索，点进去就是同款列表；价格按营收÷销量折算，标「折算」。</span></div>
+  <div class="grid">${e.products.map(productCard).join("")}</div>
+  <p class="note"><span>更新 ${esc(e.date)} · 每天 10 款，随 08:00 定时任务刷新</span></p>`;
+}
+
 const NAV = [
- ["#/today","今日"],["#/new","新品榜"],["#/derive","衍生款"],["#/predict","预测"],
+ ["#/today","今日"],["#/new","新品榜"],["#/etsy","Etsy"],["#/derive","衍生款"],["#/predict","预测"],
  ["#/hot","热点"],["#/calendar","日历"],["#/sales","总表"],["#/site","独立站"],["#/archive","归档"]
 ];
 function renderNav(cur){
@@ -813,6 +875,7 @@ function render(){
   let html;
   if(h==="#/new") html = viewNew(days[0].date);
   else if(h.indexOf("#/day/")===0) html = viewNew(h.replace("#/day/",""));
+  else if(h==="#/etsy") html = viewEtsy();
   else if(h==="#/derive") html = viewDerive();
   else if(h==="#/predict") html = viewPredict();
   else if(h==="#/hot") html = viewHot();
