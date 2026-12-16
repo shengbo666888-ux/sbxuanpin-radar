@@ -30,6 +30,7 @@ main{max-width:1120px;margin:0 auto;padding:18px 16px 64px}
 h1{font-size:20px;margin:0 0 4px}
 h2{font-size:15px;margin:24px 0 10px;color:#fff}
 p.lead{color:var(--sub);font-size:13px;line-height:1.7;margin:0 0 14px}
+p.sub{color:#5fe0b6;font-size:12px;letter-spacing:.3px;margin:6px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
 .card h3{margin:0 0 3px;font-size:14.5px;color:#fff;line-height:1.4}
@@ -638,89 +639,90 @@ const siteRadar = {
 
 const etsy = {
   date:"2026-12-16",
-  title:"12-16 Etsy 新品榜 · 十款（加拿大站换血）",
-  brief:"今天整批换到 EtsyHunt 加拿大站（数据更新 12-01），十款全部是实物定制件，前排三款都是「刻字/照片/生辰花」这类不可退货的低退货品：榜一钢印周销 1,445，榜二礼盒周销 968，榜三首婚挂饰周销 716 且总销只有 1.48K——说明它还在爬坡而不是在吃老本。这一天没有 IP 风险款，数字下载（模板/PNG/缝纫纸样）已全部剔除；唯一一笔高营收是钛合金穿刺钉（总销 9.98K、营收 $24.57 万），但它靠的是老客换钉，不当第一组推。",
+  title:"12-16 Etsy 新品榜 · 十款（全站 Top100 换批）",
+  vlog:"每日刷新记录：12-14 铝线书签批 → 12-15 欧洲四国站批 → 12-16 全站 Top100 批（本页今天十款与前 3 天已用款重复 0 款）。源榜 EtsyHunt 更新日 2026-12-01，本页刷新日 2026-12-16，每天 08:00 随站点自动换批。",
+  brief:"今天不再用国家站榜，改用 EtsyHunt 全站 Top100（更新 12-01），把 12-14／12-15 已经用过的挂饰、绣名袜、礼盒整批换掉。换来的十款集中在「布艺包袋＋围裙＋旅行配件」：周销榜一是粉色泡泡纱绣名化妆包 2,692 单，两款化妆包合计周销 3,853；营收最高的是刺绣针织包，周销 1,285、总销 3.83K、营收 $10.6 万，折算 $27.74/件——它是这批唯一单价站上 25 美元的布艺件。皮革洗漱包（周 1,343、营收 $9.4 万）与护照夹行李牌套装（总销 10.49K）属于「男性送礼」这条一直没被做烂的线。食品类（热可可粉条 $15,769）按硬约束剔除；今天有 1 个 IP 风险款（Project Hail Mary 桌面手办，影视 IP），只放第三组并标注风险，不进第一组。",
   products:[
-    {n:"Custom Book Embosser / Personalized Book Stamp（定制书籍钢印）", shop:"EternalEchoesArt", sold:"总销 4.84K / 周 1,445",
-     price:"折算 $7.27（营收 $35,175÷4.84K；含加购转印纸，单件实售多在 $25 以上）", c:"纸品定制 / 书印",
-     l:"https://www.etsy.com/search?q=custom%20book%20embosser", e:"custom book embosser",
-     why:"一本书一枚印，复购逻辑是「又买了一本书」；自带礼品属性，定制不可退，退货率天然低",
-     diff:"做「图书馆系列」+ 姓名首字母双排，附赠转印纸；比单行刻字多一层藏书感",
-     comp:"刻字类无特殊认证；不得使用受版权保护的藏书票/动漫图案",
-     sig:"EtsyHunt 加拿大站 12-01 榜第 1：周销 1,445、总销 4.84K、营收 $35,175",
-     size:"印章 4.5×4.5×12CM/1.77×1.77×4.72in，包装盒 13×9×5CM/5.12×3.54×1.97in", g:"第一组", s:84},
-    {n:"First Christmas Married Photo Ornament（首婚纪念相片挂饰）", shop:"WitKingCreations", sold:"总销 1.48K / 周 716",
-     price:"折算 $25.24（营收 $37,358÷1.48K）", c:"定制挂饰",
-     l:"https://www.etsy.com/search?q=first%20christmas%20married%20ornament", e:"first christmas married ornament",
-     why:"第一年结婚的仪式感：每年只卖 11-12 月，但每年都换一批新人，总销 1.48K 说明还在爬坡",
-     diff:"金属椭圆框＋黑白照片，激光刻婚礼日期；做「同年份」批量版压成本",
-     comp:"照片定制需写明 3-5 天制作周期；金属挂饰需防过敏涂层说明",
-     sig:"EtsyHunt 加拿大站 12-01 榜第 3：周销 716、总销 1.48K、营收 $37,358",
-     size:"挂饰 7×10CM/2.76×3.94in，礼盒 12×15×3CM/4.72×5.91×1.18in", g:"第一组", s:82},
-    {n:"Personalized Family Birth Flower Necklace（家族生辰花项链）", shop:"Ellentorontoshop1", sold:"总销 1.68K / 周 588",
-     price:"折算 $20.88（营收 $35,083÷1.68K）", c:"定制首饰",
-     l:"https://www.etsy.com/search?q=birth%20flower%20necklace%20personalized", e:"birth flower necklace personalized",
-     why:"把家人的生日做成花，一条链叠 2-6 朵，客单随人数往上走，复购是「家里又添了一个」",
-     diff:"一朵一朵加购（$6-8/朵），把一次性定制做成可延展的收藏链",
-     comp:"银饰需标 925 与镀层；避免「防过敏」绝对化表述",
-     sig:"EtsyHunt 加拿大站 12-01 榜第 5：周销 588、总销 1.68K、营收 $35,083",
-     size:"吊坠 1.6CM/0.63in，链长 40+5CM/15.75+1.97in", g:"第一组", s:81},
-    {n:"Personalized Toddler Purse（幼童名字毛呢斜挎包）", shop:"TheCozyStudioCrafts", sold:"总销 7.32K / 周 642",
-     price:"折算 $14.61（营收 $106,945÷7.32K）", c:"儿童包袋",
-     l:"https://www.etsy.com/search?q=personalized%20toddler%20purse", e:"personalized toddler purse",
-     why:"总销 7.32K 是这批最高，靠幼儿园开学＋生日两条刚需，全年都能卖",
-     diff:"毛呢＋刺绣名字，4 个配色、只做一个尺码——不挑身材、不挑季节",
-     comp:"儿童用品需 CPSIA；扣环属小零件，需防窒息警示并标 3+",
-     sig:"EtsyHunt 加拿大站 12-01 榜第 4：周销 642、总销 7.32K、营收 $106,945",
-     size:"包体 16×14×5CM/6.30×5.51×1.97in，背带 90CM/35.43in", g:"第二组", s:79},
-    {n:"Christmas Gift Box for Women（10 款组合圣诞礼盒）", shop:"MoonlighBySrimulyani", sold:"总销 2.33K / 周 968",
-     price:"折算 $26.16（营收 $60,956÷2.33K）", c:"礼品礼盒",
-     l:"https://www.etsy.com/search?q=christmas%20gift%20box%20for%20women", e:"christmas gift box for women",
-     why:"周销 968 是全榜第一：礼盒是「不想挑」的人唯一的选项，节前最后 8 天溢价最高",
-     diff:"毯子＋马克杯＋蜡烛＋巧克力 10 种组合，按预算分 $26/$45 两档，做企业团购版",
-     comp:"蜡烛与食品混装：出口需成分表与易燃标识；巧克力需冷链说明",
-     sig:"EtsyHunt 加拿大站 12-01 榜第 2：周销 968、总销 2.33K、营收 $60,956",
-     size:"礼盒 30×25×12CM/11.81×9.84×4.72in", g:"第二组", s:76},
-    {n:"Personalized Photo Locket Necklace（椭圆相片吊坠）", shop:"AureliaGiftsCo", sold:"总销 3.45K / 周 451",
-     price:"折算 $24.93（营收 $86,005÷3.45K）", c:"定制首饰",
-     l:"https://www.etsy.com/search?q=photo%20locket%20necklace", e:"photo locket necklace",
-     why:"纪念类刚需：宠物、逝者、孩子，四季都在卖，不靠节庆也能出货",
-     diff:"开合扣加防水胶圈，直接解决「进水发黄」这个老差评点",
-     comp:"相片打印属定制，需写明不可退；银饰镀层同前",
-     sig:"EtsyHunt 加拿大站 12-01 榜第 6：周销 451、总销 3.45K、营收 $86,005",
-     size:"吊坠 2×2.6CM/0.79×1.02in，链长 45CM/17.72in", g:"第二组", s:78},
-    {n:"Personalized Velvet Burgundy Stocking（酒红丝绒刺绣袜）", shop:"WarmCraftHouse", sold:"总销 1.59K / 周 291",
-     price:"折算 $10.96（营收 $17,430÷1.59K）", c:"节庆布艺",
-     l:"https://www.etsy.com/search?q=personalized%20velvet%20christmas%20stocking", e:"personalized christmas stocking",
-     why:"刺绣名字＝不可退货的定制，退货率天然低于成品袜；节前备货周期只要 7 天",
-     diff:"酒红丝绒＋金色刺绣，做「全家 4 只」套装，客单从 $11 拉到 $39",
-     comp:"布艺需做阻燃测试（美国 SFPA 要求）；刺绣线材需标注材质",
-     sig:"EtsyHunt 加拿大站 12-01 榜第 10：周销 291、总销 1.59K、营收 $17,430",
-     size:"袜长 45CM/17.72in，口宽 18CM/7.09in", g:"第二组", s:74},
-    {n:"WaterProof Titanium Flat Back Earring（钛合金平底耳钉/耳夹两用）", shop:"HintFineJewelry", sold:"总销 9.98K / 周 170",
-     price:"折算 $24.62（营收 $245,732÷9.98K，营收为这批最高）", c:"穿刺饰品",
-     l:"https://www.etsy.com/search?q=titanium%20flat%20back%20earring", e:"titanium flat back earring",
-     why:"总销 9.98K、营收 $24.57 万：穿刺人群复购靠「换钉」，不是靠节庆，是全年现金流",
-     diff:"前后两用＋不旋转结构，解决耳洞转动磨伤；做 4 个尺寸把鼻钉/耳骨钉人群一起收",
-     comp:"必须标 implant grade titanium（ASTM F67）；不得宣称「治愈发炎」",
-     sig:"EtsyHunt 加拿大站 12-01 榜第 17：周销 170、总销 9.98K、营收 $245,732",
-     size:"钉径 0.8-1.2CM/0.31-0.47in，杆长 0.6-0.8CM/0.24-0.31in", g:"第二组", s:77},
-    {n:"Personalized Baby Sensory Tissue Box Toy（蒙特梭利抽纸布玩具）", shop:"WarmCraftHouse", sold:"总销 899 / 周 200",
-     price:"折算 $15.42（营收 $13,863÷899）", c:"婴儿玩具",
-     l:"https://www.etsy.com/search?q=baby%20sensory%20tissue%20box%20toy", e:"baby sensory tissue box toy",
-     why:"0-1 岁唯一能安全玩的「抽纸」替代品，妈妈群自带传播，客单 $15 适合做引流款",
-     diff:"海洋主题（鲸鱼/螃蟹），内芯可替换单卖，把一次性玩具做成耗材生意",
-     comp:"CPSIA＋小零件测试；必须标 0+ 与可洗说明，不能写「益智开发」这类功效",
-     sig:"EtsyHunt 加拿大站 12-01 榜第 15：周销 200、总销 899、营收 $13,863",
-     size:"盒 22×12×12CM/8.66×4.72×4.72in", g:"第三组", s:71},
-    {n:"Custom Premium Matboard（定制画框衬板）", shop:"CustomMatBoards", sold:"总销 15.70K / 周 154",
-     price:"折算 $2.17（营收 $34,073÷15.70K；按尺寸分档，单件实售 $8-30）", c:"装裱耗材",
-     l:"https://www.etsy.com/search?q=custom%20matboard", e:"custom matboard",
-     why:"总销 1.57 万件但周销只有 154：典型老客复购型，靠尺寸长尾吃单，不靠内容",
-     diff:"30+ 颜色＋任意尺寸裁切，做「一张照片配一块板」的组合报价",
-     comp:"无认证门槛；必须写明 acid-free 参数，否则褪色差评会吃掉利润",
-     sig:"EtsyHunt 加拿大站 12-01 榜第 20：周销 154、总销 15.70K、营收 $34,073",
-     size:"按单裁切，常见 20×25CM/7.87×9.84in 与 30×40CM/11.81×15.75in", g:"第三组", s:69}
+    {n:"Personalized Embroidered Canvas Knitting Bag（刺绣帆布针织包）", shop:"mailao0813", sold:"总销 3.83K / 周 1,285",
+     price:"折算 $27.74（营收 $106,251÷3.83K）", c:"布艺包袋 / 手作收纳",
+     l:"https://www.etsy.com/search?q=personalized%20embroidered%20canvas%20knitting%20bag", e:"personalized knitting bag",
+     why:"针织人群是「工具比衣服贵」的一群人：一团毛线 $10-30，装它的包卖 $27.74 完全不违和，而且带名字就不能退",
+     diff:"内衬做 6 个插袋＋钩针位，把「装毛线」升级成「移动工作台」；配一张生辰花刺绣名卡，直接吃礼品场景",
+     comp:"布艺需做阻燃测试；刺绣线材需标成分，不可写「防火」",
+     sig:"EtsyHunt 全站 Top100 12-01 第 13：周销 1,285、总销 3.83K、营收 $106,251", size:"约 40×30×18CM/15.75×11.81×7.09in（同类口径，listing 未标尺寸）",
+     g:"第一组", s:85},
+    {n:"Personalized Embroidered Leather Toiletry Bag / Groomsmen Dopp Kit（绣名皮革洗漱包）", shop:"kailedexue", sold:"总销 4.87K / 周 1,343",
+     price:"折算 $19.34（营收 $94,176÷4.87K）", c:"旅行收纳 / 男性礼赠",
+     l:"https://www.etsy.com/search?q=personalized%20leather%20dopp%20kit%20groomsmen", e:"personalized dopp kit",
+     why:"伴郎礼是婚礼预算里最不会砍的一项：6-8 个一组下单，客单直接翻 6 倍，且必须刻字所以不可退",
+     diff:"PU 压纹做「旧化皮革」，把 $19 的观感拉到 $40；做 4 件套（洗漱包＋行李牌＋护照夹＋领带夹）统一刻字",
+     comp:"PU 需标材质不冒充真皮；刻字内容需过一遍商标词过滤",
+     sig:"EtsyHunt 全站 Top100 12-01 第 9：周销 1,343、总销 4.87K、营收 $94,176", size:"约 28×15×14CM/11.02×5.91×5.51in（同类口径，listing 未标尺寸）",
+     g:"第一组", s:83},
+    {n:"Custom Preppy Seersucker Makeup Bag（泡泡纱绣名化妆包）", shop:"WisconsinKrafts", sold:"总销 12.97K / 周 2,692",
+     price:"折算 $4.22（营收 $54,717÷12.97K；营收为估算，实际单件多在 $12-22）", c:"布艺包袋 / 化妆包",
+     l:"https://www.etsy.com/search?q=preppy%20seersucker%20makeup%20bag%20monogram", e:"seersucker makeup bag",
+     why:"周销 2,692 是这批唯一破 2,500 的：$12-18 的价格带＋绣名字，是毕业生和伴娘礼的标准件，全年都卖",
+     diff:"同色系做 3 个尺码（化妆包／笔袋／洗漱包），把单件变套装；绣字只做首字母，压工费",
+     comp:"布艺阻燃测试；名称不得未授权使用大学校名与校徽（这条最容易踩）",
+     sig:"EtsyHunt 全站 Top100 12-01 第 1：周销 2,692、总销 12.97K、营收 $54,717（美国站 WisconsinKrafts）", size:"约 22×15CM/8.66×5.91in（同类口径，listing 未标尺寸）",
+     g:"第一组", s:82},
+    {n:"Personalized Faux Leather Makeup Bag / Embroidered Toiletry Pouch FF08（压纹皮革化妆包）", shop:"AldjervStyles", sold:"总销 4.34K / 周 1,161",
+     price:"折算 $13.47（营收 $58,463÷4.34K）", c:"化妆包",
+     l:"https://www.etsy.com/search?q=personalized%20faux%20leather%20makeup%20bag", e:"personalized makeup bag",
+     why:"和泡泡纱那款是同一需求的两档价格：$13 的压纹皮面负责「送礼体面」，两款一起上能吃掉 $12-25 整段",
+     diff:"内衬做防水涂层（化妆品漏液是最大差评源），拉链换金属双头；做「名字＋生日花」双绣",
+     comp:"PU 材质标注；化妆品接触面需说明可擦拭、不含溶剂",
+     sig:"EtsyHunt 全站 Top100 12-01 第 16：周销 1,161、总销 4.34K、营收 $58,463", size:"约 20×12×7CM/7.87×4.72×2.76in（同类口径，listing 未标尺寸）",
+     g:"第一组", s:80},
+    {n:"Custom Face Pajama Pants / Photo Print Pants（印花人脸睡裤）", shop:"MYPHOTOBLANKET", sold:"总销 4.24K / 周 1,158",
+     price:"折算 $12.00（营收 $50,862÷4.24K）", c:"印花家居服",
+     l:"https://www.etsy.com/search?q=custom%20face%20pajama%20pants", e:"custom face pajama pants",
+     why:"「把全家人的脸印在裤子上」是纯情绪消费，圣诞／父亲节两个节点都能复用，且印脸就无法退货",
+     diff:"做「一张主图＋满版小头」两种排版，配同款圣诞袜；尺码只做 S-XL 四档，控 SKU",
+     comp:"需肖像授权书（客户上传即授权）；印花油墨需 OEKO-TEX 说明",
+     sig:"EtsyHunt 全站 Top100 12-01 第 17：周销 1,158、总销 4.24K、营收 $50,862", size:"裤长约 100CM/39.37in，腰围 70-90CM/27.56-35.43in（松紧，同类口径）",
+     g:"第一组", s:78},
+    {n:"Custom Family Apron / Personalized Stripe Baking Smock（条纹绣名家庭围裙）", shop:"Timo个性化艺术", sold:"总销 6.68K / 周 1,859",
+     price:"折算 $7.49（营收 $50,033÷6.68K）", c:"厨房布艺",
+     l:"https://www.etsy.com/search?q=custom%20family%20apron%20personalized", e:"custom family apron",
+     why:"全家一套 4-5 件是它真正的卖法：单人围裙不值钱，但「妈妈/爸爸/孩子」成套就是节日合照道具",
+     diff:"做「姓氏＋每人名字」的家庭套装（4 件 $29.9），单件不单卖，直接把客单从 $7 拉到 $30",
+     comp:"厨房布艺阻燃；儿童款需 CPSIA 与系带长度限制",
+     sig:"EtsyHunt 全站 Top100 12-01 第 3：周销 1,859、总销 6.68K、营收 $50,033（德国店 Timo个性化艺术）", size:"成人约 70×85CM/27.56×33.46in；儿童约 50×60CM/19.69×23.62in（同类口径）",
+     g:"第二组", s:77},
+    {n:"Personalized Passport Holder & Luggage Tag Set（护照夹＋行李牌套装）", shop:"MoonlitMvmarket", sold:"总销 10.49K / 周 1,340",
+     price:"折算 $4.99（营收 $52,325÷10.49K；实售多为 $18-26 套装）", c:"旅行配件",
+     l:"https://www.etsy.com/search?q=personalized%20passport%20holder%20luggage%20tag%20set", e:"passport holder luggage tag set",
+     why:"总销 10.49K 说明这是常年款，不靠节庆：毕业旅行、蜜月、出差三条线全年出货",
+     diff:"做「首字母烫金＋目的地城市」两款主题，加一张行李牌绑带；套装定价 $19.9 打穿单件竞品",
+     comp:"PU/真皮需如实标注；烫金不得使用航空公司标识",
+     sig:"EtsyHunt 全站 Top100 12-01 第 11：周销 1,340、总销 10.49K、营收 $52,325", size:"护照夹 14×10CM/5.51×3.94in；行李牌 10×6CM/3.94×2.36in（同类口径）",
+     g:"第二组", s:76},
+    {n:"Toilet Finder Electronic Keyring（找厕所电子钥匙扣）", shop:"YouTapIt", sold:"总销 6.04K / 周 1,524",
+     price:"折算 $8.17（营收 $49,355÷6.04K）", c:"创意电子小件",
+     l:"https://www.etsy.com/search?q=toilet%20finder%20keyring", e:"toilet finder keyring",
+     why:"英国站跑出来的真需求：NFC 贴一下弹最近公厕地图，$8 的电子件做「老爸笑话礼物」，天然适合短视频演示",
+     diff:"改成 NFC 卡＋钥匙扣二合一，App 侧用公开公厕数据，做美/加/澳三版地图；配一张「别在裤腰上」的梗图卡",
+     comp:"NFC 芯片需 FCC/CE 声明；地图数据需注明来源与免责，不得宣称「实时空位」",
+     sig:"EtsyHunt 全站 Top100 12-01 第 6：周销 1,524、总销 6.04K、营收 $49,355（英国店 YouTapIt）", size:"直径约 5.5CM/2.17in，厚 0.8CM/0.31in（同类口径，listing 未标尺寸）",
+     g:"第二组", s:74},
+    {n:"Custom Kids Apron / Children Cooking & Painting Apron（儿童绣名围裙）", shop:"OldForkHandmade", sold:"总销 2.56K / 周 1,132",
+     price:"折算 $9.53（营收 $24,400÷2.56K）", c:"儿童布艺",
+     l:"https://www.etsy.com/search?q=custom%20kids%20apron%20personalized", e:"custom kids apron",
+     why:"和家庭围裙是同一供应链的第二入口：单卖儿童款给「只买孩子那件」的人，周销 1,132 说明这条线独立成立",
+     diff:"做「小厨师＋小画家」双面（正面防油、反面防颜料），配一顶同款小帽，$14.9 套装",
+     comp:"CPSIA＋阻燃；系带长度与颈扣需做防勒测试",
+     sig:"EtsyHunt 全站 Top100 12-01 第 20：周销 1,132、总销 2.56K、营收 $24,400（英国店 OldForkHandmade）", size:"约 50×60CM/19.69×23.62in（同类口径，listing 未标尺寸）",
+     g:"第二组", s:73},
+    {n:"Project Hail Mary Rocky Figure（《挽救计划》外星人桌面手办）", shop:"BeamTeam3D", sold:"总销 6.43K / 周 1,810",
+     price:"折算 $3.74（营收 $24,037÷6.43K；3D 打印件实售 $12-29）", c:"IP 周边 / 桌面摆件",
+     l:"https://www.etsy.com/search?q=project%20hail%20mary%20rocky%20figure", e:"project hail mary rocky figure",
+     why:"周销 1,810 全榜第 4，是电影上映带动的短期爆发，需求真但生命周期跟着档期走",
+     diff:"若做只能走「原创外星生物」路线：不复制电影造型与角色名，改成通用「科幻岩石小人」桌面摆件",
+     comp:"侵权风险高：Project Hail Mary 属影视/出版 IP，角色形象与名称均受保护，只放第三组观察，不作第一组开发",
+     sig:"EtsyHunt 全站 Top100 12-01 第 4：周销 1,810、总销 6.43K、营收 $24,037（美国店 BeamTeam3D）", size:"约 12×8×6CM/4.72×3.15×2.36in（同类口径，listing 未标尺寸）",
+     g:"第三组", s:66}
   ]
 };
 
@@ -778,7 +780,7 @@ function viewToday(){
   <h2>全套板块</h2>
   <div class="tiles">
     <a class="tile" href="#/new"><b>新品榜</b><span>纯外部新品，与内部 SKU 零重叠，双链接</span></a>
-    <a class="tile" href="#/etsy"><b>Etsy 新品</b><span>手工定制十款，按站内销量与搜索词选</span></a>
+    <a class="tile" href="#/etsy"><b>Etsy 新品</b><span>手工定制十款，每日换批（12-16 已更新，与前 3 天零重复）</span></a>
     <a class="tile" href="#/derive"><b>共性衍生款</b><span>从内部数据找机制，推导下一个形态</span></a>
     <a class="tile" href="#/predict"><b>预测榜</b><span>可证伪的数值判断＋回填日</span></a>
     <a class="tile" href="#/site"><b>独立站雷达</b><span>店铺流量异动＋广告密度四信号交叉</span></a>
@@ -944,10 +946,12 @@ function viewSiteRadar(){
 function viewEtsy(){
   const e = etsy;
   return `<h1>Etsy 新品榜</h1>
+  <p class="sub">今日已更新 ${esc(e.date)} · 十款全换 · 每日 08:00 自动刷新</p>
+  <div class="note"><span>${esc(e.vlog)}</span></div>
   <p class="lead">${esc(e.brief)}</p>
   <div class="note"><span>口径：EtsyHunt 2026-12-01 销量榜（总销量 / 周销量 / 营收）＋ eRank 2026-11 美国站搜索词排名。Etsy 商品页有反爬，链接给的是站内精确标题搜索，点进去就是同款列表；价格按营收÷销量折算，标「折算」。</span></div>
   <div class="grid">${e.products.map(productCard).join("")}</div>
-  <p class="note"><span>更新 ${esc(e.date)} · 每天 10 款，随 08:00 定时任务刷新</span></p>`;
+  <p class="note"><span>源榜日期：EtsyHunt 全站 Top100（更新 2026-12-01）· 本站刷新：${esc(e.date)} · 每天 10 款，与前 3 天已用款去重，随 08:00 定时任务换批</span></p>`;
 }
 
 const NAV = [
