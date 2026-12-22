@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>普货选品雷达 · 每日商机</title>
+<style>
+:root{
+  --bg:#0f1218; --panel:#171c25; --panel2:#1e2530; --line:#2a3342;
+  --txt:#e8edf5; --sub:#9aa7ba; --dim:#6f7d92;
+  --accent:#4da3ff; --accent2:#25d0a0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:20;background:rgba(15,18,24,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:1120px;margin:0 auto;padding:11px 16px 9px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2)}
+.hd .meta{font-size:11.5px;color:var(--dim);margin-left:auto}
+nav{max-width:1120px;margin:0 auto;padding:0 10px 9px;display:flex;gap:4px;overflow-x:auto}
+nav button{white-space:nowrap;background:transparent;border:none;color:var(--sub);
+  padding:6px 11px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit}
+nav button:hover{color:var(--txt);background:var(--panel)}
+nav button.on{background:var(--panel2);color:#fff;font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:18px 16px 64px}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:15px;margin:24px 0 10px;color:#fff}
+p.lead{color:var(--sub);font-size:13px;line-height:1.7;margin:0 0 14px}
+p.sub{color:#5fe0b6;font-size:12px;letter-spacing:.3px;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.card h3{margin:0 0 3px;font-size:14.5px;color:#fff;line-height:1.4}
+.kv{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:11px;padding:2px 7px;border-radius:6px;background:#25303f;color:#b9c6d8}
+.chip.g{background:rgba(37,208,160,.12);color:#5fe0b6}
+.chip.b{background:rgba(77,163,255,.12);color:#82bfff}
+.chip.y{background:rgba(255,180,84,.12);color:#ffc778}
+.why{font-size:13px;line-height:1.65;color:#d7e0ec;margin:6px 0 0}
+.links{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;font-size:12px;padding:5px 10px;border-radius:7px;
+  border:1px solid #31405a;background:#202a38;color:#cfe0f5}
+.btn:hover{background:#27344a;text-decoration:none}
+details{margin-top:8px;border-top:1px solid #232c39;padding-top:7px}
+summary{cursor:pointer;font-size:12px;color:var(--dim);outline:none}
+summary:hover{color:var(--sub)}
+.dl{font-size:12.5px;line-height:1.75;color:#b3c0d2;margin-top:6px}
+.dl b{color:#8fa0b6;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--panel)}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#1b2230;color:#9fb0c6;font-size:11.5px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td span{line-height:1.55}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.hero{background:linear-gradient(135deg,#16202e,#141a24);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.hero .row{display:flex;gap:24px;flex-wrap:wrap;margin-top:10px}
+.stat b{display:block;font-size:21px;color:#fff}
+.stat span{font-size:11.5px;color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:block;color:inherit}
+.tile:hover{border-color:#3a4d6b;text-decoration:none}
+.tile b{display:block;font-size:13px;color:#fff;margin-bottom:2px}
+.tile span{font-size:11.5px;color:var(--dim);line-height:1.5}
+.note{font-size:11.5px;color:var(--dim);line-height:1.7;margin-top:8px}
+.bar{height:5px;border-radius:3px;background:#222c3a;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.outline{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.oi{display:flex;gap:10px;align-items:baseline;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:inherit}
+.oi:hover{border-color:#3a4d6b;text-decoration:none}
+.oi .d{font-size:12px;color:var(--dim);min-width:74px}
+.oi .t{font-size:13px;color:#eef4fb;flex:1;line-height:1.5}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 36px;color:#4e5b6d;font-size:11.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="logo"><span class="dot"></span><span>普货选品雷达</span></div>
+    <div class="meta"><span id="hdMeta"></span></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<footer>
+  <div>来源：TikTok Shop 美区公开日榜、Amazon 新品公开报道、内部销售样本。榜单为平台显示口径，GMV 为估算。</div>
+  <div>约束：不做食品、膳食补充剂及入口类（唇部/口腔）；美妆个护可做。尺寸为参考值，以工厂实测为准。</div>
+</footer>
+<script>
+/* ==================== 数据 ==================== */
+const UPDATED = "2026-12-22";
+
+const days = [
+{
+  date:"2026-12-22",
+  title:"12-22 新品榜 · 二十款可做白牌",
+  brief:"口径换了：不再抄 TikTok 销量榜，改成两头夹——TikTok 近 30 天上架、7 天在起量的白牌，加 Amazon 新品里「评论少但月销高」的白牌，两边对上才算候选。20 款全部过可做门槛（无尺码、无入口类），带电池和儿童玩具单列第三组并标认证成本。",
+  products:[
+    {n:"白牌双层不锈钢保温便当盒 1.5L 圆桶带分隔",e:"insulated stainless steel lunch box double layer bento",c:"厨房/便当",sig:"TikTok 美区日销量 7 天 5,851 单、累计 6,813 单；7 天增速 无数据；上架 2026-11-29",price:"建议 $22.9–27.9",size:"直径约16×高20CM / 约6.3×7.9in（商品页未标，按同类估算）",why:"打工人带饭 + 冬天想喝口热汤，一层饭一层汤不串味；短视频「开盖冒热气」三秒就出效果",diff:"加硅胶密封圈+折叠勺，主打「汤不洒」；补 1.2L / 2L 两个规格切不同人群",comp:"Amazon 同类集中在 $19.99–29.99，品牌分散无绝对头部（review 中位数待核）",g:"第一组",s:"82",ld:"https://shop.tiktok.com/us/pdp/1732950512993210607"},
+    {n:"白牌二合一锅盖+厨具收纳架",e:"pot lid holder utensil rack 2 in 1 stainless",c:"厨房/收纳",sig:"TikTok 美区日销量 7 天 5,754 单、累计 14,806 单；7 天增速 无数据；上架 2026-11-25",price:"建议 $15.9–18.9",size:"约24×12×10CM / 9.4×4.7×3.9in（商品页未标，按同类估算）",why:"小厨房台面不够用，锅盖没地方放；一件解决锅盖立放+铲勺插放",diff:"做成可拆卸两层、加防滑硅胶脚；出「窄缝款」适配 15CM 台面缝",comp:"Amazon 同类评价普遍 <500，多为塑料款，不锈钢款少（结构差异明显）",g:"第一组",s:"84",ld:"https://shop.tiktok.com/us/pdp/1732938221387682645"},
+    {n:"白牌床单固定夹 4 件装（带锁扣）",e:"bed sheet clips fasteners 4 pack heavy duty",c:"家居/床品",sig:"TikTok 美区日销量 7 天 4,591 单、累计 4,592 单；7 天增速 无数据；上架 2026-12-02",price:"建议 $9.9–12.9",size:"单片约5×3CM / 约2×1.2in（商品页未标，按同类估算）",why:"床单每天跑偏是刚需痛点，演示视频一秒就能看懂；4 件装价格低、复购和凑单都好卖",diff:"加宽夹口适配厚床垫（25CM 以上），出 8 件家庭装；配色做白/灰/米",comp:"Amazon 同类以 8–12 件塑料装为主，单价低于 $10，评论中位低（可直接切入）",g:"第一组",s:"80",ld:"https://shop.tiktok.com/us/pdp/1732964887494431362"},
+    {n:"白牌粘性感官球 4 件装（可拉伸可粘贴）",e:"sticky sensory balls squishy fidget 4 pack",c:"玩具/解压",sig:"TikTok 美区日销量 7 天 4,707 单、累计 8,868 单；7 天增速 无数据；上架 2026-11-27",price:"建议 $12.9–15.9",size:"单球直径约5CM / 约2in（商品页未标，按同类估算）",why:"解压类在 TikTok 一直自带流量，粘墙粘天花板这个动作最适合拍短视频",diff:"做「不留胶」配方 + 收纳盒套装；加夜光款拉高客单",comp:"Amazon 同类价格带 $9.99–15.99，头部评论 1,000–3,000，仍有新品进榜空间",g:"第一组",s:"78",ld:"https://shop.tiktok.com/us/pdp/1732953892573712997"},
+    {n:"白牌仿真猪形毛绒抱枕",e:"pig shaped plush cushion throw pillow",c:"家居/毛绒",sig:"TikTok 美区日销量 7 天 1,152 单、累计 2,983 单；7 天增速 无数据；上架 2026-11-30",price:"建议 $18.9–22.9",size:"约45×28CM / 约17.7×11in（商品页未标，按同类估算）",why:"丑萌动物抱枕在 11 月底起量，单价 20 美元上下、送礼场景天然；拍摄只需放沙发上",diff:"做「猪+猴」系列换脸，配合动物热点出限定配色",comp:"Amazon 毛绒抱枕头部被大牌占，但仿真动物细分评论多为几百（可切）",g:"第一组",s:"76",ld:"https://shop.tiktok.com/us/pdp/1732957375030989565"},
+    {n:"白牌不锈钢厨房滤网漏斗（可拆滤网）",e:"stainless steel kitchen funnel removable strainer",c:"厨房/工具",sig:"TikTok 美区日销量 7 天 1,124 单、累计 1,129 单；7 天增速 无数据；上架 2026-11-30",price:"建议 $17.9–20.9",size:"口径约12CM、高约9CM / 约4.7×3.5in（商品页未标，按同类估算）",why:"一物两用（过滤+漏斗）在短视频里很好演示，厨房小工具客单低决策快",diff:"做可拆三件套（滤网/漏斗/量杯），主打「洗米不撒」",comp:"Amazon 漏斗类评论中位普遍 <400，无垄断品牌",g:"第一组",s:"79",ld:"https://shop.tiktok.com/us/pdp/1732941703740036073"},
+    {n:"白牌汽车遮阳板延伸板（日夜两用偏光）",e:"car sun visor extension anti glare polarized",c:"汽配/驾驶",sig:"TikTok 美区日销量 7 天 3,456 单、累计 4,400 单；7 天增速 无数据；上架 2026-12-01",price:"建议 $29.9–34.9",size:"约32×14CM / 约12.6×5.5in（商品页未标，按同类估算）",why:"低角度太阳直射是司机高频抱怨点，安装演示极短；冬季低日照+雪地反光同样适用",diff:"加「日夜双片」可翻结构，做 SUV/卡车加宽款",comp:"Amazon 同类多在 $19.99–39.99，评论数百级，无头部垄断（可切）",g:"第一组",s:"81",ld:"https://shop.tiktok.com/us/pdp/1732954508356980776"},
+    {n:"白牌四层加厚汽车前挡雪罩（带防盗钩）",e:"car windshield snow cover 4 layer winter",c:"汽配/季节",sig:"TikTok 美区日销量 7 天 1,145 单、累计 1,155 单；7 天增速 无数据；上架 2026-11-27",price:"建议 $17.9–21.9",size:"约145×70CM / 约57×27.6in（商品页未标，按同类估算）",why:"美东本周进入寒潮窗口，挡雪罩是「明天下雪今晚下单」的即时需求",diff:"加磁吸边+后视镜套一体，做「30 秒装好」卖点",comp:"Amazon 同类价格 $15.99–24.99，11 月起评论增长快但头部评论仍 <1,000",g:"第一组",s:"77",ld:"https://shop.tiktok.com/us/pdp/1732941407530292201"},
+    {n:"白牌五刀香草剪（带保护盖+清洁梳）",e:"herb scissors 5 blade with cover cleaning comb",c:"厨房/工具",sig:"TikTok 美区日销量 7 天 19,565 单、累计 21,913 单；7 天增速 无数据；上架 2026-11-26",price:"建议 $18.9–21.9",size:"全长约22×宽8CM / 约8.7×3.1in（商品页未标，按同类估算）",why:"TikTok 美区近 7 天 19,565 单、$40.6 万，是这个品类的绝对头部；但 Amazon 已被三四个品牌吃满",diff:"只能改款：加磁吸刀套、出「葱花/香菜」双刀头、做 2 支礼盒",comp:"Amazon 前 8 名 review 2,399–13,449、月销 9,000–21,688，头部垄断明显（不建议正面硬打）",g:"第二组",s:"63",ld:"https://shop.tiktok.com/us/pdp/1732938186798960799"},
+    {n:"白牌木质眼镜盒（附超细纤维布）",e:"wooden eyewear case glasses box",c:"配饰/收纳",sig:"TikTok 美区日销量 7 天 3,699 单、累计 4,761 单；7 天增速 无数据；上架 2026-11-26",price:"建议 $22.9–26.9",size:"约16×7×5CM / 约6.3×2.8×2in（商品页未标，按同类估算）",why:"木质质感 + 送礼属性，客单 25 美元偏上但视觉溢价高；配镜人群稳定",diff:"做磁吸翻盖 + 内衬绒布，出「可刻字」礼品款",comp:"Amazon 木质眼镜盒评论多为百级，价格带 $18–30，无大牌",g:"第二组",s:"72",ld:"https://shop.tiktok.com/us/pdp/1732946459539772106"},
+    {n:"白牌轻量金属框阅读眼镜（多度数可选）",e:"reading glasses men women lightweight metal frame",c:"配饰/眼镜",sig:"TikTok 美区日销量 7 天 4,136 单、累计 4,948 单；7 天增速 无数据；上架 2026-11-26",price:"建议 $11.9–14.9",size:"镜宽约13.5CM / 约5.3in（商品页未标，按同类估算）",why:"老花镜是常青需求，多度数 SKU 矩阵天然适合铺货；TikTok 上「戴上瞬间看清」对比视频转化强",diff:"把度数做成 1.0/1.5/2.0/2.5 四档并做颜色区分，配硬盒",comp:"Amazon 老花镜头部评论上万但价格战激烈，新品靠「度数齐全+硬盒」切细分",g:"第二组",s:"70",ld:"https://shop.tiktok.com/us/pdp/1732946398674719434"},
+    {n:"白牌 5 合 1 变形飞盘球（户外弹跳）",e:"transforming flying disc ball pop up frisbee",c:"户外/玩具",sig:"TikTok 美区日销量 7 天 17,192 单、累计 42,124 单；7 天增速 -28%；上架 2026-11-15",price:"建议 $29.9–38.9",size:"展开直径约22CM / 约8.7in（商品页未标，按同类估算）",why:"TikTok 7 天 17,192 单，但 7 天增速已 -28%，进入平台期；夏天才是它的主战场",diff:"做夜光款 + 3 件家庭装，抢明年 4–6 月户外季",comp:"Amazon 同类 $25–39，评论中位数百，仍有位置，但现在入场只能吃到残季",g:"第二组",s:"66",ld:"https://shop.tiktok.com/us/pdp/1732899237776757142"},
+    {n:"白牌 72ft 200LED 太阳能防水串灯",e:"solar string lights outdoor waterproof 200 led",c:"户外/节庆",sig:"TikTok 美区日销量 7 天 1,194 单、累计 2,350 单；7 天增速 70%；上架 2026-11-16",price:"建议 $26.9–30.9",size:"灯串总长 22M / 72ft，单灯珠间距约 11CM / 4.3in（商品页标注 72ft）",why:"圣诞+新年双节点，太阳能免布线是最大卖点；节后转向庭院常亮场景",diff:"做「8 模式 + 遥控」升级款，配地插支架",comp:"Amazon 串灯竞争激烈但多为低价裸灯串，套装+遥控款仍有空隙",g:"第二组",s:"74",ld:"https://shop.tiktok.com/us/pdp/1732926938418614603"},
+    {n:"白牌 Best Dad 复古车牌金属牌",e:"best dad ever metal sign license plate wall art",c:"礼品/装饰",sig:"TikTok 美区日销量 7 天 4,300 单、30 天 8,078 单；7 天增速 30%；上架 2026-11-06",price:"建议 $13.9–16.9",size:"约15×30CM / 约5.9×11.8in（商品页未标，按同类估算）",why:"父亲节礼品是每年 5 月中到 6 月中的确定性窗口，现在上架正好养评论",diff:"做「Best Dad / Best Grandpa / Bonus Dad」三款，加磁吸背贴",comp:"Amazon 同类评论数百、价格 $12–20，节日性强但可做",g:"第二组",s:"71",ld:"https://shop.tiktok.com/us/pdp/1732863095696691911"},
+    {n:"白牌浴室手机支架+蓝牙音箱二合一",e:"shower phone holder bluetooth speaker waterproof",c:"电子/浴室",sig:"TikTok 美区日销量 7 天 5,697 单、累计 5,728 单；7 天增速 18890%；上架 2026-11-23",price:"建议 $22.9–26.9",size:"约20×10×8CM / 约7.9×3.9×3.1in（商品页未标，按同类估算）",why:"7 天 5,697 单、7 天增速 +18,890%（低基数起量），「洗澡放歌」场景极短平快",diff:"加 IPX7 防水标 + 可旋转 360°，出「免蓝牙用扬声腔」低价版",comp:"需 FCC/CE 与电池合规，Amazon 同类评论数百但退货率偏高",g:"第三组",s:"68",ld:"https://shop.tiktok.com/us/pdp/1732904961100321172"},
+    {n:"白牌瓢虫投影踩踏游戏地垫灯",e:"ladybug floor projector stomp game light",c:"玩具/互动",sig:"TikTok 美区日销量 7 天 8,096 单、累计 14,917 单；7 天增速 无数据；上架 2026-11-24",price:"建议 $34.9–38.9",size:"投影盘直径约30CM / 约11.8in（商品页未标，按同类估算）",why:"踩上去变色的互动玩法，是最容易被家长拍成短视频的品类；7 天 8,096 单",diff:"做恐龙/海洋两套投影片，加音量可调",comp:"儿童玩具需 CPC 认证与警示标识，认证周期约 3–4 周、成本数千元",g:"第三组",s:"64",ld:"https://shop.tiktok.com/us/pdp/1732940581109600654"},
+    {n:"白牌触控发光狗项圈（松鼠投影款）",e:"led dog collar glowing projector",c:"宠物/电子",sig:"TikTok 美区日销量 7 天 1,098 单、累计 1,629 单；7 天增速 无数据；上架 2026-11-28",price:"建议 $19.9–24.9",size:"颈围可调 35–55CM / 13.8–21.7in（商品页未标，按同类估算）",why:"夜间遛狗安全 + 投影图案好玩，宠物类短视频天然高互动；7 天 1,098 单在起步",diff:"做「可换图案片」+ 三种尺寸，主打大型犬",comp:"带电池需 UN38.3/运输合规，Amazon 同类评论低但退货投诉集中在续航",g:"第三组",s:"62",ld:"https://shop.tiktok.com/us/pdp/1732949609142456753"},
+    {n:"白牌耶稣十字架投影灯（含隐藏经文）",e:"jesus cross projection light religious lamp",c:"家居/宗教装饰",sig:"TikTok 美区日销量 7 天 1,100 单、累计 4,475 单；7 天增速 无数据；上架 2026-11-25",price:"建议 $34.9–42.9",size:"高约25CM / 约9.8in（商品页未标，按同类估算）",why:"宗教装饰在美国是稳定高情感需求，7 天 1,124 单、7 天增速 +3,022%",diff:"做「可换投影片（十字/经文/圣母）」+ 定时关灯",comp:"电子需 UL/FCC；宗教题材文案注意不夸大「神迹」类宣称",g:"第三组",s:"60",ld:"https://shop.tiktok.com/us/pdp/1732944563732517256"},
+    {n:"UFIST 颈椎记忆枕 2 件装（已放弃跟款）",e:"cervical pillow memory foam 2 pack",c:"家居/寝具",sig:"TikTok 美区日销量 7 天 13,797 单、累计 15,580 单；7 天增速 1208%；上架 2026-11-12",price:"现价 $16.50 / 2 件",size:"约60×40×12CM / 约23.6×15.7×4.7in（商品页未标，按同类估算）",why:"TikTok 7 天 13,797 单看着很猛，但它是典型的「大牌已吃满」品类",diff:"不建议开发；若要碰只能做孕妇/侧睡专用等极细分",comp:"Amazon 头部单品月销 138,948、review 29,591，第二名 34,129/95,497——正面进场等于烧钱",g:"第四组",s:"38",ld:"https://shop.tiktok.com/us/pdp/1732886262319190940"},
+    {n:"Hampter 梗图拼贴毛毯（IP 风险，暂缓）",e:"hampter meme collage blanket throw",c:"家居/毛毯",sig:"TikTok 美区日销量 7 天 3,157 单、累计 3,649 单；7 天增速 570%；上架 2026-11-18",price:"现价 $16.14",size:"约130×150CM / 约51.2×59in（商品页未标，按同类估算）",why:"7 天 3,157 单、7 天增速 +570%，梗图周边起量很快",diff:"可做「仓鼠表情包」原创化重绘版本，规避原图版权",comp:"梗图原图版权归属不清，直接复刻有下架风险；原创重绘可降风险但不能零风险",g:"第四组",s:"45",ld:"https://shop.tiktok.com/us/pdp/1732911137462784998"},
+  ]
+},
+{
+  date:"2026-12-21",
+  title:"12-21 新品榜 · 十款",
+  brief:"日榜快照推进到 12-18（滞后仍是 3 天），这次终于换血：与 12-17 前 20 相比新进榜 5 个——Luxe Cosmetics 变色 CC 霜 6,258 单、Neidga 便携膝盖按摩器 4,377 单、WANSE 星月吊坠手链 4,063 单、Dr.ville 8X 烟酰胺牙膏 3,858 单（口腔入口类，直接排除）、WAKE Clothing 两件套家居服 3,222 单。托底结构收窄：礼品卡 3 席（PS 9,022 / DoorDash 5,020 / Xbox 3,692），食品只剩 Loaded Tea 3,561 一席，补充剂这版完全掉出前 20，口腔 1 席；护理美妆仍 9 席。真正值得记的变化是非美妆实物回到 8 席、服装一口气 5 席（KKPeople 5,873、Pacsun Blake 牛仔 4,722、Pacsun Jessa 3,893、Mobeso 3,311、WAKE 3,222）——截单期买家从现金等价物转向「能马上穿、马上用」的实物。所以今天十款是 4 款榜内新品（按摩器 / CC 霜 / 手链 / 两件套）＋ 6 款站外广告驱动款（Sell The Trend 11 月、10 月榜里还没用过的机器款）。硬提醒不变：节庆款只清不补，直邮一律排 1 月，1 月 5 日前把库存结构切到免钉白板、教育挂图、纸飞机这类非节庆长青款。",
+  products:[
+    {n:"Neidga Portable Electric Knee Massager（便携充电式膝盖按摩器，热敷＋振动＋红光）", e:"knee massager", c:"个人护理电器", sig:"TikTok 美区日榜 12-18 第 8：4,377 单 / $15.32 万（店 CCSales，护理和美容类目）；12-17 版前 20 无此款，属新进榜", price:"≈$35（GMV $15.32 万÷4,377）", size:"约 22×15×13CM / 8.7×5.9×5.1in，重 620g；绑带可调 30-55CM / 11.8-21.7in", why:"中老年与久坐人群的关节痛是常年搜索词，把热敷＋振动＋红光三合一做成可穿戴，$35 正好落在「送父母」最容易下手的价位；12-18 一天 4,377 单说明短视频侧刚起量", diff:"做恒温 45℃ 不断电＋15 分钟自动停的傻瓜版，砍掉多余档位；绑带加宽到 5CM 减勒痕；附膝/肩/腰三位置图示卡", comp:"属二类医疗器械边缘，宣称疗效需 FDA 510(k)，只做热敷按摩不做治疗宣称；锂电池需 UN38.3 与空运鉴定", g:"第一组", s:82},
+    {n:"Luxe Cosmetics Color Changing CC Cream 30ml（变色 CC 霜，挤白后自动匹配肤色）", e:"color changing cc cream", c:"美妆 / 底妆", sig:"TikTok 美区日榜 12-18 第 2：6,258 单 / $25.55 万（店 Luxe Cosmetics Shop）；12-17 未在榜", price:"≈$40.8（GMV÷销量）", size:"30ml；管身 12.5×3.5CM / 4.9×1.4in", why:"挤出来是白色、推开自动匹配肤色，是短视频天然的演示点，一支顶四色解决色号选择困难；$40.8 属开架偏上，可做订阅复购", diff:"把变色做冷调/暖调双版而不是四色，减少 SKU；加 SPF30 作为同价位差异点；详情页放 4 种肤色实测对比", comp:"彩妆需 FDA 化妆品备案与全成分表；不得宣称替代粉底等疗效；变色颜料须在 21 CFR 73 允许清单内", g:"第二组", s:76},
+    {n:"WANSE Gold Star & Moon Dangle Charm Bracelet（星月吊坠串珠手链，可调链长）", e:"star moon charm bracelet", c:"饰品 / 手链", sig:"TikTok 美区日榜 12-18 第 10：4,063 单 / $4.27 万（店 WANSE，时尚配饰）；客单仅 ≈$10.5", price:"≈$10.5（GMV÷销量）", size:"可调 16-22CM / 6.3-8.7in；单颗吊坠 2-3CM / 0.8-1.2in", why:"$10 价格带是短视频冲动位，星月主题不吃节庆也能卖；但单价低、材质靠镀层，退货与差评主要来自褪色", diff:"改不锈钢底＋PVD 镀金，把「洗澡可戴」写进主图；做星座 12 款系列吃复购", comp:"镀层镍释放须符合欧盟 REACH 附录 XVII；儿童饰品需 CPSIA；不得使用他人设计图样", g:"第三组", s:62},
+    {n:"WAKE Clothing Two-Piece Crop Tee & Drawstring Pants Lounge Set（短款上衣＋抽绳长裤家居两件套）", e:"two piece lounge set women", c:"女装 / 家居服", sig:"TikTok 美区日榜 12-18 第 20：3,222 单 / $15.97 万（店 WAKE CLOTHING）；12-17 未在榜", price:"≈$49.6（GMV÷销量）", size:"S-XL；裤长 100CM / 39.4in，上衣衣长 42CM / 16.5in，裤腰可调 60-80CM / 23.6-31.5in", why:"$49.6 的成套家居服在 12 月是「送人＋自穿」双场景，成套比单件更好卖；但服装退货率是所有品类里最高的", diff:"做莫代尔＋氨纶不透版，腰头加宽到 6CM 不卷边；只做灰、燕麦两色、一色三码，压库存", comp:"纺织需纤维成分标与加州 65；成人款不涉 CPSIA，若做童版需加儿童抽绳安全", g:"第二组", s:70},
+    {n:"PieMagic Molds 8 Festive Styles（节日造型烘焙模具 8 款一套）", e:"pie molds", c:"厨房工具 / 烘焙", sig:"Sell The Trend 11 月榜第 3：月营收 $113,055，采购 $2.28→售 $59.95（利润 $57.67），1.08x 广告在投", price:"$59.95（采购 $2.28）", size:"单模 10×10×4CM / 3.9×3.9×1.6in，8 款一套", why:"26 倍价差的极端样本：模具本身是注塑件，溢价全在造型与套装盒；11-12 月烘焙内容是刚需素材，1 月可平移到「新年饼干」", diff:"不做 8 款混装，改主模 1 个＋4 个替换片，压运费与库存；附裱花袋与配方卡", comp:"食品接触需 FDA 21 CFR 177 与 LFGB；不得宣称可进烤箱超过 200℃，除非材质实测达标", g:"第一组", s:80},
+    {n:"GreenGlide Trimmer（无线草坪修边机，含 2 块电池）", e:"cordless grass trimmer", c:"户外工具 / 园艺", sig:"Sell The Trend 10 月榜第 1：月营收 $95,805，采购 $31.03→售 $89.95（利润 $58.92），1.53x 广告在投", price:"$89.95（采购 $31.03）", size:"全长 120CM / 47.2in；切割宽 15CM / 5.9in；机身重 2.1kg", why:"高客单工具靠「一次买齐」承接春季前备货，$58.92 利润给足广告空间；但锂电池是跨境物流硬门槛", diff:"做主機共用「一机三头」（修边/割草/吹叶），电池充电器统一；刀片与电池单卖做客单", comp:"锂电池需 UN38.3、MSDS 与空海运鉴定；刀片需警示标签；未做 CE 实测不得贴 CE", g:"第二组", s:74},
+    {n:"TimeQuest History Chart 6,000-Year Timeline（六千年历史时间轴挂图）", e:"history timeline chart", c:"教育 / 挂图", sig:"Sell The Trend 11 月榜第 10：月营收 $40,875，采购 $14.34→售 $39.95（利润 $25.61），1.56x 广告在投", price:"$39.95（采购 $14.34）", size:"60×90CM / 23.6×35.4in，卷筒包装", why:"教育挂图吃「开学＋圣诞礼物」两个档期，$39.95 让家长当教具而不是海报买；内容可无限细分（朝代史/科学史/音乐史）", diff:"做可贴墙静电膜版免打钉，附 20 张贴纸做互动；分世界史与中国史两版", comp:"印刷品含地图需注意国界表述合规；不得使用他人版权图；无小零件不涉 CPSIA 小件测试", g:"第二组", s:72},
+    {n:"PaperJet Flyer Kit（纸飞机发射器套装，含 24 张预折纸）", e:"paper airplane kit", c:"玩具 / 亲子手工", sig:"Sell The Trend 11 月榜第 2：月营收 $36,045，采购 $13.95→售 $39.95（利润 $26.00）", price:"$39.95（采购 $13.95）", size:"发射器 20×8×6CM / 7.9×3.1×2.4in；纸 20×20CM / 7.9×7.9in", why:"一按就飞的物理演示天生适合短视频，$39.95 是亲子礼物标准价带，纸是耗材能复购", diff:"纸做预折线省掉教学成本，发射器做三档力度；附 10 个飞行挑战卡把玩法固定下来", comp:"玩具需 ASTM F963 与 CPSIA，3 岁以下小件需警示；纸制品需防火标注", g:"第一组", s:78},
+    {n:"Stick and Write Electrostatic Whiteboard（静电吸附白板，免钉免胶）", e:"electrostatic whiteboard", c:"办公 / 家居收纳", sig:"Sell The Trend 补充榜：月营收 $39,519，采购 $2.32→售 $24.99（利润 $22.67），价差 10.8 倍", price:"$24.99（采购 $2.32）", size:"45×100CM / 17.7×39.4in，可按尺寸裁切", why:"租房党不能打钉，静电吸附正好解「墙面不能破坏」这个硬痛点；$2.32 采购对 $24.99 售价是极高杠杆", diff:"做可裁切版＋送 4 支笔与压边条，按墙面卖 60/100/150CM 三档提客单", comp:"PVC 材质需邻苯二甲酸酯检测（CPSIA）；不得宣称永久不脱落", g:"第一组", s:76},
+    {n:"MerryMessage Bottle（瓶中信留言礼，含可换纸条仓）", e:"message in a bottle gift", c:"礼品 / 节庆", sig:"Sell The Trend 11 月榜：月营收 $48,915，采购 $11.66→售 $39.95（利润 $28.29）", price:"$39.95（采购 $11.66）", size:"瓶高 25CM / 9.8in，直径 8CM / 3.1in", why:"瓶中信等于把话写进去的情绪礼品，$39.95 在情侣与送父母两个场景都成立；但圣诞后需求断崖，只适合清仓与 2 月情人节改款", diff:"做可换芯版，纸条仓独立；配 12 张主题卡；瓶身磨砂不透，避免看到内容", comp:"玻璃制品运输需防碎包装与警示；不含食品，不涉接触材料", g:"第三组", s:64}
+  ]
+},
+{
+  date:"2026-12-20",
+  title:"12-20 新品榜 · 十款",
+  brief:"日榜快照今天从 12-16 推进到 12-17，滞后仍是 3 天，但这次推进几乎没换血：12-17 前 20 与 12-16 重合 16 席，真正新进榜只有 3 个——Pacsun Jessa 吊带 3,173 单、Hismile 漱口水 2,978 单、Toplux 镁片 2,723 单，后两个一个是口腔入口类、一个是膳食补充剂，都在不做清单里。结构上礼品卡＋食品＋补充剂合计 5 席（25%）：PS 卡 6,129、Loaded Tea 5,081、DoorDash 5,025、Xbox 3,310、Toplux 2,723；护理美妆 9 席（含 Hismile 口腔类），非美妆实物只剩 6 席。这是截单后的典型形态：头部靠现金等价物与低价消耗品托底，新品供给断了。所以今天十款只从 TikTok 侧取 1 款（Pacsun 吊带），其余 9 款来自 Sell The Trend 12 月/11 月/10 月榜里还没用过的广告驱动款——12 月榜 10 条里 8 条是圣诞装饰与礼品件，采购 $5.65-$50.94、售价 $29.95-$99.95，价差 3-7 倍。硬提醒不变：今天起节庆款只上海外仓现货，直邮一律排 1 月，否则 1 月集中爆晚到差评。",
+  products:[
+    {n:"CookieJoy Festive Christmas Cookie Press（圣诞饼干压制器，12 花片）", e:"christmas cookie press", c:"烘焙工具 / 节庆",
+     sig:"Sell The Trend 12 月榜第 4：预估月营收 $56,445，采购 $7.15 → 售价 $39.95，单件利润 $32.80，上架 2 周（广告驱动口径，非平台销量）", price:"$39.95（采购 $7.15）",
+     size:"枪身约 20×6CM / 7.9×2.4in，配 12 个花片 4CM / 1.6in，含 2 个面团筒",
+     why:"圣诞烘焙是「一年只做一次」的场景，工具类没有替代焦虑：$7 采购卖 $39 是榜单里价差最狠的一档，且「压一下出一整盘」适合 7 秒短视频",
+     diff:"做一个桶身可换花片的结构（旋扣不是卡扣，避免面团从缝里挤），配 12 个圣诞花片＋1 个通用圆片；桶身做半透明可视，让「看清面团余量」成为卖点",
+     comp:"食品接触材料需 FDA 21 CFR 177 与 LFGB；不得宣称「不粘/永不卡」，只能写结构",
+     g:"第一组", s:86},
+    {n:"MerryCover Festive Christmas Door Cover（圣诞门幅装饰布）", e:"christmas door cover", c:"节庆装饰 / 家居",
+     sig:"Sell The Trend 12 月榜第 7：预估月营收 $39,945，采购 $5.65 → 售价 $29.95，单件利润 $24.30，上架 1 周", price:"$29.95（采购 $5.65）",
+     size:"90×200CM / 35×79in（标准门幅），顶部有 3 个挂孔",
+     why:"门幅是「一分钟换门」的装饰：$5.65 采购卖 $29.95，且前后对比一镜到底，是圣诞装饰里最好拍的形态；门是入户第一眼，比墙面装饰转化更直接",
+     diff:"做 90×200CM 涤纶弹力布（不起皱、可水洗复用），四角加磁吸扣替代挂孔（铁门直接吸）；图案做原创圣诞小镇＋门框一体构图，不做通用雪人",
+     comp:"纺织装饰需阻燃（16 CFR 1610 Class 1）与邻苯检测；图案须原创，圣诞老人形象可用但不得抄他人画稿",
+     g:"第一组", s:82},
+    {n:"BuildMerry Mini Brick Holiday Surprise Calendar（微型积木圣诞倒数日历，24 格）", e:"mini brick advent calendar", c:"玩具 / 节庆",
+     sig:"Sell The Trend 12 月榜第 6：预估月营收 $42,105，采购 $13.93 → 售价 $39.95，单件利润 $26.02，上架 2 周", price:"$39.95（采购 $13.93）",
+     size:"展开 40×30CM / 15.7×11.8in，24 格，单格 8×6CM / 3.1×2.4in；拼完主体高 15CM / 5.9in",
+     why:"倒数日历＋积木是双成瘾结构：每天开一格有节奏感，拼完有成品可晒；$39.95 正好是「给孩子买」的价带，且 24 格＝24 条内容素材",
+     diff:"做 24 格「每天一只小动物＋最后拼成一棵圣诞树」的结构（有终局才有晒图动机）；积木用 ABS 大颗粒（兼容主流颗粒尺寸但不打任何品牌标），盒子做成可立起的展示盒",
+     comp:"玩具需 CPSIA/ASTM F963 与小零件警告（3 岁以下）；颗粒尺寸兼容屬通用规格，但不得使用乐高商标与 logo",
+     g:"第一组", s:84},
+    {n:"RootRise Instant Lift Hair Clip（发根蓬松夹，内嵌齿梳）", e:"hair root clip volume", c:"美发工具 / 个护",
+     sig:"Sell The Trend 10 月榜第 3：预估月营收 $52,425，采购 $8.49 → 售价 $39.95，单件利润 $31.46，竞品广告 4.94 倍（该榜竞争最激烈的一款）", price:"$39.95（采购 $8.49）",
+     size:"12×5CM / 4.7×2in（夹体），齿高 1.2CM / 0.47in",
+     why:"发根蓬松是亚洲女性最刚性的一个「5 秒改造」需求：不用吹风机、不用定型水，夹住吹 30 秒就平替沙龙；$8 采购卖 $39 是工具类最标准的价差结构，且 1 月不依赖节庆",
+     diff:"做双层齿＋硅胶防滑垫（不扯头发是最大差评点），夹口加宽到 5CM 覆盖发缝；做 2 个装（左右各一）并附「3 步用法卡」，把复购做成套装",
+     comp:"美发工具不属医疗器械，但不得宣称「生发/防脱」；与头皮接触部分需 RoHS 与邻苯检测",
+     g:"第一组", s:80},
+    {n:"MerrySip 3D Christmas Wine Glass Gift Set（3D 立体圣诞高脚杯礼盒）", e:"3d christmas wine glass set", c:"餐具 / 礼品",
+     sig:"Sell The Trend 12 月榜第 3：预估月营收 $57,075，采购 $50.94 → 售价 $99.95，单件利润 $49.01，竞品广告 2.0 倍、广告存续 1.9 个月", price:"$99.95（采购 $50.94）",
+     size:"杯高 19CM / 7.5in，容量 350ml；礼盒 36×28×13CM / 14.2×11×5.1in（2 只装）",
+     why:"3D 杯是把「圣诞晚餐桌」做成视觉中心：$99.95 是礼品价带里少见的「看起来贵但成本可控」，2 只装天然对应「主人杯＋客人杯」，适合派对场景晒图",
+     diff:"做杯身立体浮雕（圣诞树/雪屋），把手做内凹握位；礼盒内衬做 EVA 定型（玻璃运输破损是最大退货源），附 2 个杯垫把「送礼完整度」补齐",
+     comp:"玻璃器皿需 FDA 食品接触与加州 65；浮雕不得使用迪士尼/影视造型，只能用通用圣诞元素",
+     g:"第二组", s:78},
+    {n:"MerryGlow Flameless Christmas Candle Centerpiece（无火圣诞蜡烛中心摆件）", e:"flameless christmas candle centerpiece", c:"家居香薰 / 节庆",
+     sig:"Sell The Trend 12 月榜第 5：预估月营收 $62,775，采购 $21.04 → 售价 $59.95，单件利润 $38.91，竞品广告 2.8 倍", price:"$59.95（采购 $21.04）",
+     size:"整体 30×15×25CM / 11.8×5.9×9.8in，含 3 支 LED 蜡烛（高 12/15/18CM，4.7/5.9/7.1in）",
+     why:"无火蜡烛解决「有娃有猫不敢点明火」的真痛点，同时保留烛光氛围：$59.95 属家居摆件的主力价带，且「遥控开关＋定时」是短视频最好演的一步",
+     diff:"做遥控＋6 小时定时＋暖光/闪烁两模式，蜡体做真蜡浇注外观（不是塑料壳），底座做松果＋雪松的复合造型；配 3 档高度可换位，让买家自己摆",
+     comp:"LED 蜡烛需 UL/ETL 与电池仓安全（CR2032 防儿童误吞警示）；不得宣称「香薰」（无香）",
+     g:"第二组", s:79},
+    {n:"JingleGlow Solar Christmas Cascade Lights（太阳能瀑布灯串，8 条）", e:"solar christmas cascade lights", c:"户外灯饰 / 节庆",
+     sig:"Sell The Trend 12 月榜第 8：预估月营收 $61,305，采购 $21.53 → 售价 $59.95，单件利润 $38.42，竞品广告 2.7 倍，上架 3 周", price:"$59.95（采购 $21.53）",
+     size:"8 条瀑布灯各 200CM / 78.7in，间距 30CM / 11.8in；太阳能板 8×8CM / 3.1in，线长 300CM / 118in",
+     why:"太阳能免布线是户外装饰的门槛解法：不用找插座、不用拉延长线，挂在屋檐就能亮；$59.95 对应「一条屋檐」的量，且夜晚开灯瞬间是最强的短视频钩子",
+     diff:"做 8 条 200CM 可拼接（两条串起来覆盖双倍屋檐），太阳能板做可旋转支架（朝南优化），加 IP65 防水接头与 8 种闪烁模式（含常亮）",
+     comp:"户外灯需 UL/ETL、IP65 与 FCC（如含遥控）；太阳能板需符合加州 65",
+     g:"第二组", s:77},
+    {n:"PixelMerry Smart LED Car Window Display（车载车窗 LED 柔性屏）", e:"led car window display", c:"汽车配件 / 电子",
+     sig:"Sell The Trend 12 月榜第 9：预估月营收 $69,525，采购 $16.79 → 售价 $59.95，单件利润 $43.16，竞品广告 2.6 倍，上架 4 周（该月榜营收第二高）", price:"$59.95（采购 $16.79）",
+     size:"柔性屏 45×18CM / 17.7×7.1in，控制器 9×6CM / 3.5×2.4in，点烟器线 180CM / 70.9in",
+     why:"车窗屏把「车」变成一块广告位：$59.95 在汽车小件里属冲动价，且内容可换（圣诞、求婚、骂前车），天然自带传播；停车场景没有行车安全争议",
+     diff:"做 App 自定义图案＋滚动字幕，屏做柔性可弯（贴合后窗弧度），附 2 种固定方式（吸盘/魔术贴）；加「停车才亮」的自动断电，主动规避行车使用",
+     comp:"车规电子需 FCC 与点烟器过压保护；必须在说明书与详情页写明「仅限停车使用」，避免被平台判行车安全隐患",
+     g:"第二组", s:76},
+    {n:"ShapeLift V-Neck Jumpsuit（V 领收腰连体裤）", e:"v neck jumpsuit women", c:"女装 / 连体裤",
+     sig:"Sell The Trend 10 月榜第 4：预估月营收 $76,785，采购 $16.37 → 售价 $59.95，单件利润 $43.58，竞品广告 3.66 倍", price:"$59.95（采购 $16.37）",
+     size:"S-XL；裤内长 74CM / 29.1in，胸围 84-100CM / 33-39.4in，肩带可调 5CM / 2in",
+     why:"连体裤是「一套解决穿搭」的懒人解法：$59.95 比连衣裙更能撑客单，V 领＋收腰是最不挑人的版型，直播间「转身看后背」就能成交",
+     diff:"做四面弹＋内置胸垫（免内衣是差评最少的改法），腰侧做隐形抽绳（同码适配两种腰线），裤脚做直筒不堆叠（矮个子不退的关键）；做常规/加长两裤长",
+     comp:"服装需纤维成分标与加州 65；避免「瘦身/塑形」功效词，只写版型；连体裤退换率天然偏高，必须标尺码表实测数据",
+     g:"第三组", s:70},
+    {n:"Pacsun Women Jessa Sleek Cami Top（细肩带修身吊带背心）", e:"sleek cami top women", c:"女装 / 内搭",
+     sig:"TikTok 美区日榜 12-17 第 17：当期 3,173 单 / $6.64 万（折算 $20.9/单）；总销 10.39 万，是 12-17 前 20 里仅有的 3 个真新进榜之一", price:"$20.9（折算 6.64万÷3,173）",
+     size:"XS-XL；衣长 42CM / 16.5in（含可调肩带），胸围 78-96CM / 30.7-37.8in",
+     why:"吊带是「内搭＋单穿」两用件，$20 属于随手加购价带；Pacsun 用基础款拉新，说明冬季也能卖吊带——靠的是叠穿场景而不是季节",
+     diff:"做双面磨毛弹力布（不透、不勒），肩带做可调＋防滑硅胶条，领口做双层包边（洗后不卷边是关键差评点）；做 6 个低饱和色，主打「叠穿打底」",
+     comp:"商标风险：Pacsun 为注册商标，只能做同版型不能带其标与吊牌；纺织需纤维成分标",
+     g:"第三组", s:72}
+
+  ]
+},
+{
+  date:"2026-12-19",
+  title:"12-19 新品榜 · 十款",
+  brief:"日榜快照今天从 12-15 又推进到 12-16，滞后从 4 天收到 3 天，但第 2 页仍是 12-09，日榜依旧是「一版快照 + 一版旧数据」的结构。今天真正值得记的是结构变化：12-16 前 20 里有 7 个全新面孔，而且分布在六个品类——香氛（Sol de Janeiro 62 号）、运动服（OYIE 两件套）、轻奢箱包（MK 腕包）、家居香薰（B&BW 三芯蜡烛）、针织包袋（r-Chic 云朵包）、毛绒玩具（NovaToyBox 猪）、男装牛仔（Pacsun 阔腿），不再是前两天「护理美妆一枝独秀」。同时食品与礼品卡仍占 3 席（Loaded Tea、PS 卡、DoorDash 卡），说明榜单顶部还是「低价高频 + 数字卡」在托底。所以今天十款：TikTok 侧取 7 个真正的新进榜单品，另外 3 款来自 Sell The Trend 11 月榜里还没用过的广告驱动款（网格灯、马主题倒数日历、珍珠挂饰），全部避开 12-15~12-18 已用款。硬提醒：USPS 与 FedEx Ground 都已截单，今天之后所有节庆款只上海外仓现货，直邮一律按 1 月档期排，不然 1 月集中爆差评。",
+  products:[
+    {n:"Sol de Janeiro Cheirosa 62 VanillaMaxxing Perfume Mist 90ml（62 号香草身体香氛喷雾）", e:"cheirosa 62 body mist", c:"香氛 / 身体护理",
+     sig:"TikTok 美区日榜 12-16 第 6：当期 4,980 单 / $13.94 万（折算 $28/单）；总销仅 1.1 万，属刚起量的新品", price:"$28（折算 13.94万÷4,980）",
+     size:"90ml；瓶身约 4.2×4.2×13.5CM / 1.65×1.65×5.3in",
+     why:"品牌香氛从「礼盒」退回「单支」：$28 是圣诞送礼最安全的价格带，且品牌自带搜索量，同香型白牌可以直接吃品牌词外溢",
+     diff:"做「香草＋焦糖＋开心果」同香型 body mist，主打「香草不腻、留香 6 小时」，90ml 正装＋10ml 随身装双规格；包装做奶油白磨砂瓶，不印任何品牌字样",
+     comp:"化妆品需 FDA/CPNP 备案与全成分表；不得写「同款品牌」或「平替 XX」，只能用香型描述",
+     g:"第二组", s:78},
+    {n:"OYIE 2Counts Quick-Dry Long Sleeve Tee & High Waist Leggings Set（快干长袖上衣＋高腰紧身裤两件套）", e:"2 piece workout set women", c:"运动服 / 女装",
+     sig:"TikTok 美区日榜 12-16 第 7：当期 4,924 单 / $26.71 万（折算约 $54/单）；总销 10.22 万", price:"约 $54/套",
+     size:"S-XL；上衣衣长约 58CM / 22.8in，裤内长 71CM / 28in（常规码）",
+     why:"服装类唯一能稳住客单的结构就是「两件套」：$54 落在「一整套运动装」的心理价，快干面料解决冬天健身「洗了不干」的真痛点",
+     diff:"做磨毛快干双面布＋高腰收腹剪裁，六色低饱和（灰/燕麦/咖/黛蓝/黑/酒红）不做印花；裤脚加拇指孔，上衣做后背透气拼接",
+     comp:"面料需 OEKO-TEX Standard 100；避免「收腹/燃脂」类功效宣称，只能写剪裁",
+     g:"第一组", s:85},
+    {n:"Michael Kors Jet Set Travel Small Signature Logo Wristlet（老花小号腕包）", e:"designer wristlet wallet", c:"箱包 / 轻奢",
+     sig:"TikTok 美区日榜 12-16 第 10：当期 4,440 单 / $17.32 万（折算 $39/单）；总销 4.5 万", price:"$39（折算 17.32万÷4,440）",
+     size:"约 16.5×10×3.8CM / 6.5×4×1.5in",
+     why:"轻奢腕包被打成「$39 入门轻奢」：价格带刚好卡在送礼预算，老花钱包又是辨识度资产，直播间里「打开给你看内衬」就有转化",
+     diff:"只做结构：手机＋卡位＋钥匙扣三合一腕包，可拆腕带、内衬做对比色；表面用无标老花压纹（不使用任何品牌字母标与图案）",
+     comp:"商标高风险：MK 字母标与老花图案均受保护，只能做无标纹理；皮革需加州 65 号提案与偶氮染料检测",
+     g:"第三组", s:70},
+    {n:"Bath & Body Works 3-Wick Candle 14.5oz（三芯香薰蜡烛）", e:"3 wick candle 14.5 oz", c:"家居香薰",
+     sig:"TikTok 美区日榜 12-16 第 11：当期 4,270 单 / $12.54 万（折算 $29.4/单）；总销仅 9,273，属单日跳量", price:"$29.4（折算 12.54万÷4,270）",
+     size:"14.5oz；约 10.2×10.2×16.8CM / 4×4×6.6in",
+     why:"三芯蜡烛是节日家居的刚需氛围件：$29 正好是「自己留一罐＋送人一罐」的双买价带，且「点燃前后」是最适合短视频的对比画面",
+     diff:"做三芯＋木盖＋可复用玻璃罐，香型走东方木质（雪松/白杉/月神），配三罐礼盒；蜡基用大豆混合蜡，标注燃烧时长",
+     comp:"需 ASTM F2417 燃烧安全与 IFRA 香精合规；玻璃运输需蜂窝内衬，标签标警示语",
+     g:"第一组", s:83},
+    {n:"r-Chic x Cloud Bag Knitted Stripe Cloud Bag（针织条纹云朵包）", e:"knitted cloud bag", c:"箱包 / 针织",
+     sig:"TikTok 美区日榜 12-16 第 12：当期 4,160 单 / $9.46 万（折算 $22.7/单）；总销 11.08 万", price:"$22.7（折算 9.46万÷4,160）",
+     size:"约 30×18×12CM / 11.8×7.1×4.7in",
+     why:"针织云朵包是包袋里唯一能做到 $22 又带手作感的款：多图案同价（同链接 12 色）让「买第二个」成立，是典型的低客单高连带",
+     diff:"做可折叠可水洗的针织托特，内衬加磁扣＋内袋，肩带做可调；8 色图案不重复，避免使用他人版权花纹",
+     comp:"纺织包袋需纤维成分与水洗标；图案版权自持或原创",
+     g:"第二组", s:76},
+    {n:"NovaToyBox Plush Pig Sleep Buddy（毛绒猪安抚抱枕，真空压缩装）", e:"plush pig pillow", c:"毛绒玩具 / 家居",
+     sig:"TikTok 美区日榜 12-16 第 15：当期 3,798 单 / $7.7 万（折算 $20.3/单）；总销 2.19 万", price:"$20.3（折算 7.7万÷3,798）",
+     size:"约 50×30×25CM / 19.7×11.8×9.8in",
+     why:"「抱着睡的猪」是纯情绪价值单品：$20 属于「随手买给自己」的价带；真空压缩让单件体积降一半，跨境运费与仓储成本直接省出来",
+     diff:"做可拆洗外罩＋1.5kg 加重内胆的安抚版，加「会打呼」声控模块（可关）；做 40/50/70CM 三档",
+     comp:"玩具需 CPSIA/ASTM F963；必须标「非婴幼儿睡眠用品」，避免 SIDS 相关误导",
+     g:"第一组", s:80},
+    {n:"Pacsun Blake Extreme Baggy Jeans（抽绳超阔腿牛仔裤，浅靛蓝）", e:"baggy jeans men drawstring", c:"男装 / 牛仔",
+     sig:"TikTok 美区日榜 12-16 第 16：当期 3,626 单 / $22.29 万（折算约 $61.5/单）；总销 6.54 万", price:"约 $61.5/条",
+     size:"腰围 76-91CM / 30-36in；裤长 104CM / 41in；裤脚 26CM / 10.2in",
+     why:"男装里 Y2K 超阔腿是唯一有复购的裤型：抽绳腰解决「不用系皮带」，$61 客单撑得起服装的毛利结构",
+     diff:"做 13oz 硬挺丹宁＋抽绳腰头的极阔版，裤长两档（常规/加长），洗水做浅靛与做旧两色；侧缝加隐形口袋",
+     comp:"丹宁需甲醛/pH/偶氮染料检测；Pacsun 为商标，只能做同版型不能带其标",
+     g:"第三组", s:68},
+    {n:"MerryMesh Lights Smart Christmas Net Lights（智能网格圣诞灯）", e:"christmas net lights app", c:"节庆灯饰",
+     sig:"Sell The Trend 11 月榜第 4：预估月营收 $62,985，成本 $32.97 → 售价 $79.95，单件利润 $46.98（广告驱动口径，非平台销量）", price:"$79.95（成本 $32.97）",
+     size:"网面 300×200CM / 118×79in（覆盖一面墙），线长 500CM / 16.4ft",
+     why:"网格灯解决「挂灯串要爬梯子」的痛点，$80 是「一次铺满整面墙」的价带；App 变色天然适配「一键切换」的短视频结构",
+     diff:"做可裁切网面＋磁吸/扎带双固定，App 加音乐律动与节日预设；做 3 种尺寸、暖白/彩光两版",
+     comp:"灯具需 UL/ETL 认证与户外 IP65 防水；蓝牙模块需 FCC",
+     g:"第一组", s:82},
+    {n:"EquiMagic Horse Advent Calendar 24 Grids（马主题 24 格倒数日历）", e:"horse advent calendar", c:"玩具 / 节庆礼物",
+     sig:"Sell The Trend 11 月榜第 5：预估月营收 $62,625，成本 $5.09 → 售价 $39.95，单件利润 $34.86（广告驱动口径）", price:"$39.95（成本 $5.09）",
+     size:"约 40×30×6CM / 15.7×11.8×2.4in",
+     why:"倒数日历是「12 月 1 日必须到手」的强时效品，马术是极窄但极肯付钱的圈层；$40 同时是「玩具」和「日历」两个价格锚",
+     diff:"做可复用木质格＋每天一个小马具配件，明年卖「填充包」形成复购；加姓名牌做个性化",
+     comp:"玩具配件需 CPSIA，小零件标 3 岁+警示；木盒需表面涂层安全说明",
+     g:"第二组", s:75},
+    {n:"PearlSpark Pearl Christmas Ornament DIY Kit 6pcs（珍珠圣诞挂饰 DIY 六件套）", e:"pearl christmas ornament kit", c:"节庆装饰 / 手作",
+     sig:"Sell The Trend 11 月榜第 6：预估月营收 $59,205，成本 $18.93 → 售价 $69.95，单件利润 $51.02（广告驱动口径）", price:"$69.95（成本 $18.93）",
+     size:"单个球径 8CM / 3.1in；套装盒约 26×18×9CM / 10.2×7.1×3.5in",
+     why:"把装饰品做成「自己串珠」的手作体验：$70 卖的是六件的体验盒，比成品挂饰溢价约 3 倍，且 UGC 天然产出内容",
+     diff:"做珍珠＋金属线＋图解说明的 DIY 盒，加姓氏首字母配件做个性化；线材配可重复使用的收纳盒",
+     comp:"小零件与金属线需 CPSIA 与锐边测试，标注适用年龄；珍珠用仿珠并明确标注",
+     g:"第二组", s:74}
+
+  ]
+},
+{
+  date:"2026-12-18",
+  title:"12-18 新品榜 · 十款",
+  brief:"今天第一件事是好消息：美区日榜快照终于从 12-14 推进到 12-15（连着两天卡在 12-14），但翻页第 2 页仍是 12-09，所以任何「今天什么在爆」的判断都还带着 3 天时差。12-15 前 20 里护理美妆占 9 席，是这轮最高的一次，而且客单从 $6.48（米水喷雾）一路拉到 $145（medicube 五件套）——截单后流量从「送礼」转成「自用囤货」，套装在抬客单。所以今天十款换了拼法：TikTok 侧只取 12-15 真正新进榜的 2 款（PAVOI 手链套装、Dr.Melaxin 钙基眼棒），另外 8 款来自 Sell The Trend 12 月榜与 11 月榜的广告驱动口径（成本/售价/预估月营收都是它的口径，不是平台销量），并全部避开 12-14~12-17 已用款。硬提醒：今天距圣诞只剩 7 天，所有节庆款只上海外仓有货的 SKU，直邮一律按 1 月档期排。",
+  products:[
+    {n:"PAVOI 14K Gold Plated Adjustable Matching Bracelets（14K 镀金可调手链套装）", e:"14k gold plated matching bracelets set", c:"珠宝饰品 / 礼物套装",
+     sig:"TikTok 美区 12-15 日榜第 19：2,838 单、GMV $10.78 万（折算 $37.98/单）；店铺累计 7.97 万单 / $233.21 万，三个快照里第一次进前 20",
+     price:"折算 $37.98（$10.78 万÷2,838 单；套装 3-4 条）",
+     size:"可调周长 15-22CM/5.91-8.66in，链宽 0.4CM/0.16in",
+     why:"「一套多条 + 可调松紧」解决送礼的尺码问题：$38 三条等于单价 $12，比单条 $20 更容易冲动",
+     diff:"做 3 条装与 4 条装两档，吊坠换字母＋心形；包装改成可直接送礼的硬盒（省一道包装成本）",
+     comp:"14K 镀金必须标 gold plated，不得暗示实心金；需过镍释放测试与加州 Prop 65",
+     g:"第一组", s:82},
+    {n:"MerryGlow Flameless Christmas Candle Centerpiece（无火烛台餐桌中心件）", e:"flameless christmas candle centerpiece", c:"节庆装饰 / 家饰",
+     sig:"Sell The Trend 2026 年 12 月榜第 5：预估月营收 $62,775；成本 $21.04、售价 $59.95、单件毛利 $38.91；广告已跑 2 周",
+     price:"$59.95（成本 $21.04，毛利 $38.91）",
+     size:"约 30×12×25CM/11.81×4.72×9.84in（三支装烛台）",
+     why:"无火电子烛替真火：租房、有娃、有宠家庭都不能点明火，而圣诞餐桌又必须有烛光；$60 是「餐桌中心件」的心理价位",
+     diff:"做 3 档亮度＋定时熄，烛台可拆成 3 支/5 支两版；节后能当普通灯座，不一次性报废",
+     comp:"电池仓需 16 CFR 1262 防误吞；锂电池需 UN38.3 运输报告；不得写「真火效果」以免误导",
+     g:"第一组", s:80},
+    {n:"CookieJoy Christmas Cookie Press（圣诞饼干压花枪）", e:"christmas cookie press gun", c:"厨房工具 / 烘焙",
+     sig:"Sell The Trend 2026 年 12 月榜第 4：预估月营收 $56,445；成本 $7.15、售价 $39.95、毛利 $32.80（5.6 倍加价）",
+     price:"$39.95（成本 $7.15）",
+     size:"枪身 18×5CM/7.09×1.97in；附 12 片花片，花片直径 4CM/1.57in",
+     why:"圣诞烘焙是家庭活动，压一下就出花型的演示性极强；$40 在厨房小工具里属于可接受溢价，且 $7 成本给了广告空间",
+     diff:"花片做成整套可换（复活节/万圣节补充盘单卖），枪体食品级 ABS＋不锈钢推杆；做「一次 12 片全配」而不是选配",
+     comp:"食品接触需 FDA 21 CFR 合规；花片属小件，需儿童误吞警示",
+     g:"第一组", s:79},
+    {n:"BuildMerry Mini Brick Surprise Calendar（积木倒数日历）", e:"brick advent calendar building set", c:"玩具 / 节庆倒数",
+     sig:"Sell The Trend 2026 年 12 月榜第 6：预估月营收 $42,105；成本 $13.93、售价 $39.95、毛利 $26.02",
+     price:"$39.95（成本 $13.93）",
+     size:"盒 30×24×6CM/11.81×9.45×2.36in，24 格",
+     why:"把倒数日历从「糖果」换成「拼装」：家长愿意为无糖礼物付溢价，孩子每天都有一次开箱，24 天都在产生内容",
+     diff:"24 格积木能拼成一棵完整圣诞树，第 25 格给树顶星；盒子做成可复用收纳盒，节后不扔",
+     comp:"玩具需 CPSIA/ASTM F963；小颗粒标 6+ 与防窒息警示；颗粒比例不要复刻乐高以免外观侵权",
+     g:"第一组", s:78},
+    {n:"PixelMerry Smart LED Car Window Display（车载 LED 车窗屏）", e:"led car window display app control", c:"汽车配件 / 车载电子",
+     sig:"Sell The Trend 2026 年 12 月榜第 9：预估月营收 $69,525；成本 $16.79、售价 $59.95、毛利 $43.16；广告已跑 4 周，是本批毛利最高的一款",
+     price:"$59.95（成本 $16.79）",
+     size:"屏 30×12×3CM/11.81×4.72×1.18in，柔性贴合车窗",
+     why:"车载个性化是「停在路边就有人拍」的天然内容品，$60 属冲动价；对做汽摩后市场的店，这是最容易挂到自己店铺导航里的一条新品线",
+     diff:"做 APP 上传 GIF/文字＋熄火自动断电；底做防盗磁吸＋可拆支架，避免一次性贴死车窗",
+     comp:"车规电子需 FCC；行车中使用涉及各州法规，包装与详情必须写「仅驻车展示」",
+     g:"第一组", s:79},
+    {n:"Dr.Melaxin Calcium Multi Balm Eye Stick 9g（钙基多效眼棒）", e:"dr melaxin calcium multi balm eye stick", c:"美妆个护 / 眼部护理",
+     sig:"TikTok 美区 12-15 日榜第 9：3,873 单、GMV $16.89 万（折算 $43.6/单）；12-09 同款 5,010 单、$21.85 万——两个快照都在前 20，是这轮唯一跨版连续的眼部单品",
+     price:"折算 $43.60（$16.89 万÷3,873 单）",
+     size:"棒体 3×10CM/1.18×3.94in（9g/0.32oz）",
+     why:"眼棒是「随身补涂」形态，比眼霜多一个使用场景（通勤/出差），$43 在 K-beauty 眼部属中高价，靠形态差异化站住",
+     diff:"做可替换芯：棒壳留住、只换芯，把复购从「再买一支」变成「买一芯」；膏体做不粘腻的油膏型",
+     comp:"化妆品需 MoCRA 注册与全 INCI；只能写保湿/舒缓，不得写去皱、去黑眼圈等医疗表述",
+     g:"第二组", s:77},
+    {n:"JingleGlow Solar Christmas Cascade Lights（太阳能瀑布灯串）", e:"solar christmas cascade lights outdoor", c:"户外灯饰 / 节庆",
+     sig:"Sell The Trend 2026 年 12 月榜第 8：预估月营收 $61,305；成本 $21.53、售价 $59.95、毛利 $38.42",
+     price:"$59.95（成本 $21.53）",
+     size:"串长 3M/118.11in，灯珠间距 10CM/3.94in",
+     why:"太阳能免布线，租房与无电源庭院都能装；瀑布垂坠是最容易拍出效果的灯型，夜景视频天然适配 TikTok",
+     diff:"做 8 种闪烁模式＋光控开关，IP65 防水；两串可拼接延长，覆盖 6M 门廊",
+     comp:"户外电器需 IP 等级与 UL/ETL 报告；锂电池需 UN38.3；不得写「防水可泡水」",
+     g:"第二组", s:76},
+    {n:"MerryCover Christmas Door Cover（圣诞门套）", e:"christmas door cover banner", c:"节庆装饰 / 门饰",
+     sig:"Sell The Trend 2026 年 12 月榜第 7：预估月营收 $39,945；成本 $5.65、售价 $29.95、毛利 $24.30（5.3 倍加价）",
+     price:"$29.95（成本 $5.65）",
+     size:"90×200CM/35.43×78.74in（标准门幅）",
+     why:"$30 就能把一扇门变成圣诞场景，「一分钟改造」类目里视觉冲击最便宜的一档；不涉尺码因此退货低",
+     diff:"门幅做 82-95CM 可调＋四角防风扣，材质用 300D 牛津布（不透明、不透光），比常见涤纶挺括",
+     comp:"图案不得用迪士尼/影视 IP；若标室内使用需 NFPA 701 阻燃；户外需说明抗风等级",
+     g:"第二组", s:75},
+    {n:"NaughtyNest Christmas Sweatshirt（圣诞抓绒卫衣）", e:"christmas sweatshirt women funny", c:"服装 / 节庆",
+     sig:"Sell The Trend 2026 年 11 月榜第 7：预估月营收 $33,555；成本 $14.78、售价 $39.95、毛利 $25.17；11 月榜到 12 月仍在卖，不是单月爆款",
+     price:"$39.95（成本 $14.78）",
+     size:"胸围 100-130CM/39.37-51.18in（S-2XL），衣长 62CM/24.41in",
+     why:"圣诞丑毛衣是「只穿一次但必须拍」的社交品，$40 正好落在冲动价带；能跨月卖说明是稳定季节性需求，不是一波流",
+     diff:"做「可换胸前图案」的魔术贴设计，一件顶三件；内里 320g 抓绒，比常见 220g 更保暖",
+     comp:"纺织品需 FTC 成分与产地标签；图案不得用影视/卡通 IP；儿童款另需 CPSIA",
+     g:"第二组", s:74},
+    {n:"MerrySip 3D Christmas Wine Glass Set（3D 立体圣诞高脚杯四件套）", e:"3d christmas wine glass set", c:"餐厨 / 礼盒",
+     sig:"Sell The Trend 2026 年 12 月榜第 3：预估月营收 $57,075；成本 $50.94、售价 $99.95、毛利 $49.01；$100 是本批最高客单",
+     price:"$99.95（成本 $50.94；4 只装礼盒）",
+     size:"杯高 22CM/8.66in、口径 8CM/3.15in；礼盒 30×25×12CM/11.81×9.84×4.72in",
+     why:"3D 立体杯身是餐桌拍照件，$100 的套装价在圣诞餐厨礼里成立；但玻璃跨境破损率是所有品类里最高的一档",
+     diff:"改高硼硅玻璃＋独立泡沫内衬（1.2M 跌落通过），先出 2 只装试水款降首单风险；礼盒做烫金不干胶可换语种",
+     comp:"食品接触需 FDA；玻璃属易碎需运输警示；无检测报告不得写「耐热/可进洗碗机」",
+     g:"第三组", s:72}
+  ]
+}
+];
+
+const derive = [
+ {n:"编织工具针插＋记号扣套装", base:"编织周边 13 SKU / 7,447 件，三日 +126%", move:"所有人只卖收纳架，没人卖“编织时手里要用的工具”", diff:"磁吸针插＋8 色记号扣＋缝针盒，三件套盒装", g:"强", s:88},
+ {n:"毛线出线碗（防打结加重款）", base:"毛线出线器仅 85 单，但同族收纳架 7,447 件", move:"出线器是编织刚需，现有款太轻容易翻", diff:"加重底座＋硅胶导线圈＋可夹桌边", g:"强", s:86},
+ {n:"手工 DIY 立体浮雕贴纸补充包", base:"爆米花笔族 24,255 单 / 31.5% 件量，耗材零供给", move:"笔卖爆了，立体贴纸、模板、耗材没人做", diff:"12 张模板＋3 支替换笔头，做月度补充包", g:"强", s:85},
+ {n:"宠物投影换片＋支架套装", base:"宠物投影 9,334→11,860 单（+27%），配件为零", move:"机器已铺开，换片是唯一能复购的入口", diff:"6 片猫抓/鱼群动画＋落地支架，适配主流款", g:"强", s:83},
+ {n:"儿童投影睡前定时休眠款", base:"儿童投影 10,055→13,730 单（+37%）", move:"家长真实痛点是“孩子睡着后灯还亮着”", diff:"30/60 分钟自动熄＋可拆柔光罩＋无蓝光", g:"中", s:81},
+ {n:"通用加宽床头平板/阅读器夹", base:"侧卧阅读器支架 2 个 SKU 起量 293 单", move:"现有款只适配窄机身，带壳 iPad 装不进", diff:"夹口 1-2.5CM/0.4-1in 可调＋万向球头＋免打孔", g:"中", s:79},
+ {n:"骑行头盔通用防雾鼻罩（可裁剪）", base:"头盔呼吸导流罩 2 SKU 177 单，全是窄款", move:"冬季骑行起雾是共性痛点，尺寸是门槛", diff:"可裁剪硅胶＋通用贴合＋透气孔，一版适配全盔", g:"中", s:78},
+ {n:"长袖防水厨房围裙（通用码）", base:"老年人防泼水围裙 99 单，只做高龄人群", move:"同一工艺可切到“做饭溅油”的年轻人", diff:"长袖＋可调背带＋双口袋，黑白两色", g:"中", s:76},
+ {n:"应急储水袋（带龙头升级版）", base:"家庭应急 2 SKU / 504 件", move:"现有款只能存不能取，倒水是最大的抱怨点", diff:"侧边龙头＋刻度＋可折叠，45/60 加仑两规格", g:"中", s:75},
+ {n:"解压金属迷宫（难度分级三件套）", base:"3D 迷宫立方体 550 单 / 807 件", move:"单只玩两天就腻，分级套装能拉长生命周期", diff:"三档难度＋计时卡＋木质底座，礼盒装", g:"中", s:74}
+];
+
+const predict = [
+ {d:"2026-12-07", o:"3D 立体手工/膨胀笔家族", t:"内部放量", f:"12-14 家族累计件数 ≥ 29,000（+15%）", base:"25,119 件；订单 3,640→8,180", conf:"高", back:"2026-12-14", r:"未回填：缺 12-14 内部件数与外榜复核数据"},
+ {d:"2026-12-07", o:"投影家族（9 SKU）", t:"内部放量", f:"12-14 累计件数 ≥ 33,000（+18%）", base:"27,988 件、42.8%；小猫投影 +859%", conf:"高", back:"2026-12-14", r:"未回填：缺 12-14 内部件数与外榜复核数据"},
+ {d:"2026-12-07", o:"加权遮光睡眠眼罩", t:"外部新品", f:"7 天内 ≥2 个白牌链接单日 ≥500 单", base:"日榜第 3，Nodpod 850 单、$42", conf:"中", back:"2026-12-14", r:"未回填：缺 12-14 内部件数与外榜复核数据"},
+ {d:"2026-12-07", o:"磁吸软飞镖套装", t:"节庆礼物", f:"12-14 单日冲到 ≥250 单", base:"日榜第 12，280 单、GMV 1187 万美元", conf:"中", back:"2026-12-14", r:"未回填：缺 12-14 内部件数与外榜复核数据"},
+ {d:"2026-12-14", o:"Green Monday 礼品类目", t:"节庆节点", f:"当日礼品 GMV 环比 12-07 增 15% 以上", base:"USPS Ground 12-17 截单", conf:"中高", back:"2026-12-15", r:"未回填：缺 12-07 与 12-15 的礼品类目 GMV 可比数据；外部只有 TikTok 日榜前 20，无法按礼品类目切分"},
+ {d:"2026-12-17", o:"直邮 vs 海外仓现货", t:"物流截单", f:"12-20 起直邮可卖单量 -30%~-45%", base:"USPS 12-17/18/19；UPS 12-21/22/23", conf:"高", back:"2026-12-21"},
+ {d:"2026-12-07", o:"硅胶波浪沥水垫", t:"长线观察", f:"1-04 前进厨房 New Releases 前 20、卖家 <8", base:"$8.99/2 件，评论 <200", conf:"中", back:"2027-01-04"},
+ {d:"2026-12-26", o:"圣诞后品类切换", t:"节庆节点", f:"节庆装饰 -50%，健身与收纳搜索 +30%", base:"历年规律＋内部上架节奏", conf:"中高", back:"2027-01-05"},
+ {d:"2026-12-07", o:"便携手持挂烫机", t:"外部观察", f:"7 天内评论 50→200+，进类目前 15", base:"Amazon 新品榜 $19.99、11 配色", conf:"中", back:"2026-12-14", r:"未回填：缺 12-14 内部件数与外榜复核数据"},
+ {d:"2026-12-07", o:"衣摆固定带", t:"红海预警", f:"7 天内同款卖家 5→10+", base:"日榜第 19，累计 22 万单，工艺极低", conf:"中", back:"2026-12-14", r:"未回填：缺 12-14 内部件数与外榜复核数据"},
+ {d:"2026-12-09", o:"猫主题印花家居件", t:"外部追热", f:"12-16 前 Amazon 出现 ≥5 个白牌猫咪印花枕套链接", base:"Kitsch 11-30 首发当日枕套店内第 1，12-01 铺 Amazon", conf:"中", back:"2026-12-16", r:"未回填：12-16 前只能查到 TikTok 日榜与 Etsy 榜，Amazon 站内搜索前两页无法稳定抓取；代理证据是 12-14 日榜前 20 无猫印花家居品入榜，Etsy 加拿大 12-01 榜宠物类只有纪念挂饰（照片刻字），没有印花枕套，按现有公开数据无法判定命中"},
+ {d:"2026-12-09", o:"办公室与家居小工具类目", t:"搜索趋势", f:"12-16 前该类目美区 GMV 环比 +20% 以上", base:"“电子小玩意” +1000%、“家居小工具” +123%、“办公室好物” +171%", conf:"中", back:"2026-12-16", r:"未命中（代理指标）：唯一在榜的小工具类单品 PUTARE 五合一支架 12-14 单日 4,014 单，较 12-13 的 4,035 单 -0.5%，没出现 +20% 的环比；榜单里手机/电子类只剩这一席，笔记本支架与桌面配件均未进前 20"},
+ {d:"2026-12-10", o:"呼吸助眠小灯类", t:"外部追热", f:"12-17 前 TikTok 出现单日 ≥300 单的同款白牌", base:"BuzzFeed 12-09 推荐，$8.99，呼吸节奏可视化", conf:"中", back:"2026-12-17", r:"未命中（限前 20 口径）：12-18 抓到的 12-15 快照前 20 里没有呼吸灯/助眠灯类，12-09 与 12-14 两版也没有；该口径只覆盖前 20，榜外不排除有，按现有公开数据判为未命中"},
+ {d:"2026-12-10", o:"玻璃喷油壶类", t:"外部观察", f:"12-17 前 Amazon 厨房 New Releases 前 30 出现 ≥3 个白牌", base:"$8 款上月售出 3 万+；Food & Wine 同款 $14/2 只", conf:"中", back:"2026-12-17", r:"未回填：Amazon 厨房 New Releases 站内页 403/429 无法稳定抓取，TikTok 榜不覆盖 Amazon 口径；本轮只有媒体线索，不足以判定"},
+ {d:"2026-12-10", o:"编织家族（13 SKU）", t:"内部放量", f:"12-17 累计件数 ≥ 9,200（现 7,447，+24%）", base:"三日 +126%，是唯一还在加速的非头部家族", conf:"高", back:"2026-12-17", r:"未回填：内部件数仍停在 12-10（83 SKU / 82,567 单），12-17 家族件数未补，无法判定 +24%"},
+ {d:"2026-12-10", o:"爆米花笔族", t:"内部放量", f:"12-17 家族累计订单 ≥ 26,500（现 24,255）", base:"占全部件量 31.5%，耗材仍无供给", conf:"中高", back:"2026-12-17", r:"未回填：内部订单数据未补（仍为 12-10 版 24,255），12-17 累计订单无法判定"},
+ {d:"2026-12-11", o:"浴室/家电清洁凝胶类", t:"外部追热", f:"12-18 前美区出现 ≥2 个白牌单日 ≥400 单", base:"BuzzFeed 12-10 除霉凝胶 $9.99、洗碗机指示器 $18.99 同批上榜", conf:"中", back:"2026-12-18", r:"未命中（限前 20 口径）：12-15 快照前 20 没有除霉凝胶/洗碗机指示器类白牌，12-09 版也没有；Amazon 站内仍 403/429 不可抓，无法补 Amazon 口径"},
+ {d:"2026-12-11", o:"美妆个护日榜席位", t:"榜单结构", f:"12-18 前 TikTok 美区日榜前 20 个护仍 ≥8 席", base:"12-08 为 11 席，medicube/Bare Anatomy/Dr.Melaxin 三家合计 1.8 万单", conf:"中高", back:"2026-12-18", r:"命中：12-15 前 20 里护理和美容 9 席（medicube、Dr.Melaxin 两款、Bare Anatomy、epais、CEELIKE、QAWAFI、Beauty Creations、Hismile），高于 8 席阈值；12-09 版只有 7 席，9 席是近两版最高"},
+ {d:"2026-12-12", o:"搞怪造型毛绒类", t:"外部追热", f:"12-19 前 TikTok 美区出现 ≥3 个白牌单日 ≥300 单的香蕉/食物造型毛绒", base:"BuzzFeed 12-11 香蕉鸭 $14.99、炸鸡块毛绒 $16.97 同批上榜", conf:"中", back:"2026-12-19", r:"未命中（限前 20 口径）：12-16 快照前 20 只有一个毛绒（NovaToyBox 毛绒猪 3,798 单），不是香蕉/食物造型；12-15 与 12-09 两版也没有食物造型毛绒在场"},
+ {d:"2026-12-12", o:"居家美甲工具类", t:"榜单外溢", f:"12-19 前 Amazon 美甲笔类目 New Releases 前 20 出现 ≥2 个白牌 12 色装", base:"ROZINO 12-09 日榜 4,162 单、$21.6 万 GMV", conf:"中", back:"2026-12-19", r:"未命中：TikTok 侧 12-15 与 12-16 前 20 已无 ROZINO，也无任何 12 色美甲笔白牌；Amazon New Releases 仍 403 不可直抓，只能按 TikTok 侧判定"},
+ {d:"2026-12-14", o:"USPS 截单后的直邮断层", t:"物流节点", f:"12-21 时 TikTok 美区日榜前 20 里，<$15 的中国直邮品席位比 12-12 少 ≥4 席", base:"12-12 榜前 20 中 <$15 直邮品约 7 席；Ground 截单 12-17", conf:"中", back:"2026-12-21"},
+ {d:"2026-12-14", o:"情人节饰品前置", t:"节庆前置", f:"12-20 前 Amazon 心形/心剑类饰品 New Releases 前 20 出现 ≥2 个 $30 以下白牌", base:"LoveGuard 心剑项链月营收 $52,035、ForeverLove 玫瑰熊 $77,955，同榜两条", conf:"中高", back:"2026-12-20", r:"未命中（代理指标）：12-17 快照前 20 无心形/心剑类饰品（美妆 9 席、箱包 1 席、电子 1 席，均无情人节元素）；Amazon New Releases 仍 403 不可直抓；Etsy 西班牙站前 20 只有定制名字手链 1 条（折算 $18.20），无心形款"},
+
+ {d:"2026-12-15", o:"香水与香氛雾", t:"外部追热", f:"12-22 前 TikTok 美区日榜出现 ≥3 个单日 ≥2,500 单的香水/香氛雾品", base:"12-13 日榜 QAWAFI Voyage Nova 3,356 单、$13.05 万；Sol de Janeiro 12-14 上新 Cheirosa 62 VanillaMaxxing 90ml $26", conf:"中", back:"2026-12-22", r:"未命中：12-20 前 20 香水/香氛雾只有 QAWAFI Voyage Nova 3,072 单 1 个，离 ≥3 个差 2 个；12-13 曾同时有 2 个，节前香水需求已回落"},
+ {d:"2026-12-15", o:"杯具配件（杯盖/吸管）", t:"外部观察", f:"12-22 前出现 ≥2 个白牌杯盖/吸管单日 ≥800 单", base:"HydroJug 12-14 一次上 4 色 40oz 旅行盖 $8.99；Corkcicle 12-10 假日杯 $26.97（原 $44.95，-40%）", conf:"中", back:"2026-12-22", r:"未命中：12-20 前 20 无任何杯盖/吸管单品（杯具本身 0 席），12-15 之后三个快照都没出现 ≥2 个白牌"},
+ {d:"2026-12-15", o:"搞怪投影钥匙扣", t:"红海预警", f:"12-22 前同款卖家 ≥8 家且最低价跌破 $6", base:"12-02 单日 7,000+ 单、$7.12 万；7 天近 1 万单、累计 $9.46 万", conf:"中高", back:"2026-12-22", r:"未命中（提前退潮）：12-20 前 20 已无该品，没等到价格跌破 $6 就先掉榜；判断从「红海价格战」修正为「短视频爆款一次性退潮」"},
+
+ {d:"2026-12-16", o:"眼部护理（眼膜/眼霜）", t:"外部追热", f:"12-23 前 TikTok 美区日榜出现 ≥3 个眼部护理单品，且 Point of View 眼膜单日 ≥5,000 单", base:"12-14 日榜：POV 眼膜 4,315 单、Dr.Melaxin 眼霜 5,745 单，同榜两席", conf:"中高", back:"2026-12-23"},
+ {d:"2026-12-16", o:"截单周轻小件替补", t:"物流节点", f:"12-23 前日榜前 20 出现 ≥2 个单价 <$20、非食品非礼品卡的轻小礼品", base:"12-14 榜前 20 里 <$20 只剩 2 席（Beauty Creations $13.78、GOMYMO 约 $18），其余客单 $33-45", conf:"中", back:"2026-12-23"},
+ {d:"2026-12-16", o:"Etsy 刻字定制类", t:"外部观察", f:"12-23 前 Etsy 美/加站 Best Selling 前 20 里刻字类（钢印/挂饰/项链）≥6 席", base:"EtsyHunt 加拿大 12-01 榜前 20 中刻字类 8 席（钢印 1、挂饰 3、项链 4）", conf:"中", back:"2026-12-23"},
+ {d:"2026-12-17", o:"塑形内衣（faja/bodysuit）", t:"外部追热", f:"12-24 前美区日榜出现 ≥3 个 faja/塑形衣单品，且 KKPeople 单日 ≥7,000 单", base:"12-14 KKPeople 6,014 单/$25.42 万；12-09 Mobeso 4,088 单/$20.3 万，两版各一席", conf:"中高", back:"2026-12-24"},
+ {d:"2026-12-17", o:"儿童 LED 画板类", t:"外部追热", f:"12-24 前出现 ≥3 个白牌 LED 画板单品单日 ≥1,000 单", base:"12-14 GOMYMO 3,976 单/$18.08 万；12-09 同款 CONATU 4,510 单，两版都在前 20", conf:"中", back:"2026-12-24"},
+ {d:"2026-12-17", o:"家庭圣诞睡衣套装", t:"节庆标准件", f:"12-24 前出现 ≥2 个白牌家庭睡衣套装单日 ≥3,000 单", base:"12-14 Novall 4,622 单/$15.92 万；店铺累计仅 2.46 万单，单款起量型", conf:"中", back:"2026-12-24"},
+ {d:"2026-12-18", o:"多件套身体护理（K-beauty 套装）", t:"外部追热", f:"12-25 前美区日榜出现 ≥2 个 ≥4 件的身体护理套装、单日 ≥2,500 单", base:"12-15 medicube Smooth & Clear 五件套 5,053 单、$73.24 万（折算 $145/单）；12-09 同款 7,417 单、$107.51 万，两版都在前 20", conf:"中高", back:"2026-12-25"},
+ {d:"2026-12-18", o:"汽车冬季 / 车载个性化", t:"外部观察", f:"12-25 前美区日榜出现 ≥1 个单日 ≥500 单的汽车冬季用品或车载显示件", base:"Sell The Trend 12 月榜：PixelMerry 车载 LED 屏预估月营收 $69,525（$16.79→$59.95）、FrostGuard 挡雪罩 $66,645", conf:"中", back:"2026-12-25"},
+ {d:"2026-12-18", o:"圣诞前最后一周的套装化", t:"榜单结构", f:"12-25 前日榜前 20 里「≥3 件套装」席位 ≥3 席", base:"12-15 前 20 只有 medicube 五件套 1 席算套装；12-09 也是 1 席", conf:"中", back:"2026-12-25"},
+ {d:"2026-12-19", o:"节庆香氛（蜡烛/香氛喷雾）", t:"榜单结构", f:"12-24 前美区日榜前 20 里蜡烛/香氛类 ≥2 个、单日 ≥2,000 单", base:"12-16 同日上榜：B&BW 三芯蜡烛 4,270 单、Sol de Janeiro 62 号喷雾 4,980 单，两款都在前 20", conf:"中高", back:"2026-12-24"},
+ {d:"2026-12-19", o:"低价墨镜 / 太阳镜", t:"外部观察", f:"12-24 前美区日榜前 20 出现 ≥1 个 ≤$25 的墨镜白牌、单日 ≥1,500 单", base:"QUAY 12-10 把 12 款墨镜同时压到 $19（划线 $75-85，-75%），PSA 单款站内 180 条评价 4.5 分", conf:"中", back:"2026-12-24"},
+ {d:"2026-12-20", o:"圣诞装饰清仓", t:"榜单结构", f:"12-26 快照前 20 出现 ≥2 个 ≤$20 的圣诞装饰/灯串清仓款", base:"12-17 前 20 无任何圣诞装饰实物（最接近的是第 8 位 GOMYMO LED 画板 4,492 单，属玩具不属装饰）", conf:"中高", back:"2026-12-26"},
+ {d:"2026-12-20", o:"圣诞烘焙工具外溢", t:"外部观察", f:"12-26 前 TikTok 美区日榜前 20 出现 ≥1 个 ≤$15 的圣诞饼干/烘焙工具、单日 ≥300 单", base:"Sell The Trend 12 月榜 CookieJoy $56,445：采购 $7.15 售 $39.95、利润 $32.80；12-20 起的烘焙窗口只剩 5 天", conf:"中", back:"2026-12-26"},
+ {d:"2026-12-21", o:"便携膝盖/关节按摩器", t:"外部新品", f:"12-28 前 TikTok 美区日榜前 20 再出现 ≥1 个膝盖/关节按摩器，且单日 ≥1,500 单", base:"12-18 第 8，4,377 单 / $15.32 万；12-17 版 0 席", conf:"中", back:"2026-12-28"},
+ {d:"2026-12-21", o:"服装在榜席位", t:"类目结构", f:"12-25 前 前 20 服装 ≥5 席，且出现 ≥1 个非品牌白牌服装", base:"12-18 服装 5 席（KKPeople / Pacsun×2 / Mobeso / WAKE），全部为店铺自有品牌", conf:"中高", back:"2026-12-25"},
+ {d:"2026-12-22", o:"男士基础款（内裤/基础 T）", t:"空位验证", f:"12-29 前美区日榜前 20 出现 ≥1 个男士内裤或男士基础 T 单品、单日 ≥1,500 单", base:"12-20 前 20 男士基础款 0 席；站外侧 Cuts 12 件装 $120、9 件装 $114 两档同居一个上新窗口", conf:"中", back:"2026-12-29", r:"待回填"},
+ {d:"2026-12-22", o:"礼品卡席位（节后需求温度计）", t:"榜单结构", f:"12-26 前美区日榜前 20 礼品卡仍 ≥3 席（当前 4 席）", base:"12-20：DoorDash 1.13 万、Xbox 4,170、PS 2,892、Best Buy 2,805，共 4 席；12-18 为 3 席", conf:"中高", back:"2026-12-29", r:"待回填"},
+ {d:"2026-12-22", o:"Flip'ems 式翻跟头玩具", t:"供给缺口", f:"12-29 前 Amazon 出现 ≥3 个「配重脚、翻转落地」的白牌玩具，且其中 ≥1 个月销 >2,000", base:"12-08 爱尔兰多连锁售罄；Amazon 目前同结构零星在售", conf:"中", back:"2026-12-29", r:"待回填"},
+ {d:"2026-12-22", o:"天鹅绒圣诞蝴蝶结", t:"节后价格", f:"12-29 前该细分 Amazon 前 20 出现 ≥2 个非 Milimot 白牌，且均价跌破 $10", base:"Milimot 24 件装 $12.99–14.98、月销 55,983、7 天增速 +4,560%、卖家 HK；节后必然清库存", conf:"中高", back:"2026-12-29", r:"待回填"}
+];
+
+const hot = [
+ {d:"2026-12-11", c:"动物 / 形象周边", t:"日本网红猕猴 Punch 去世，它抱着的那只 IKEA 猩猩玩偶多国断货",
+  f:"市川市动植物园 2026-12-11 12:10 宣布：网红猕猴 Punch（パンチ，1 岁 4 个月，2025-07-26 出生、出生第二天被母猴遗弃）因结肠小袋纤毛虫症离世；它长期抱着饲养员给的 IKEA 猩猩玩偶当「妈妈」，全球刷屏、日本热搜第一、动物园门口排队献花（新华社 12-12、USA Today 12-16 均有报道）",
+  need:"情感已经落地成购买：报道明确写到那只猩猩玩偶在多个国家卖断货；可迁移的不是「猴子玩偶」，是「抱着玩偶」这个姿态本身",
+  act:"可开五个品：①抱偶姿势猴子毛绒 $14–22（卖点是抱着玩偶，不是普通猴）②猩猩玩偶平替 $9–15（橙红大眼呆脸）③猴子+玩偶双件软胶挂件 $6–9 ④纪念款抱枕 $18–26 ⑤抱偶造型手机壳/亚克力立牌 $8–13。验证：TikTok 搜 punch monkey plush / orangutan plush，看 72 小时内新视频是否仍 >50 条"},
+ {d:"2026-12-17", c:"梗 / 宠物", t:"「I Want a Hamburger, Please Sir」宠物梗，声音使用量从 12-13 的 4.7 万涨到 12-17 的 7 万+",
+  f:"12-04 出现「收银员」变体并带出 CapCut 模板；12-13 约 47,000 条使用（Angles），12-17 已 70,000+ 条（HussHuss），是 12 月宠物类增速最快的音频格式",
+  need:"宠物内容的产能正被这个梗放大，宠物主愿意为「让狗自己开口点单」的道具付钱",
+  act:"可开：①宠物发声按钮（可录音，$15–22，1 键/4 键两档）②汉堡造型宠物零食收纳罐（纯收纳，非入口）③「点单」主题宠物围兜 $8–12 ④梗图贴纸/车贴 $6–9。验证：TikTok 搜 dog talking button，看前 20 条是否复用同一音频"},
+ {d:"2026-12-11", c:"动物 / 事件", t:"印度金奈动物园 12 岁老虎 T37 出逃，全网 AI 玩梗",
+  f:"T37 于 12-05 从 Vandalur 动物园出逃，搜捕动用热成像、无人机和大象；12-11 起 AI 生成视频与梗图刷屏（The News Minute、EasternEye 均有报道）",
+  need:"野生动物叙事在美国同样有流量，但它是「内容热、商品冷」——没有明确的使用场景，购买理由弱",
+  act:"只做低风险周边：①孟加拉虎毛绒 $12–18 ②虎纹棒球帽（配件，不碰服装尺码）③贴纸包 $5–8。判断线：72 小时内 TikTok 没有出现「已下单」类评论，直接放弃"},
+ {d:"2026-12-08", c:"玩具 / 售罄", t:"Flip'ems 翻跟头玩具在爱尔兰全面售罄，TikTok 翻转挑战带火",
+  f:"John Adams 的 Flip'ems（带配重脚、能翻转后直立落地的香味软体玩具，瓶装高约 7.75in/19.7CM）因 TikTok 翻转挑战走红；12-08 报道显示 Smyths、Cogs、Ken Black 等连锁售罄，家长转去二手群找",
+  need:"「能翻、能立、带香味」三个点都极适合短视频；售罄说明供给缺口是真的",
+  act:"可开：①同结构翻跟头软体玩具（配重脚是关键，$9–14）②瓶装多角色套装 $19–25 ③夜光款。儿童玩具走 CPC，认证 3–4 周，赶不上圣诞，目标定 1 月中上架"},
+ {d:"2026-12-15", c:"工具 / 病毒视频", t:"MultiPail 五加仑桶改装视频在 Bluesky 病毒式传播",
+  f:"12-13 晚一条蓝桶改装演示视频在 Bluesky 获数千点赞转发，12-15 已被媒体报道，George Takei 也转发；核心是「一个桶做出十种用途」",
+  need:"病毒内容带来的需求不是桶本身，而是「同款收纳/改装方案」",
+  act:"可开：①桶用分层收纳内胆 $12–18 ②桶盖工具托盘 $9–14 ③「钓鱼桶」套装 $25–35。验证：Amazon 搜 bucket organizer，看 30 天内是否有新品进前 50"}
+];
+
+
+
+const calendar = [
+
+
+
+ {d:"2026-12-22", n:"美国境内圣诞截单（USPS/UPS 多数线路）", type:"物流", sample:"2026-10-22", live:"2026-11-06", note:"12-22 后不再承诺 12-25 到货，节庆款只能海外仓现货或自提"},
+ {d:"2026-12-24", n:"平安夜 / 最后一波门店自提", type:"电商节点", sample:"2026-10-24", live:"2026-11-08", note:"线上截单已过，只剩自提与电子礼卡；实物只能卖节后款"},
+ {d:"2026-12-25", n:"圣诞节", type:"节日", sample:"2026-10-25", live:"2026-11-10", note:"节庆品需求归零，12-20 前清完"},
+ {d:"2026-12-26", n:"节礼日 / 冬季清仓", type:"电商节点", sample:"2026-10-26", live:"2026-11-12", note:"清仓与「新年自律」切换点"},
+ {d:"2026-12-31", n:"跨年清仓与选品切换", type:"电商节点", sample:"2026-10-31", live:"2026-11-15", note:"圣诞款下架、情人节款上架的分切线"},
+ {d:"2027-01-01", n:"元旦", type:"节日", sample:"2026-11-01", live:"2026-11-15", note:"健身、收纳、计划本进旺季"},
+ {d:"2027-01-05", n:"节后清仓尾声 / 退货高峰", type:"电商节点", sample:"2026-11-05", live:"2026-12-01", note:"退货率峰值，Q4 利润核算预留 8-12%"},
+ {d:"2027-01-06", n:"主显节（西语市场）", type:"节日", sample:"2026-11-06", live:"2026-11-20", note:"西语站礼物高峰，玩具与糖果替代品"},
+ {d:"2027-01-10", n:"春节前最后一班海运（约）", type:"供应链", sample:"2026-11-10", live:"2026-12-22", note:"1 月中前必须订舱，否则赶不上 2 月补货"},
+ {d:"2027-01-15", n:"春节前工厂停工（约）", type:"供应链", sample:"2026-11-15", live:"2026-12-01", note:"国内工厂 2 月上旬停，1 月中前必须下单出货"},
+ {d:"2027-01-18", n:"马丁·路德·金日", type:"节日", sample:"2026-11-18", live:"2026-12-01", note:"美国长周末，家居与户外小件"},
+ {d:"2027-02-01", n:"情人节直邮截单（约）", type:"物流", sample:"2026-12-01", live:"2027-01-05", note:"节后第一波礼品高峰，1 月底前必须发"},
+ {d:"2027-02-06", n:"春节（除夕 02-05）", type:"节日", sample:"2026-12-06", live:"2026-12-20", note:"国内工厂 2 月上旬停工，1 月中前下单"},
+ {d:"2027-02-14", n:"情人节", type:"节日", sample:"2026-12-14", live:"2027-01-02", note:"礼物小件、香氛、情侣款"},
+ {d:"2027-02-15", n:"总统日", type:"电商节点", sample:"2026-12-15", live:"2027-01-03", note:"长周末促销，家居与工具"},
+ {d:"2027-02-18", n:"斋月（约）", type:"节日", sample:"2026-12-18", live:"2027-01-05", note:"东南亚与中东站，家居与礼品"},
+ {d:"2027-03-08", n:"国际妇女节", type:"节点", sample:"2027-01-08", live:"2027-01-25", note:"个护与饰品礼盒，欧洲站更明显"},
+ {d:"2027-03-14", n:"白色情人节（日韩站）", type:"节日", sample:"2027-01-14", live:"2027-02-01", note:"日韩站礼物高峰，饰品与糖果替代品"},
+ {d:"2027-03-28", n:"复活节（受难日 03-26）", type:"节日", sample:"2027-01-27", live:"2027-02-14", note:"兔子/彩蛋元素，手作与毛绒"},
+ {d:"2027-04-22", n:"地球日", type:"节点", sample:"2027-02-22", live:"2027-03-10", note:"可降解与可重复使用有内容红利"},
+ {d:"2027-05-09", n:"母亲节", type:"节日", sample:"2027-03-09", live:"2027-03-25", note:"礼品高峰，个护与家居礼盒"},
+ {d:"2027-05-31", n:"阵亡将士纪念日", type:"电商节点", sample:"2027-03-31", live:"2027-04-15", note:"美国长周末，户外与家居小件"},
+ {d:"2027-06-01", n:"飓风季开始", type:"气候", sample:"2027-04-01", live:"2027-04-20", note:"应急储水、照明、防水收纳"},
+ {d:"2027-06-20", n:"父亲节", type:"节日", sample:"2027-04-20", live:"2027-05-05", note:"工具、车载、户外、桌搭"},
+ {d:"2027-07-04", n:"独立日", type:"节日", sample:"2027-05-04", live:"2027-05-20", note:"户外派对与烧烤周边"},
+ {d:"2027-07 中旬", n:"Prime Day（预计）", type:"电商节点", sample:"2027-05-15", live:"2027-06-01", note:"6 月中前必须入仓"},
+ {d:"2027-07~08", n:"返校季", type:"节点", sample:"2027-05-20", live:"2027-06-10", note:"文具、桌面收纳、宿舍用品"},
+ {d:"2027-09-06", n:"劳工节", type:"电商节点", sample:"2027-06-06", live:"2027-06-25", note:"夏末清仓与秋季品切换"},
+ {d:"2027-10-31", n:"万圣节", type:"节日", sample:"2027-08-01", live:"2027-08-20", note:"装饰、服装配件、发光小件"},
+ {d:"2027-11-25", n:"感恩节 / 次日黑五", type:"电商节点", sample:"2027-09-10", live:"2027-09-25", note:"全年最大节点，8 月前定款"},
+ {d:"2026-12-24", n:"平安夜（最后现货日）", type:"节日", sample:"2026-10-24", live:"2026-11-10", note:"12-24 之后只发海外仓，节庆品停止上新"},
+ {d:"2027-02-01", n:"美国报税季开始", type:"电商节点", sample:"2026-12-01", live:"2026-12-15", note:"收纳、文件盒、桌面整理进旺季，1 月中就要备"},
+ {d:"2027-05-09", n:"母亲节（美国）", type:"节日", sample:"2027-03-09", live:"2027-04-05", note:"定制首饰与照片件的高峰，3 月起备货"},
+ {d:"2026-12-22", n:"UPS / FedEx Express 截单（约）", type:"物流", sample:"2026-10-22", live:"2026-11-08", note:"加急段位最后一天，之后只剩海外仓现货"},
+ {d:"2027-01-05", n:"节后清仓见底 / 情人节备货启动", type:"供应链", sample:"2026-11-05", live:"2026-11-25", note:"圣诞款 1 月第一周清完，情人节款同周开订"},
+ {d:"2027-02-12", n:"情人节前最后现货（海外仓）", type:"物流", sample:"2026-12-12", live:"2027-01-10", note:"直邮 02-01 截单后，只剩海外仓现货能赶上 02-14"},
+ {d:"2026-12-24", n:"平安夜（物流事实最后一天）", type:"物流", sample:"2026-10-24", live:"2026-11-10", note:"之后只发海外仓现货，直邮一律排 1 月"},
+ {d:"2027-01-08", n:"情人节备货与直邮排产启动（约）", type:"供应链", sample:"2026-11-08", live:"2026-12-20", note:"情人节直邮 02-01 截单，1 月上旬必须开产"},
+ {d:"2026-12-27", n:"节后「新年自律」搜索起量", type:"节点", sample:"2026-10-27", live:"2026-11-12", note:"健身、收纳、计划本 12-27 起放量，1 月首周见顶"},
+ {d:"2027-03-17", n:"圣帕特里克节", type:"节日", sample:"2027-01-17", live:"2027-02-01", note:"绿色系饰品、派对小件，美国站为主"}
+];
+
+
+
+const salesOverview = [
+ {k:"统计口径", v:"2026-12-10 累计快照", n:"主样本 46 SKU ＋ 12-01~12-04 新样本 37 SKU"},
+ {k:"在售 SKU", v:"83", n:"全部有成交记录"},
+ {k:"累计订单", v:"82,567", n:"较 12-07 的 57,031 单 +44.8%"},
+ {k:"累计销量", v:"93,784 件", n:"较 12-07 的 65,420 件 +43.4%"},
+ {k:"整体件单比", v:"1.14", n:">1.5 说明套装或多件装"},
+ {k:"前 3 名占比", v:"54.2%", n:"3D 画笔、儿童投影、宠物投影，集中度下降 10.8 个点"},
+ {k:"新样本贡献", v:"37 SKU / 2,872 单", n:"12 月新上款人均 78 单，起量偏慢"},
+ {k:"阶段判断", v:"年末峰值段", n:"距 USPS 主截单 7 天，之后进 1 月淡季"}
+];
+const families = [
+ {n:"投影家族", sku:12, qty:39566, pct:42.2},
+ {n:"3D 手工与益智", sku:19, qty:32790, pct:35.0},
+ {n:"手工编织周边", sku:13, qty:7447, pct:7.9},
+ {n:"家居厨房与桌搭", sku:20, qty:7275, pct:7.8},
+ {n:"节日节庆小件", sku:4, qty:2178, pct:2.3},
+ {n:"宠物消费", sku:6, qty:1786, pct:1.9},
+ {n:"其他零星款", sku:4, qty:1325, pct:1.4},
+ {n:"健康补充剂", sku:3, qty:913, pct:1.0},
+ {n:"家庭应急", sku:2, qty:504, pct:0.5}
+];
+const growth = [
+ {n:"小猫投影", a:1602, b:3559}, {n:"绵羊毛线架", a:1442, b:2944}, {n:"3D 膨胀笔", a:1845, b:3716},
+ {n:"孕妇靠枕", a:698, b:1369}, {n:"清洁片", a:169, b:307}, {n:"葡萄酒冷却桶", a:510, b:828},
+ {n:"鸭蛋减压玩具", a:178, b:278}, {n:"翻滚乌龟", a:195, b:287}, {n:"松鼠狗玩具", a:322, b:451},
+ {n:"儿童投影", a:10055, b:13730}, {n:"宠物投影", a:9334, b:11860}, {n:"3D 爆米花笔套装", a:18075, b:19148}
+].map(x=>({...x, rate:Math.round((x.b/x.a-1)*100)})).sort((a,b)=>b.rate-a.rate);
+const actions = [
+ {t:"抢 7 天窗口", d:"12-17 USPS 主截单，现货链接广告预算拉满，12-18 后只有海外仓能接"},
+ {t:"补编织耗材", d:"编织家族 7,447 件、三日 +126%，耗材与工具供给为零；春节 2-06 停工，1 月中前必须下单"},
+ {t:"控集中度", d:"投影＋3D 手工仍占 77.2%（12-07 为 81.2%），外部四款打样对冲：呼吸灯、理线器、行李秤、喷油壶"},
+ {t:"清节庆库存", d:"节庆小件 2,178 件，12-20 前清完，12-25 后需求归零"},
+ {t:"别押纯新", d:"12 月新上 37 个 SKU 只有 2,872 单，人均 78 单；下一批优先押已验证机制的新形态"}
+];
+
+/* ==================== 工具 ==================== */
+const $ = id => document.getElementById(id);
+const siteRadar = {
+  date:"2026-12-22",
+  stores:[
+    {d:"cutsclothing.com", visits:"无数据", mom:"无数据", ads:"无数据", peak:"无数据", aov:"无数据", fresh:"12-15 05:54-05:57 两分钟内连上 9 件装 $114、12 件装 $120 两个内裤 Pack（6 码同价）；11-30 同批上 Foundation-Air 长裤 3 件装 $235.2（-20%）与 SoHo 长裤 2 件装 $142.2（-10%）；全站统一走件数阶梯，无划线价", top:"Organic Cotton Boxer Brief 12-Pack $120", born:"无数据", flag:false},
+    {d:"drsquatch.com", visits:"无数据", mom:"无数据", ads:"无数据", peak:"无数据", aov:"无数据", fresh:"11-17 连上 stocking-stuffer-set $134.5 与 mega $239 两档（后者含 2 只 18 吋袜袋）；11-24 补 Frosty Family 3 件 $24；商品即包装，用容器尺寸撑价格锚", top:"Stocking Stuffer Mega $239", born:"无数据", flag:false},
+    {d:"harrys.com", visits:"无数据", mom:"无数据", ads:"无数据", peak:"无数据", aov:"无数据", fresh:"12-09 上 cologne-grade routine 三件组合 $45；11-24 上单支体香膏 $8（9 个变体）；11-13 上沐浴露 $12——先铺低价单品再收口成套装", top:"Cologne-Grade Routine $45", born:"无数据", flag:false},
+    {d:"knix.com", visits:"无数据", mom:"无数据", ads:"无数据", peak:"无数据", aov:"无数据", fresh:"12-17 22:13 上 Mystery Leakproof Underwear $16（8 变体，颜色写 Mystery 盲盒机制）、09:06 上 Overnight Solutions 3-Pack $99；但商品页 curl 连续 429（Cloudflare），本轮不收", top:"Mystery Leakproof Underwear $16", born:"无数据", flag:false},
+    {d:"caitlynminimalist.com", visits:"无数据", mom:"无数据", ads:"无数据", peak:"无数据", aov:"无数据", fresh:"12-17 至 12-18 两天上 20+ 个 Solid Gold 系列（$163-473，实验室培育钻），上新密度是本轮最高；但商品页 curl 连续 429，本轮不收", top:"Solid Gold Marquise Diamond Ring $343", born:"无数据", flag:false}
+  ],
+  a:[
+    {n:"Organic Cotton Boxer Brief 12-Pack, Black（有机棉平角内裤 12 件装，黑色）", brand:"Cuts Clothing", l:"https://www.cutsclothing.com/products/boxer-brief-12-pack-black",
+     price:"$120（12 件装均摊 $10/件；2026-12-15 05:57 上新；6 码 XS-XXL 同价，无划线价）", rvw:"无数据（Yotpo 接口返回空，站内评价需前台加载）",
+     size:"12 件装；单件对应腰围 XS-XXL 71-112CM / 28-44in（按尺码表换算，页面未标实体尺寸）",
+     hook:"服装｜把内裤做成 12 件装：$120、单件均摊 $10，只有单买的一半，但页面不写折扣、只写 12-Pack",
+     ev:"12-20 美区日榜前 20 男士基础款与男士香氛个护 0 席（服装实物只剩女装塑形 KKPeople 6,310 单）；12-15 同日 05:54 与 05:57 连上 9 件装 $114、12 件装 $120，两分钟两个 Pack",
+     sig:["上新节奏：12-15 05:54 上 9 件装 $114、05:57 上 12 件装 $120，两分钟内两档同图同码","价格与供给结构：单件均摊 $10（12 件）／$12.67（9 件），用件数阶梯而不打折，无划线价","同机制并行：11-30 同步上长裤 3 件装 -20%、2 件装 -10%，整站统一 Pack 阶梯规则"],
+     c:3, growth:"无数据", intent:"无数据（未取到站内评价与评论抽样，仅按 Pack 结构判断意向）",
+     comp:"纺织需纤维成分标与加州 65；内衣属高退货品类，需尺码表与预付退货；不得宣称抗菌（除非有检测报告）",
+     next:"抄件数阶梯不抄折扣：做 6/9/12 三档同价梯度，把低关注品类做成一次囤半年；首批只做黑/灰双色压 SKU",
+     q:"12 件装 $120 的真实退货率有多少？尺码错发是不是主要退款原因？"},
+    {n:"Stocking Stuffer Mega, 2 x 18 in Stockings + Minis（圣诞袜袋超值装，2 只 18 吋袜袋＋迷你套装）", brand:"Dr. Squatch", l:"https://www.drsquatch.com/products/stocking-stuffer-mega-2",
+     price:"$239（含 2 只 18 吋袜袋与迷你皂/体香膏/古龙水/润唇膏组合；2026-11-17 上新；同系列 $134.5 档）", rvw:"无数据（站内评价未取到）",
+     size:"袜袋 2 只，各 45.7×25.4CM / 18×10in（页面原文 18 吋高 × 10 吋宽）",
+     hook:"个护｜把礼物做成容器：$239 买的是两只「能塞满」的 18 吋袜袋＋一堆迷你装，价格锚由尺寸撑住而不是件数",
+     ev:"12-20 美区日榜前 20 无香皂/沐浴类实物（口腔 2 席为牙膏与漱口水，属入口类已排除）；12-24 前最后一批塞袜子需求只剩站内承接",
+     sig:["上新节奏：11-17 连上 $134.5 与 $239 两档，11-24 再补 Frosty Family 3 件 $24，节庆盘三档递进","价格与供给结构：$134.5→$239 两档，第二档只多一套袜袋，差额 $104.5 直接由容器尺寸解释","同机制并行：商品即包装（18×10in 可复用袜袋），消耗品用完袋还在"],
+     c:3, growth:"无数据", intent:"无数据（未做评论抽样）",
+     comp:"香皂与体香膏属化妆品需 FDA 标签（成分表、净含量）；古龙水含酒精需空运限制；润唇膏属入口类，美国站不要跟卖",
+     next:"把容器即包装搬到普货：单卖 18 吋袜袋/收纳袋，配 3-5 个旅行装小物；文案只写 Stuff it，不写折扣",
+     q:"$239 套装里迷你装均摊价是多少？复购靠袜袋还是靠消耗品？"},
+    {n:"Cologne-Grade Routine（古龙水级三件套：体香膏＋沐浴露＋香氛组合）", brand:"Harry's", l:"https://www.harrys.com/products/cologne-grade-routine",
+     price:"$45（三件组合；单买体香膏 $8、沐浴露 $12；2026-12-09 上新，3 个变体）", rvw:"无数据（站内评价未取到）",
+     size:"3 件；单件多为 65-250ML / 2.2-8.5 fl oz（页面未标单件尺寸，CM/in 无数据）",
+     hook:"个护｜把古龙水级从单品变成一套：$45 三件套，用香水叙事把 $8 的体香膏卖成套装",
+     ev:"12-20 前 20 男士香氛个护 0 席；同版唯一香氛类上榜是 QAWAFI Voyage Nova 女香 3,072 单，男士侧仍是空位",
+     sig:["上新节奏：11-13 沐浴露 $12 → 11-24 体香膏 $8（9 变体）→ 12-09 三件套 $45，四星期内完成从单品到套装","价格与供给结构：单品 $8/$12 拉新，套装 $45 收口，套装价约等于 3.5 件单价，全程无划线折扣","同机制并行：cologne-grade 前缀覆盖三条产品线，同一叙事复用三次"],
+     c:3, growth:"无数据", intent:"无数据（未做评论抽样）",
+     comp:"体香膏若宣称止汗属 OTC 药品类目；古龙水酒精含量需运输合规；不得用「同款香水」指向他人商标",
+     next:"先上 2-3 支 $8-12 单品测词，再合成 $45 三件套做利润款；套装里放一支正装＋两支旅行装",
+     q:"$45 套装转化是否靠 cologne-grade 这个词？去掉后掉多少？"},
+  ],
+  b:[
+    {n:"Organic Cotton Boxer Brief 9-Pack, Black（有机棉平角内裤 9 件装）", brand:"Cuts Clothing", l:"https://www.cutsclothing.com/products/boxer-brief-9-pack-black",
+     price:"$114（均摊 $12.67/件；2026-12-15 05:54 上新）", rvw:"无数据",
+     ev:"同日 05:54 上，比 12 件装贵 $2.67/件，是阶梯的第一档；两档共用同一套图",
+     c:2, q:"9 件装 $114 与 12 件装 $120 差 $6，第一档还有必要保留吗？"},
+    {n:"Foundation-Air Trouser 3-Pack（Foundation-Air 长裤 3 件装）", brand:"Cuts Clothing", l:"https://www.cutsclothing.com/products/foundation-air-trouser-3-pack",
+     price:"$235.20（页面写 Pick any 3 colors, extra 20% off；2026-11-30 上新）", rvw:"无数据",
+     ev:"全站折扣最深的 Pack（-20%），与 2 件装 -10% 形成折扣梯度；单条全价约 $98",
+     c:2, q:"-20% 是清库存还是拉新？折扣结束后的自然转化是多少？"},
+    {n:"SoHo Trouser 2-Pack（SoHo 弹力长裤 2 件装）", brand:"Cuts Clothing", l:"https://www.cutsclothing.com/products/soho-trouser-2-pack",
+     price:"$142.20（Pick any 2 colors, extra 10% off；2026-11-30 上新）", rvw:"无数据",
+     ev:"-10% 档，与 3 件装 -20% 形成 10/20 两级；松紧腰＋抽绳，是通勤版型",
+     c:2, q:"2 件 10% 的加购率是多少？它是不是只用来衬托 3 件 20%？"},
+    {n:"Frosty Family 3-Pack（Frosty 薄荷香型皂 3 块装）", brand:"Dr. Squatch", l:"https://www.drsquatch.com/products/frosty-family-3-pack",
+     price:"$24（均摊 $8/块；2026-11-24 上新，节庆限定香型）", rvw:"无数据",
+     ev:"11-24 上，$24 三块＝$8/块，是节庆盘最低门槛款；香型限定，节后即下架",
+     c:2, q:"节庆限定款下架后，同款香型会不会被要求返场？返场能带多少自然流量？"},
+    {n:"Cologne-Grade Deodorant（古龙水级体香膏，9 个变体）", brand:"Harry's", l:"https://www.harrys.com/products/cologne-grade-deodorant",
+     price:"$8（2026-11-24 上新；9 个变体：香型×规格）", rvw:"无数据",
+     ev:"全站最低门槛款 $8，用单价拉新；9 个变体说明香型测试还在跑",
+     c:2, q:"$8 的引流款带动了多少 $45 套装的转化？两个价位是不是同一批人？"}
+  ],
+  insight:"今天三家站换成 Cuts Clothing、Dr. Squatch、Harry's（都是此前没用过的站），三条主线全都指向同一件事：用「件数或容器」把客单抬上去，但一条划线价都不写。①Cuts 把内裤做成 12 件装 $120（均摊 $10/件）、长裤做 3 件装 -20%，用的是件数阶梯；②Dr. Squatch 把套装做成「2 只 18 吋袜袋＋迷你装」$239，价格锚由容器尺寸而不是内容物数量撑住；③Harry's 反过来先铺 $8 体香膏与 $12 沐浴露，再用 cologne-grade 三件套 $45 收口。共同前提是：12-20 前 20 里男士基础款、男士香氛个护、香皂沐浴类全部 0 席——这三类目前完全靠站内搜索与邮件承接，短视频侧还是空位。反面证据也记下来：Knix 的 8 变体盲盒内裤（Mystery 颜色）与 Caitlyn Minimalist 两天上 20+ 个 Solid Gold 系列（$163-473），上新密度是本轮最高，但两家商品页被 Cloudflare 连续 429 拦死，拿不到可校验的直达链接，按规矩本轮不收。",
+  gap:"数据来自 3 个站公开的 /products.json（价格、上架时间、变体数）：cutsclothing.com 250 个 SKU（最新 12-15 05:57）、drsquatch.com 203 个（最新 11-24）、harrys.com 98 个（最新 12-09）。链接由接口里的 handle 还原后逐条校验：3 条 A 档＋5 条 B 档共 8 条全部返回 200。本轮另探测 20 个域名，未入选原因：skims/vuoriclothing/parade/mejuri 无 products.json（404）、knix 12-17 最新但商品页连续 429、caitlynminimalist 12-18 最新但商品页连续 429、baublebar 与 boody 商品页 429、publicgoods 429、summersalt 401、youthtothepeople 403、manscaped 连接失败、luluandgeorgia 12-03 只有 $2,498 起的沙发起订、thesill 10-30 过旧、oseamalibu 11-10、drsquatch 已入选、jonesroadbeauty 10-14 过旧、greatjones 解析失败。站内评价数、月访问量、月环比、在投广告数、7 日广告峰值、AOV、店铺创建年份一律写「无数据」，不猜不插值；Yotpo 接口对 Cuts 商品返回空评价，因此 rvw 也写无数据。尺寸口径：只有 Dr. Squatch 袜袋是页面原文双单位（18×10in＝45.7×25.4CM）；Cuts 与 Harry's 页面不标实体尺寸，尺码与腰围为尺码表换算并已标注，不编造。信号口径：①上新节奏（published_at 与同日 SKU 数）②价格与供给结构（Pack 均摊价、折扣阶梯、容器化）③同机制并行（同店同批共用规则）④站内需求（本轮三家均不可得）。凑满前 3 类进 A 档（3 条），2 类进 B 档（5 条），只凑到 1 类的不收。"
+};
+
+
+
+
+
+const etsy = {
+  date:"2026-12-22",
+  title:"12-22 Etsy 新品榜 · 十款（日本站换批）",
+  vlog:"每日刷新记录：12-15 欧洲四国站批 → 12-16 全站 Top100 批 → 12-17 德国站批 → 12-18 英国站批 → 12-19 法国站批 → 12-20 西班牙站批 → 12-21 澳大利亚站批 → 12-22 日本站批",
+  brief:"日本站（Updated 2026-12-01）前 20 的结构很特别：5 条香烟盒、3 条数字下载（Canva 模板与打印画）、1 条缝纫纸样服务，剩下的才是实物手作。可做的实物里「小尺寸手作＋日系工艺」占绝对多数——钩针杯垫、刺子绣入门套装、真丝堆堆帽、药盒、名片盒，单价集中在 $8-45。IP 风险这次集中在 D&D 骰子（Dungeons and Dragons 属 Wizards of the Coast 商标），只能放第三组。",
+  dataNote:"数据口径：EtsyHunt 日本站 Top100 销量榜（Updated 2026-12-01），取前 20 里可做实物 10 条；price 为「营收÷总销量」折算值并标「折算」，该站营收口径整体偏低，下单前须站内按标题核对实价；Etsy 商品页反爬、拿不到 listing id，l 字段统一为站内精细标题搜索 URL，不是商品页直达；香烟盒（烟草用具）、数字下载（模板/PNG/打印画/纸样）、仪式服务一律剔除；IP 周边只进第三组并注明风险。",
+  products:[
+    {n:"Handmade Animal Coaster, Funny Crochet Coaster, Cute Mug Rug（钩针动物杯垫，丑萌造型隔热垫）", shop:"WYYdesignStudio", sold:"总销 719 / 周 322",
+     price:"折算 $19.98（营收 $14,366÷719）", c:"手作 / 家居布艺",
+     l:"https://www.etsy.com/search?q=handmade%20crochet%20animal%20coaster", e:"crochet animal coaster",
+     why:"周销 322 是日本站前 20 里唯一三位数周销，且总销只有 719——典型的「刚起量」而不是老品；丑萌动物脸把一块杯垫做成表情包，天然适合礼品与桌面摆件",
+     diff:"做 6 只一组「动物家族」，单只不卖；每只换一个表情，凑套才有收集感；礼盒里放一张「猜猜我是谁」卡片",
+     comp:"纯手作布艺需纤维成分与洗涤标；如做儿童使用需 CPSIA；不得使用他人卡通形象",
+     sig:"EtsyHunt 日本站 12-01 第 1：周销 322、总销 719、营收 $14,366（折算单价 $19.98）", size:"单只约 12×10CM / 4.7×3.9in（页面未标，按杯垫常规）",
+     g:"第一组", s:83},
+    {n:"Sashiko Kit for Beginners, Complete Japanese Embroidery Starter Set（刺子绣入门套装，含模板/针/线/丹宁布）", shop:"MaNoCraftJapan", sold:"总销 168 / 周 55",
+     price:"折算 $45.00（营收 $7,560÷168）", c:"手作 / 缝纫工具",
+     l:"https://www.etsy.com/search?q=sashiko%20kit%20beginners", e:"sashiko kit",
+     why:"$45 的入门套装在日本站能出 168 单，说明「慢手工」是高价可做的品类；同店另一款进阶套装（40/146、$5,110）也在榜，同店双席等于需求被验证两次",
+     diff:"做「补洞修复」主题而不是装饰主题：附 3 块旧牛仔布头，直接对着破洞练手；加一张 30 天打卡卡",
+     comp:"含针具需尖锐物警示与儿童禁入标；布料成分需标注；模板图案若取自传统纹样属公有领域",
+     sig:"EtsyHunt 日本站 12-01 第 9：周销 55、总销 168、营收 $7,560；同店第 14 位进阶款 40/146、$5,110", size:"套装含 4 块布（约 20×20CM / 7.9×7.9in）＋模板与针线，外盒约 25×18×4CM / 9.8×7.1×1.6in",
+     g:"第一组", s:81},
+    {n:"100% Silk Slouch Hat, Chemo Headwear, Slouchy Beanie（100% 真丝堆堆帽，化疗头巾替代帽）", shop:"Casualbox", sold:"总销 1.76K / 周 37",
+     price:"折算 $31.96（营收 $56,242÷1,760）", c:"服饰 / 头饰",
+     l:"https://www.etsy.com/search?q=silk%20slouch%20hat%20chemo%20headwear", e:"silk slouch beanie",
+     why:"总销 1.76K、营收 $5.6 万，是这批里累计营收最高的实物；真丝＋化疗头巾的定位把「帽子」从时尚品变成功能性耐用品，评价与复购都更稳",
+     diff:"做「术后 3 阶段」三顶组合（术后即刻／居家／外出），用同色系区分；内衬加一层棉防滑，解决真丝滑落",
+     comp:"纺织品需纤维成分标（100% silk 需可验证）；不得作医疗宣称（不得写缓解脱发或治疗）；接触皮肤需致敏测试",
+     sig:"EtsyHunt 日本站 12-01 第 16：周销 37、总销 1,760、营收 $56,242（折算 $31.96）", size:"均码弹力，头围 52-58CM / 20.5-22.8in（页面按均码，未标具体尺寸）",
+     g:"第一组", s:80},
+    {n:"William Morris Art Nouveau Swans Pill Box Case（威廉·莫里斯天鹅图案金属药盒，7 日分装）", shop:"CrochetArtPlaza", sold:"总销 927 / 周 68",
+     price:"折算 $12.82（营收 $11,884÷927）", c:"配饰 / 收纳小物",
+     l:"https://www.etsy.com/search?q=william%20morris%20swans%20pill%20box", e:"pill box case",
+     why:"$12.82 的小金属盒能出 927 单，同店同图案还有名片盒（38/953）在榜——一个图案被复用成两条产品线，这是可复制的「名画纹样＋小五金」模型",
+     diff:"把纹样做成系列：药盒、名片盒、卡包、耳钉盒四件，同一图案不同尺寸；做 2 件套礼盒，把 $12.82 拉到 $29",
+     comp:"威廉·莫里斯（1896 年逝世）作品属公有领域，可商用；但不得标注品牌联名或官方授权；金属件需防镍释放标注",
+     sig:"EtsyHunt 日本站 12-01 第 7：周销 68、总销 927、营收 $11,884；同店名片盒第 15：38/953、$12,522", size:"约 6×4×1.5CM / 2.4×1.6×0.6in（常规药盒，页面未标）",
+     g:"第一组", s:78},
+    {n:"Handmade Crochet Flower Keychain（钩针花朵钥匙扣，向日葵/郁金香/玫瑰三款）", shop:"XiXiangstudio", sold:"总销 209 / 周 50",
+     price:"折算 $8.49（营收 $1,774÷209）", c:"手作 / 小配饰",
+     l:"https://www.etsy.com/search?q=crochet%20flower%20keychain", e:"crochet flower keychain",
+     why:"$8.49 的低价手作能有 50 单/周，说明「小额送礼」是日本站常态需求；三款花型同价，等于用花语做变体而不是用尺寸",
+     diff:"做「花语卡＋钥匙扣」组合，把单价从 $8.49 拉到 $12；出 12 款花型凑成「生日月份」系列",
+     comp:"手作小物需小零件警示（挂绳长度防缠颈）；不得使用他人 IP 花型",
+     sig:"EtsyHunt 日本站 12-01 第 12：周销 50、总销 209、营收 $1,774（折算 $8.49）", size:"花朵约 4CM / 1.6in，总长含挂绳约 12CM / 4.7in",
+     g:"第二组", s:73},
+    {n:"William Morris Art Nouveau Credit Card Holder（威廉·莫里斯新艺术名片盒/卡包）", shop:"CrochetArtPlaza", sold:"总销 953 / 周 38",
+     price:"折算 $13.14（营收 $12,522÷953）", c:"配饰 / 卡包",
+     l:"https://www.etsy.com/search?q=william%20morris%20credit%20card%20holder", e:"art nouveau card holder",
+     why:"与同店药盒同一纹样、不同载体，总销 953、周销 38 仍在走量；这类「公有领域名画＋金属小件」几乎没有设计成本，是纯图案复用的生意",
+     diff:"做 RFID 屏蔽内衬（同价位没人做），把「好看」升级成「安全」；出一套 3 个不同纹样，做办公桌组合",
+     comp:"莫里斯纹样公有领域；金属需防镍释放；不得使用博物馆或品牌名义背书",
+     sig:"EtsyHunt 日本站 12-01 第 15：周销 38、总销 953、营收 $12,522（折算 $13.14）", size:"约 9.5×6.5×1CM / 3.7×2.6×0.4in（常规卡包）",
+     g:"第二组", s:74},
+    {n:"Lava Stone Essential Oil Diffuser, Walnut Wood Aroma Diffuser（火山石＋胡桃木无火香薰扩香器）", shop:"DearObjectStudio", sold:"总销 151 / 周 34",
+     price:"折算 $11.90（营收 $1,797÷151）", c:"家居 / 香薰",
+     l:"https://www.etsy.com/search?q=lava%20stone%20essential%20oil%20diffuser%20walnut", e:"lava stone diffuser",
+     why:"无火扩香是香薰里唯一不受明火与蜡烛运输限制的形态；$11.90 的木质＋火山石组合把「质感」做出来了，而成本结构接近工艺品",
+     diff:"做「车载＋桌面」两用底座，附 3 支 5ML 精油（避开食品与入口类，只做外用香氛）；木质外壳可刻字",
+     comp:"精油需 IFRA 合规与致敏成分表；不得宣称治疗或助眠疗效；木质需熏蒸与植物检疫（出口美国要 ISPM 15）",
+     sig:"EtsyHunt 日本站 12-01 第 17：周销 34、总销 151、营收 $1,797（折算 $11.90）", size:"木球直径约 8CM / 3.1in，顶口 2CM / 0.8in",
+     g:"第二组", s:72},
+    {n:"Red Dragon Mountain DnD Dice Set（红龙山地主题 D&D 骰子套装，D20 七件套）", shop:"TheDiceVerse", sold:"总销 285 / 周 138",
+     price:"折算 $36.75（营收 $10,474÷285）", c:"玩具 / 桌游配件",
+     l:"https://www.etsy.com/search?q=red%20dragon%20dnd%20dice%20set", e:"dnd dice set",
+     why:"周销 138、总销 285，是日本站里跑得最快的非手作品；$36.75 的七件套说明 TRPG 玩家愿意为「主题化」付溢价",
+     diff:"换掉 IP 依赖：做「山海经／生肖」主题骰子，同样七件套＋绒袋；树脂里嵌地图纹而不是龙纹",
+     comp:"IP 风险高：标题含 DnD 与 Dungeons and Dragons 属 Wizards of the Coast 商标，只能描述性使用（fits DnD），不得使用其 logo、官方图与龙形版权形象；自制主题款可规避",
+     sig:"EtsyHunt 日本站 12-01 第 2：周销 138、总销 285、营收 $10,474（折算 $36.75）", size:"标准 16MM / 0.63in D20，七件套含绒袋",
+     g:"第三组", s:66},
+    {n:"Carving Gold Dragon Metal DnD Dice Set（黄铜金龙雕刻金属骰子，DM 七件套）", shop:"TheDiceVerse", sold:"总销 570 / 周 105",
+     price:"折算 $36.50（营收 $20,805÷570）", c:"玩具 / 金属工艺品",
+     l:"https://www.etsy.com/search?q=gold%20dragon%20metal%20dnd%20dice", e:"metal dnd dice",
+     why:"同店第二款骰子，总销 570、营收 $2.08 万，金属款单价与树脂款几乎一致（$36.5 vs $36.75），说明金属质感在这个价位已被接受",
+     diff:"做「重手感」卖点：单颗 25G 以上、附重量对照卡；金属件可做定制刻字，把礼品属性拉满",
+     comp:"同上，D&D 商标只能描述性使用；黄铜含铅需加州 65 与 CPSIA（儿童禁入）；重金属件运输需申报",
+     sig:"EtsyHunt 日本站 12-01 第 3：周销 105、总销 570、营收 $20,805（折算 $36.50）", size:"单颗 16-20MM / 0.63-0.79in，七件套金属盒装约 12×9×4CM / 4.7×3.5×1.6in",
+     g:"第三组", s:64},
+    {n:"Personalized 20oz Tumbler, Laser Engraved Stainless Steel Cup（20oz 定制激光刻字不锈钢保温杯）", shop:"AceFromOP", sold:"总销 606 / 周 31",
+     price:"折算 $3.29（营收 $1,994÷606；该站营收口径明显偏低，站内实价约 $25-32，须核对）", c:"杯具 / 定制礼品",
+     l:"https://www.etsy.com/search?q=personalized%2020oz%20tumbler%20laser%20engraved", e:"personalized tumbler",
+     why:"定制杯在日本站仍在走量（总销 606），但折算价 $3.29 与实价严重不符，说明该站营收字段不可直接用；这款只能当需求验证，不能当价格参考",
+     diff:"做「同色系刻字＋可换盖」：一杯两盖（吸管盖／直饮盖），把配件做成二次销售",
+     comp:"不锈钢食品接触需 FDA 与 FDA 21 CFR；刻字属个人信息需留存合规；不得刻他人商标或球队 logo",
+     sig:"EtsyHunt 日本站 12-01 第 18：周销 31、总销 606、营收 $1,994（折算 $3.29，营收口径异常）", size:"20oz / 591ML；高约 20CM / 7.9in，底径 7CM / 2.8in",
+     g:"第三组", s:62}
+  ]
+};
+
+
+
+
+
+
+
+const az = q => "https://www.amazon.com/s?k=" + encodeURIComponent(q);
+const tk = q => "https://www.tiktok.com/search?q=" + encodeURIComponent(q);
+const et = q => "https://www.etsy.com/search?q=" + encodeURIComponent(q);
+const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const chipCls = g => g.indexOf("第一组")===0 ? "chip g" : g.indexOf("第二组")===0 ? "chip b" : "chip y";
+
+/* ==================== 视图 ==================== */
+function productCard(p){
+  return `<div class="card">
+    <h3><span>${esc(p.n)}</span></h3>
+    <div class="kv">
+      <span class="chip">${esc(p.c)}</span>
+      <span class="${chipCls(p.g)}">${esc(p.g)}</span>
+      ${p.s?`<span class="chip">${p.s} 分</span>`:""}
+      <span class="chip">${esc(p.price)}</span>
+      ${p.shop?`<span class="chip b">${esc(p.shop)}</span>`:""}
+      ${p.sold?`<span class="chip">${esc(p.sold)}</span>`:""}
+    </div>
+    <p class="why"><span>${esc(p.why)}</span></p>
+    <div class="links">
+      ${p.ld?`<a class="btn" href="${esc(p.ld)}" target="_blank" rel="noopener"><span>直达商品页</span></a>`:""}
+      <a class="btn" href="${az(p.e)}" target="_blank" rel="noopener"><span>Amazon 查同款</span></a>
+      <a class="btn" href="${tk(p.e)}" target="_blank" rel="noopener"><span>TikTok 看趋势</span></a>
+    </div>
+    <details>
+      <summary>信号 · 尺寸 · 差异化 · 合规</summary>
+      <div class="dl">
+        <div><b>信号：</b><span>${esc(p.sig)}</span></div>
+        <div><b>尺寸：</b><span>${esc(p.size)}</span></div>
+        <div><b>差异化：</b><span>${esc(p.diff)}</span></div>
+        <div><b>合规：</b><span>${esc(p.comp)}</span></div>
+      </div>
+    </details>
+  </div>`;
+}
+
+function viewToday(){
+  const d = days[0];
+  return `<h1>今日选品雷达</h1>
+  <p class="lead">${esc(d.brief)}</p>
+  <div class="hero">
+    <div style="font-size:12px;color:#9aa7ba"><span>最新快照 ${esc(UPDATED)} · ${esc(d.title)}</span></div>
+    <div class="row">
+      <div class="stat"><b>${d.products.length}</b><span>今日新品</span></div>
+      <div class="stat"><b>${predict.length}</b><span>预测在跟</span></div>
+      <div class="stat"><b>77.2%</b><span>内部两家族占比</span></div>
+      <div class="stat"><b>5 天</b><span>距 USPS 主截单</span></div>
+    </div>
+  </div>
+  <h2>今日重点开发</h2>
+  <div class="grid">${d.products.filter(p=>p.g.indexOf("第一组")===0).slice(0,4).map(productCard).join("")}</div>
+  <h2>全套板块</h2>
+  <div class="tiles">
+    <a class="tile" href="#/new"><b>新品榜</b><span>纯外部新品，与内部 SKU 零重叠，双链接</span></a>
+    <a class="tile" href="#/etsy"><b>Etsy 新品</b><span>手工定制十款，每日换批（12-16 已更新，与前 3 天零重复）</span></a>
+    <a class="tile" href="#/derive"><b>共性衍生款</b><span>从内部数据找机制，推导下一个形态</span></a>
+    <a class="tile" href="#/predict"><b>预测榜</b><span>可证伪的数值判断＋回填日</span></a>
+    <a class="tile" href="#/site"><b>独立站雷达</b><span>店铺流量异动＋广告密度四信号交叉</span></a>
+    <a class="tile" href="#/hot"><b>近三天热点</b><span>只看有需求信号的事件</span></a>
+    <a class="tile" href="#/calendar"><b>节庆日历</b><span>打样截止与上架窗口</span></a>
+    <a class="tile" href="#/sales"><b>今日总表</b><span>内部 83 SKU 概览与聚类</span></a>
+    <a class="tile" href="#/archive"><b>历史归档</b><span>按日期回看</span></a>
+  </div>`;
+}
+
+function viewNew(date){
+  const d = days.find(x=>x.date===date) || days[0];
+  return `<h1>${esc(d.title)}</h1>
+  <p class="lead">${esc(d.brief)}</p>
+  <p class="note">规则：不与内部销售 SKU 重复；不做食品、补充剂与入口类；美妆个护可做。</p>
+  <div class="grid">${d.products.map(productCard).join("")}</div>`;
+}
+
+function viewDerive(){
+  return `<h1>共性衍生款</h1>
+  <p class="lead">先聚类找共性机制，再把机制迁到未覆盖的场景、材质、人群上，不是把销售表抄一遍。</p>
+  <div class="grid">${derive.map(p=>`<div class="card">
+    <h3><span>${esc(p.n)}</span></h3>
+    <div class="kv"><span class="${p.g==="强"?"chip g":"chip b"}">推导 ${esc(p.g)}</span><span class="chip">${p.s} 分</span></div>
+    <p class="why"><span>${esc(p.move)}</span></p>
+    <details>
+      <summary>数据依据 · 差异化</summary>
+      <div class="dl">
+        <div><b>依据：</b><span>${esc(p.base)}</span></div>
+        <div><b>差异化：</b><span>${esc(p.diff)}</span></div>
+      </div>
+    </details>
+    <div class="links">
+      <a class="btn" href="${az(p.n)}" target="_blank" rel="noopener"><span>Amazon 查同类</span></a>
+      <a class="btn" href="${tk(p.n)}" target="_blank" rel="noopener"><span>TikTok 看趋势</span></a>
+    </div>
+  </div>`).join("")}</div>`;
+}
+
+function viewPredict(){
+  const rows = predict.map((p,i)=>`<tr>
+    <td><span>${i+1}</span></td><td><span>${esc(p.d)}</span></td><td><span>${esc(p.o)}</span></td>
+    <td><span>${esc(p.t)}</span></td><td><span>${esc(p.f)}</span></td><td><span>${esc(p.base)}</span></td>
+    <td><span>${esc(p.conf)}</span></td><td><span>${esc(p.back)}</span></td><td><span>${esc(p.r||"待回填")}</span></td>
+  </tr>`).join("");
+  return `<h1>预测榜</h1>
+  <p class="lead">每条都是可证伪的数值判断，到回填日填实际结果；12-14 起开始回填，命中率用来校准后面的预测。</p>
+  <div class="scroll"><table>
+    <thead><tr><th><span>#</span></th><th><span>日期</span></th><th><span>对象</span></th><th><span>类型</span></th><th><span>核心预测</span></th><th><span>依据</span></th><th><span>置信</span></th><th><span>回填日</span></th><th><span>状态</span></th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+function viewHot(){
+  return `<h1>近三天热点</h1>
+  <p class="lead">每条只留事实、需求信号、动作三样。</p>
+  <div class="outline">${hot.map(h=>`<div class="card">
+    <div class="kv"><span class="chip">${esc(h.d)}</span><span class="chip b">${esc(h.c)}</span></div>
+    <h3><span>${esc(h.t)}</span></h3>
+    <p class="why"><span>${esc(h.need)}</span></p>
+    <details><summary>事实与动作</summary><div class="dl">
+      <div><b>事实：</b><span>${esc(h.f)}</span></div>
+      <div><b>动作：</b><span>${esc(h.act)}</span></div>
+    </div></details>
+  </div>`).join("")}</div>`;
+}
+
+function viewCalendar(){
+  const rows = calendar.map(c=>`<tr>
+    <td><span>${esc(c.d)}</span></td><td><span>${esc(c.n)}</span></td><td><span>${esc(c.type)}</span></td>
+    <td><span>${esc(c.sample)}</span></td><td><span>${esc(c.live)}</span></td><td><span>${esc(c.note)}</span></td>
+  </tr>`).join("");
+  return `<h1>节庆与气候日历</h1>
+  <p class="lead">打样截止＝节点前 60 天，上架窗口＝节点前 45 天。</p>
+  <div class="scroll"><table>
+    <thead><tr><th><span>日期</span></th><th><span>节点</span></th><th><span>类型</span></th><th><span>打样截止</span></th><th><span>上架窗口</span></th><th><span>备注</span></th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+function viewSales(){
+  const ov = salesOverview.map(o=>`<tr><td><span>${esc(o.k)}</span></td><td><span>${esc(o.v)}</span></td><td><span>${esc(o.n)}</span></td></tr>`).join("");
+  const fam = families.map(f=>`<tr>
+    <td><span>${esc(f.n)}</span></td><td><span>${f.sku}</span></td><td><span>${f.qty.toLocaleString()}</span></td>
+    <td><span>${f.pct}%</span><div class="bar"><i style="width:${Math.min(100,f.pct*2)}%"></i></div></td></tr>`).join("");
+  const top = growth.slice(0,8).map((g,i)=>`<tr><td><span>${i+1}</span></td><td><span>${esc(g.n)}</span></td><td><span>${g.a}</span></td><td><span>${g.b}</span></td><td><span>+${g.rate}%</span></td></tr>`).join("");
+  const ac = actions.map(a=>`<div class="card"><h3><span>${esc(a.t)}</span></h3><p class="why"><span>${esc(a.d)}</span></p></div>`).join("");
+  return `<h1>今日总表 · 内部数据</h1>
+  <p class="lead">2026-12-10 累计快照：主样本 46 SKU ＋ 12-01~12-04 新样本 37 SKU，共 83 SKU。</p>
+  <div class="scroll"><table><thead><tr><th><span>指标</span></th><th><span>数值</span></th><th><span>说明</span></th></tr></thead><tbody>${ov}</tbody></table></div>
+  <h2>家族聚类</h2>
+  <div class="scroll"><table><thead><tr><th><span>家族</span></th><th><span>SKU</span></th><th><span>件数</span></th><th><span>占比</span></th></tr></thead><tbody>${fam}</tbody></table></div>
+  <h2>三日变化榜 TOP 8（12-07 → 12-10）</h2>
+  <div class="scroll"><table><thead><tr><th><span>#</span></th><th><span>单品</span></th><th><span>12-07</span></th><th><span>12-10</span></th><th><span>增速</span></th></tr></thead><tbody>${top}</tbody></table></div>
+  <h2>今日动作</h2>
+  <div class="grid">${ac}</div>`;
+}
+
+function viewArchive(){
+  return `<h1>历史归档</h1>
+  <p class="lead">每天一份快照，点开回看当天十款。</p>
+  <div class="outline">${days.map(d=>`<a class="oi" style="display:block" href="#/day/${d.date}">
+    <div class="kv"><span class="chip">${esc(d.date)}</span><span class="chip b">${d.products.length} 款</span></div>
+    <div class="t"><span>${esc(d.title)} · ${esc(d.products.map(p=>p.n).join("、"))}</span></div>
+  </a>`).join("")}</div>`;
+}
+
+/* ==================== 路由 ==================== */
+function viewSiteRadar(){
+  const r = siteRadar;
+  const stores = r.stores.map(x=>`<tr>
+    <td><span>${esc(x.d)}</span>${x.flag?'<div class="chip y">优先复核</div>':''}</td>
+    <td><span>${esc(x.visits)}</span></td><td><span>${esc(x.mom)}</span></td>
+    <td><span>${esc(x.ads)}</span></td><td><span>${esc(x.peak)}</span></td>
+    <td><span>${esc(x.aov)}</span></td><td><span>${esc(x.fresh)}</span></td><td><span>${esc(x.top)}</span></td><td><span>${esc(x.born)}</span></td>
+  </tr>`).join("");
+  const a = r.a.map(x=>`<div class="card">
+    <div class="kv"><span class="chip y">A 档 · ${x.c} 类信号</span><span class="chip b">${esc(x.brand)}</span></div>
+    <h3><span>${esc(x.n)}</span></h3>
+    <p class="why"><span>${esc(x.hook)}</span></p>
+    <div class="dl">
+      <div><b>售价：</b><span>${esc(x.price)}</span></div>
+      <div><b>规格：</b><span>${esc(x.size)}</span></div>
+      <div><b>评价：</b><span>${esc(x.rvw)}</span></div>
+      <div><b>TikTok 侧：</b><span>${esc(x.ev)}</span></div>
+      <div><b>触发信号：</b><span>${x.sig.map(esc).join("；")}</span></div>
+      <div><b>评论意向：</b><span>${esc(x.intent)}</span></div>
+      <div><b>竞品独立站：</b><span>${esc(x.comp)}</span></div>
+      <div><b>下一步：</b><span>${esc(x.next)}</span></div>
+    </div>
+    <div class="links"><a class="btn" href="${esc(x.l)}" target="_blank" rel="noopener">直达商品页</a><a class="btn outline" href="${tk(x.q)}" target="_blank" rel="noopener">TikTok 视频</a><a class="btn outline" href="${az(x.q)}" target="_blank" rel="noopener">Amazon 同款</a></div>
+  </div>`).join("");
+  const b = r.b.map(x=>`<tr>
+    <td><span><a href="${esc(x.l)}" target="_blank" rel="noopener">${esc(x.n)}</a></span></td>
+    <td><span>${esc(x.price)}</span></td><td><span>${esc(x.rvw)}</span></td>
+    <td><span>${x.c} 类</span></td>
+    <td><span>${esc(x.ev)}</span></td>
+    <td><span><a href="${tk(x.q)}" target="_blank" rel="noopener">TK</a></span> · <span><a href="${az(x.q)}" target="_blank" rel="noopener">AMZ</a></span></td>
+  </tr>`).join("");
+  return `<h1>独立站雷达 · 单品级</h1>
+  <p class="lead">只收能落到具体 SKU 且有直达商品页的单品：≥3 类信号进 A 档，2 类进 B 档。口径日 ${esc(r.date)}。</p>
+  <div class="hero"><div class="row">
+    <div class="stat"><b>${r.a.length}</b><span>A 档单品</span></div>
+    <div class="stat"><b>${r.b.length}</b><span>B 档单品</span></div>
+    <div class="stat"><b>${r.stores.length}</b><span>字段齐全店铺</span></div>
+    <div class="stat"><b>3 / 4</b><span>可抓信号类</span></div>
+  </div></div>
+  <h2>A 档 · 交叉验证 ≥3 类</h2>
+  <div class="outline">${a}</div>
+  <h2>B 档 · 2 类，带直达链接</h2>
+  <p class="lead">点产品名直接进商品页；价格与评价数按抓取时的页面值写，抓不到写无数据。</p>
+  <div class="scroll"><table><thead><tr><th><span>产品</span></th><th><span>售价</span></th><th><span>评价</span></th><th><span>信号</span></th><th><span>TikTok 侧证据</span></th><th><span>查同款</span></th></tr></thead><tbody>${b}</tbody></table></div>
+  <h2>店铺扫描</h2>
+  <p class="lead">按流量增速降序，只列字段能对上的样本；缺字段保留「无数据」，不插值。</p>
+  <div class="scroll"><table><thead><tr><th><span>域名</span></th><th><span>月访问</span></th><th><span>月环比</span></th><th><span>在投广告</span></th><th><span>7 日峰值</span></th><th><span>AOV</span></th><th><span>上新节奏</span></th><th><span>Top 单品</span></th><th><span>创建年</span></th></tr></thead><tbody>${stores}</tbody></table></div>
+  <h2>市场洞察</h2>
+  <p class="note"><span>${esc(r.insight)}</span></p>
+  <h2>口径与缺口</h2>
+  <p class="note"><span>${esc(r.gap)}</span></p>
+  <p class="note"><span>来源：各站商品页实时抓取；Trendtrack（店铺流量与在投广告）；Business Wire 11-30 Kitsch 直播稿；USA TODAY 12-04 TikTok Shop 报道；TikTok 美区日榜 12-09 快照。每天 08:00 随站点刷新。</span></p>`;
+}
+
+function viewEtsy(){
+  const e = etsy;
+  return `<h1>Etsy 新品榜</h1>
+  <p class="sub">今日已更新 ${esc(e.date)} · 十款全换 · 每日 08:00 自动刷新</p>
+  <div class="note"><span>${esc(e.vlog)}</span></div>
+  <p class="lead">${esc(e.brief)}</p>
+  <div class="note"><span>${esc(e.dataNote || "口径：EtsyHunt 销量榜（总销量 / 周销量 / 营收）。Etsy 商品页有反爬，链接给的是站内精确标题搜索；价格按营收÷销量折算，标「折算」。")}</span></div>
+  <div class="grid">${e.products.map(productCard).join("")}</div>
+  <p class="note"><span>源榜日期：EtsyHunt 国家发货站 Top100（更新 2026-12-01）· 本站刷新：${esc(e.date)} · 每天 10 款，与前 3 天已用款去重，随 08:00 定时任务换批</span></p>`;
+}
+
+const NAV = [
+ ["#/today","今日"],["#/new","新品榜"],["#/etsy","Etsy"],["#/derive","衍生款"],["#/predict","预测"],
+ ["#/hot","热点"],["#/calendar","日历"],["#/sales","总表"],["#/site","独立站"],["#/archive","归档"]
+];
+function renderNav(cur){
+  $("nav").innerHTML = NAV.map(([h,t])=>{
+    const on = (cur===h || (h==="#/new" && cur.indexOf("#/day/")===0)) ? " class=\"on\"" : "";
+    return `<button data-h="${h}"${on}><span>${t}</span></button>`;
+  }).join("");
+  Array.from(document.querySelectorAll("#nav button")).forEach(b=>{ b.onclick = ()=>{ location.hash = b.dataset.h; }; });
+}
+function render(){
+  const h = location.hash || "#/today";
+  renderNav(h);
+  $("hdMeta").innerHTML = `<span>更新 ${esc(UPDATED)}</span>`;
+  let html;
+  if(h==="#/new") html = viewNew(days[0].date);
+  else if(h.indexOf("#/day/")===0) html = viewNew(h.replace("#/day/",""));
+  else if(h==="#/etsy") html = viewEtsy();
+  else if(h==="#/derive") html = viewDerive();
+  else if(h==="#/predict") html = viewPredict();
+  else if(h==="#/hot") html = viewHot();
+  else if(h==="#/calendar") html = viewCalendar();
+  else if(h==="#/sales") html = viewSales();
+  else if(h==="#/site") html = viewSiteRadar();
+  else if(h==="#/archive") html = viewArchive();
+  else html = viewToday();
+  $("app").innerHTML = html;
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
